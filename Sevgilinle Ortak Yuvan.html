@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevgilinle Ortak Yuvan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        home: {
+                            bg: '#f5f2eb',
+                            card: '#ffffff',
+                            border: '#e4dfd5',
+                            sage: '#527362',
+                            sageHover: '#415d4f',
+                            sand: '#b98265',
+                            slate: '#5d7285',
+                            text: '#2c2e2d',
+                            muted: '#666a67',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f5f2eb;
+            color: #2c2e2d;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f2eb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6cfc2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b9b1a2;
+        }
+        .home-card {
+            background-color: #ffffff;
+            border: 1px solid #e4dfd5;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(44, 46, 45, 0.03);
+        }
+        .home-input {
+            background-color: #faf8f4;
+            border: 1px solid #e4dfd5;
+            color: #2c2e2d;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+        .home-input::placeholder {
+            color: #9a9d98;
+        }
+        .home-input:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #527362;
+            box-shadow: 0 0 0 3px rgba(82, 115, 98, 0.15);
+        }
+        .home-btn-primary {
+            background-color: #527362;
+            color: #ffffff;
+            border-radius: 10px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(82, 115, 98, 0.2);
+        }
+        .home-btn-primary:hover {
+            background-color: #415d4f;
+        }
+        .home-btn-secondary {
+            background-color: #f5f2eb;
+            color: #2c2e2d;
+            border: 1px solid #e4dfd5;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+        .home-btn-secondary:hover {
+            background-color: #eae4d9;
+            border-color: #d6cfc2;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- E-POSTASIZ GİRİŞ & KAYIT EKRANI -->
+    <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-[#f5f2eb]">
+        <div class="w-full max-w-md space-y-6">
+            <div class="text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-[#527362] text-white flex items-center justify-center shadow-lg shadow-[#527362]/20">
+                    <i class="fa-solid fa-house-chimney text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#2c2e2d] tracking-tight">Sevgilinle Ortak Yuvan</h1>
+                    <p class="text-sm text-[#666a67] mt-1">İkinize özel planlar, ortak hayaller ve anlık notlar</p>
+                </div>
+            </div>
+
+            <div class="home-card p-6 sm:p-7 space-y-5">
+                <!-- Sekmeler -->
+                <div class="grid grid-cols-2 gap-1.5 bg-[#f5f2eb] p-1.5 rounded-xl border border-[#e4dfd5]">
+                    <button type="button" id="authTabLogin" onclick="switchAuthTab('login')"
+                            class="py-2 text-sm font-semibold rounded-lg bg-white text-[#2c2e2d] shadow-sm transition-all">
+                        Giriş Yap
+                    </button>
+                    <button type="button" id="authTabRegister" onclick="switchAuthTab('register')"
+                            class="py-2 text-sm font-medium rounded-lg text-[#666a67] hover:text-[#2c2e2d] transition-all">
+                        Kayıt Ol
+                    </button>
+                </div>
+
+                <!-- Hata / Bilgi Mesajı -->
+                <div id="authMessage" class="hidden text-xs p-3 rounded-xl border font-medium"></div>
+
+                <!-- GİRİŞ FORMU -->
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Kullanıcı Adı</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-user text-xs text-[#666a67] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="loginUsername" required placeholder="örn: deniz"
+                                   class="home-input w-full pl-9 pr-3 py-2.5 text-sm" autocomplete="username">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Şifre</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock text-xs text-[#666a67] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="password" id="loginPassword" required placeholder="••••••••"
+                                   class="home-input w-full pl-9 pr-3 py-2.5 text-sm" autocomplete="current-password">
+                        </div>
+                    </div>
+                    <button type="submit" id="loginBtn" class="home-btn-primary w-full py-2.5 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Yuvaya Giriş Yap</span>
+                    </button>
+                </form>
+
+                <!-- KAYIT FORMU -->
+                <form id="registerForm" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Kullanıcı Adı *</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-user text-xs text-[#666a67] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="regUsername" required minlength="2" maxlength="24" placeholder="örn: ege"
+                                   class="home-input w-full pl-9 pr-3 py-2.5 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Şifre *</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock text-xs text-[#666a67] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="password" id="regPassword" required minlength="4" placeholder="En az 4 karakter"
+                                       class="home-input w-full pl-9 pr-3 py-2.5 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Şifre Tekrar *</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-shield-halved text-xs text-[#666a67] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="password" id="regPasswordConfirm" required minlength="4" placeholder="Tekrar gir"
+                                       class="home-input w-full pl-9 pr-3 py-2.5 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Partnerinin Kullanıcı Adı *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-link text-xs text-[#b98265] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="regPartnerUsername" required minlength="2" maxlength="24" placeholder="örn: deniz (ortak alan için)"
+                                   class="home-input w-full pl-9 pr-3 py-2.5 text-sm">
+                        </div>
+                        <p class="text-[11px] text-[#666a67] mt-1.5 leading-relaxed">
+                            İkiniz de birbirinizin kullanıcı adını yazdığınızda otomatik olarak aynı ortak yuvaya bağlanırsınız.
+                        </p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Kısa Not / Hitap <span class="text-[#666a67] font-normal">(İsteğe bağlı)</span></label>
+                        <input type="text" id="regRole" maxlength="30" placeholder="örn: Evin Şefi, Planlayıcı"
+                               class="home-input w-full px-3 py-2.5 text-sm">
+                    </div>
+                    <button type="submit" id="registerBtn" class="home-btn-primary w-full py-2.5 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Yuvayı Oluştur ve Gir</span>
+                    </button>
+                </form>
+            </div>
+            <p class="text-center text-xs text-[#666a67]">
+                E-posta gerekmez. Şifreleriniz SHA-256 ile özetlenerek güvenle saklanır.
+            </p>
+        </div>
+    </div>
+
+    <!-- ANA UYGULAMA (Giriş Yapıldıktan Sonra Görünür) -->
+    <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+        <!-- Üst Menü / Header -->
+        <header class="bg-white/90 backdrop-blur-md border-b border-[#e4dfd5] sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#527362] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <i class="fa-solid fa-house-chimney text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-base sm:text-lg font-bold text-[#2c2e2d] truncate">Sevgilinle Ortak Yuvan</h1>
+                        <p class="text-xs text-[#666a67] hidden sm:block">İkinize özel planlar, ortak hayaller ve anlık notlar</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                    <!-- Giriş Yapan Kullanıcı Rozeti -->
+                    <div class="flex items-center gap-2 bg-[#f5f2eb] border border-[#e4dfd5] rounded-full pl-1.5 pr-3 py-1">
+                        <div id="userAvatar" class="w-7 h-7 rounded-full bg-[#527362] text-white text-xs font-bold flex items-center justify-center uppercase">
+                            ?
+                        </div>
+                        <div class="leading-tight hidden sm:block">
+                            <p id="headerUsername" class="text-xs font-semibold text-[#2c2e2d]">Kullanıcı</p>
+                            <p id="headerUserRole" class="text-[10px] text-[#666a67]">Yuvada</p>
+                        </div>
+                    </div>
+                    <!-- Partner Rozeti -->
+                    <div id="headerPartnerBadge" class="hidden md:flex items-center gap-1.5 bg-[#b98265]/12 border border-[#b98265]/30 text-[#8f5e44] rounded-full px-3 py-1 text-xs font-medium">
+                        <i class="fa-solid fa-link text-[10px]"></i>
+                        <span>Partner: <strong id="headerPartnerName">-</strong></span>
+                    </div>
+                    <span id="connectionStatus" class="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e4dfd5] text-[#666a67]" title="Senkronizasyon Durumu">
+                        <span class="w-2 h-2 rounded-full bg-[#b98265] animate-pulse"></span>
+                        <span class="hidden lg:inline">Bağlanıyor...</span>
+                    </span>
+                    <button onclick="logoutUser()" class="home-btn-secondary px-2.5 sm:px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 hover:text-[#a64438] hover:border-[#a64438]/40" title="Çıkış Yap">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Çıkış Yap</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Ana İçerik -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+            <!-- İstatistik Kartları -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="home-card p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-semibold text-[#666a67] uppercase tracking-wider">Toplam Link</p>
+                        <p id="statRepos" class="text-2xl font-bold text-[#2c2e2d] mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-[#5d7285]/12 flex items-center justify-center text-[#5d7285]">
+                        <i class="fa-solid fa-bookmark text-lg"></i>
+                    </div>
+                </div>
+                <div class="home-card p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-semibold text-[#666a67] uppercase tracking-wider">Bekleyen Plan</p>
+                        <p id="statOpenIssues" class="text-2xl font-bold text-[#b98265] mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-[#b98265]/12 flex items-center justify-center text-[#b98265]">
+                        <i class="fa-regular fa-clock text-lg"></i>
+                    </div>
+                </div>
+                <div class="home-card p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-semibold text-[#666a67] uppercase tracking-wider">Tamamlanan</p>
+                        <p id="statDoneIssues" class="text-2xl font-bold text-[#527362] mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-[#527362]/12 flex items-center justify-center text-[#527362]">
+                        <i class="fa-solid fa-circle-check text-lg"></i>
+                    </div>
+                </div>
+                <div class="home-card p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-semibold text-[#666a67] uppercase tracking-wider">Yuvadaki Kişi</p>
+                        <p id="statUsers" class="text-2xl font-bold text-[#2c2e2d] mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-[#527362]/10 flex items-center justify-center text-[#527362]">
+                        <i class="fa-solid fa-user-group text-lg"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bildirim (Toast) Kutusu -->
+            <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden transform transition-all duration-300">
+                <div class="home-card border-[#527362]/40 bg-white px-4 py-3 shadow-lg flex items-center gap-3">
+                    <i id="toastIcon" class="fa-solid fa-circle-check text-[#527362]"></i>
+                    <span id="toastMessage" class="text-sm font-medium text-[#2c2e2d]"></span>
+                </div>
+            </div>
+
+            <!-- Sekme Navigasyonu -->
+            <div class="border-b border-[#e4dfd5] flex overflow-x-auto no-scrollbar gap-2">
+                <button onclick="switchTab('repos')" id="tab-repos" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-[#527362] text-[#2c2e2d] flex items-center gap-2 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-bookmark text-[#527362]"></i>
+                    <span>Ortak Linkler & Listeler</span>
+                    <span id="badge-repos" class="bg-[#eae4d9] text-[#2c2e2d] text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchTab('issues')" id="tab-issues" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-[#666a67] hover:text-[#2c2e2d] flex items-center gap-2 whitespace-nowrap transition-colors">
+                    <i class="fa-regular fa-square-check"></i>
+                    <span>Birlikte Yapılacaklar</span>
+                    <span id="badge-issues" class="bg-[#eae4d9] text-[#666a67] text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchTab('notes')" id="tab-notes" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-[#666a67] hover:text-[#2c2e2d] flex items-center gap-2 whitespace-nowrap transition-colors">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <span>Birbirimize Notlar</span>
+                    <span id="badge-notes" class="bg-[#eae4d9] text-[#666a67] text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- BÖLÜM 1: ORTAK LİNKLER & LİSTELER -->
+            <section id="section-repos" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <h2 class="text-lg font-bold text-[#2c2e2d]">Ortak Linkler & Listeler</h2>
+                        <select id="repoFilter" class="home-input text-xs px-3 py-1.5 font-medium" onchange="renderRepos()">
+                            <option value="ALL">Tüm Kategoriler</option>
+                            <option value="Tatil">Tatil & Gezi</option>
+                            <option value="Film & Dizi">Film & Dizi</option>
+                            <option value="Mekan">Restoran & Kafe</option>
+                            <option value="Alışveriş">Alışveriş & Ev</option>
+                            <option value="Hedef">Ortak Hedefler</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+                    <button onclick="toggleModal('repoModal', true)" class="home-btn-primary px-4 py-2 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Yeni Link Ekle</span>
+                    </button>
+                </div>
+
+                <div id="repoList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="home-card p-8 col-span-full text-center text-[#666a67]">
+                        <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-[#527362]"></i>
+                        <p class="text-sm">Listeler yükleniyor...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 2: BİRLİKTE YAPILACAKLAR -->
+            <section id="section-issues" class="space-y-4 hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h2 class="text-lg font-bold text-[#2c2e2d]">Birlikte Yapılacaklar</h2>
+                    <button onclick="toggleModal('issueModal', true)" class="home-btn-primary px-4 py-2 text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Yeni Plan Ekle</span>
+                    </button>
+                </div>
+
+                <!-- 3 Sütunlu Kanban Görünümü -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- Planlandı Sütunu -->
+                    <div class="home-card flex flex-col max-h-[650px] overflow-hidden">
+                        <div class="p-3.5 border-b border-[#e4dfd5] flex items-center justify-between bg-[#faf8f4]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#5d7285]"></span>
+                                <h3 class="font-semibold text-sm text-[#2c2e2d]">Planlandı</h3>
+                            </div>
+                            <span id="count-open" class="text-xs font-semibold bg-[#eae4d9] px-2 py-0.5 rounded-full text-[#2c2e2d]">0</span>
+                        </div>
+                        <div id="col-open" class="p-3 space-y-3 overflow-y-auto flex-1 bg-[#faf8f4]/40"></div>
+                    </div>
+
+                    <!-- Devam Ediyor Sütunu -->
+                    <div class="home-card flex flex-col max-h-[650px] overflow-hidden">
+                        <div class="p-3.5 border-b border-[#e4dfd5] flex items-center justify-between bg-[#faf8f4]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#b98265]"></span>
+                                <h3 class="font-semibold text-sm text-[#2c2e2d]">Devam Ediyor</h3>
+                            </div>
+                            <span id="count-progress" class="text-xs font-semibold bg-[#eae4d9] px-2 py-0.5 rounded-full text-[#2c2e2d]">0</span>
+                        </div>
+                        <div id="col-progress" class="p-3 space-y-3 overflow-y-auto flex-1 bg-[#faf8f4]/40"></div>
+                    </div>
+
+                    <!-- Tamamlandı Sütunu -->
+                    <div class="home-card flex flex-col max-h-[650px] overflow-hidden">
+                        <div class="p-3.5 border-b border-[#e4dfd5] flex items-center justify-between bg-[#faf8f4]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#527362]"></span>
+                                <h3 class="font-semibold text-sm text-[#2c2e2d]">Tamamlandı</h3>
+                            </div>
+                            <span id="count-done" class="text-xs font-semibold bg-[#eae4d9] px-2 py-0.5 rounded-full text-[#2c2e2d]">0</span>
+                        </div>
+                        <div id="col-done" class="p-3 space-y-3 overflow-y-auto flex-1 bg-[#faf8f4]/40"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 3: BİRBİRİMİZE NOTLAR -->
+            <section id="section-notes" class="space-y-4 hidden">
+                <h2 class="text-lg font-bold text-[#2c2e2d]">Birbirimize Notlar</h2>
+                
+                <!-- Not Bırakma Formu -->
+                <form id="noteForm" class="home-card p-4 space-y-3">
+                    <textarea id="noteContent" rows="2" required placeholder="Partnerine küçük bir not, hatırlatma veya güzel bir mesaj bırak..." 
+                              class="home-input w-full p-3 text-sm resize-none"></textarea>
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-xs text-[#666a67]">Bıraktığın notlar partnerinde anında görünür.</span>
+                        <button type="submit" class="home-btn-primary px-4 py-2 text-sm font-semibold flex items-center gap-2 flex-shrink-0">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                            <span>Gönder</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Notlar Listesi -->
+                <div id="notesList" class="space-y-3"></div>
+            </section>
+
+        </main>
+
+        <!-- Alt Bilgi -->
+        <footer class="border-t border-[#e4dfd5] py-4 mt-8 text-center text-xs text-[#666a67] bg-white/50">
+            <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <span>Sevgilinle Ortak Yuvan</span>
+                <span id="userIdDisplay" class="font-mono text-[10px] opacity-70"></span>
+            </div>
+        </footer>
+
+    </div> <!-- /appShell -->
+
+    <!-- MODAL: Yeni Link Ekle -->
+    <div id="repoModal" class="fixed inset-0 z-40 hidden bg-[#2c2e2d]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="home-card w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#e4dfd5] flex justify-between items-center bg-[#faf8f4]">
+                <h3 class="text-base font-bold text-[#2c2e2d]">Yeni Link / Liste Ekle</h3>
+                <button onclick="toggleModal('repoModal', false)" class="text-[#666a67] hover:text-[#2c2e2d]">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="repoForm" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Başlık *</label>
+                    <input type="text" id="repoName" required placeholder="örn: Hafta sonu gideceğimiz kafe" class="home-input w-full px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Bağlantı (URL) *</label>
+                    <input type="url" id="repoUrl" required placeholder="https://..." class="home-input w-full px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Kategori</label>
+                    <select id="repoCategory" class="home-input w-full px-3 py-2 text-sm">
+                        <option value="Tatil">Tatil & Gezi</option>
+                        <option value="Film & Dizi">Film & Dizi</option>
+                        <option value="Mekan">Restoran & Kafe</option>
+                        <option value="Alışveriş">Alışveriş & Ev</option>
+                        <option value="Hedef">Ortak Hedefler</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Kısa Not</label>
+                    <textarea id="repoDesc" rows="2" placeholder="Bu link hakkında küçük bir açıklama..." class="home-input w-full px-3 py-2 text-sm resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="toggleModal('repoModal', false)" class="home-btn-secondary px-4 py-2 text-sm font-medium">İptal</button>
+                    <button type="submit" class="home-btn-primary px-4 py-2 text-sm font-semibold">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Yeni Plan Ekle -->
+    <div id="issueModal" class="fixed inset-0 z-40 hidden bg-[#2c2e2d]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="home-card w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#e4dfd5] flex justify-between items-center bg-[#faf8f4]">
+                <h3 class="text-base font-bold text-[#2c2e2d]">Yeni Plan Ekle</h3>
+                <button onclick="toggleModal('issueModal', false)" class="text-[#666a67] hover:text-[#2c2e2d]">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="issueForm" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Plan Başlığı *</label>
+                    <input type="text" id="issueTitle" required placeholder="örn: Cumartesi akşamı sinema bileti al" class="home-input w-full px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Sorumlu Kişi</label>
+                        <input type="text" id="issueAssignee" list="registeredUsersList" placeholder="İkimiz veya seç" class="home-input w-full px-3 py-2 text-sm">
+                        <datalist id="registeredUsersList"></datalist>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Öncelik</label>
+                        <select id="issuePriority" class="home-input w-full px-3 py-2 text-sm">
+                            <option value="Yüksek">Yüksek</option>
+                            <option value="Orta" selected>Orta</option>
+                            <option value="Düşük">Düşük</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#2c2e2d] mb-1.5">Başlangıç Durumu</label>
+                    <select id="issueStatus" class="home-input w-full px-3 py-2 text-sm">
+                        <option value="open">Planlandı</option>
+                        <option value="progress">Devam Ediyor</option>
+                        <option value="done">Tamamlandı</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="toggleModal('issueModal', false)" class="home-btn-secondary px-4 py-2 text-sm font-medium">İptal</button>
+                    <button type="submit" class="home-btn-primary px-4 py-2 text-sm font-semibold">Planı Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase ve Uygulama Mantığı -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Uygulama Durumu
+        let app, auth, db;
+        let currentUser = null;
+        let activeProfile = null; // { username, partnerUsername, pairId, role }
+        let reposData = [];
+        let issuesData = [];
+        let notesData = [];
+        let usersData = [];
+        let unsubscribers = [];
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const SESSION_KEY = `couple_home_session_${appId}`;
+
+        // Firestore ortak koleksiyon yolu yardımcısı
+        function getPublicCol(name) {
+            return collection(db, 'artifacts', appId, 'public', 'data', name);
+        }
+
+        // Yardımcı: Deterministic pairId üret (alfabetik sıralı, küçük harf, boşluksuz)
+        function computePairId(userA, userB) {
+            const cleanA = (userA || '').trim().toLowerCase().replace(/\s+/g, '');
+            const cleanB = (userB || '').trim().toLowerCase().replace(/\s+/g, '');
+            return [cleanA, cleanB].sort().join('_');
+        }
+
+        // Yardımcı: Şifre SHA-256 Özetleme
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function getCurrentUsername() {
+            return activeProfile ? activeProfile.username : 'Yuvadan';
+        }
+
+        // Yardımcı: Auth ekranı sekme geçişi
+        window.switchAuthTab = function(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('registerForm');
+            const loginTab = document.getElementById('authTabLogin');
+            const regTab = document.getElementById('authTabRegister');
+            const msg = document.getElementById('authMessage');
+            msg.classList.add('hidden');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginTab.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-[#2c2e2d] shadow-sm transition-all';
+                regTab.className = 'py-2 text-sm font-medium rounded-lg text-[#666a67] hover:text-[#2c2e2d] transition-all';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regTab.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-[#2c2e2d] shadow-sm transition-all';
+                loginTab.className = 'py-2 text-sm font-medium rounded-lg text-[#666a67] hover:text-[#2c2e2d] transition-all';
+            }
+        }
+
+        function showAuthMessage(text, isError = true) {
+            const el = document.getElementById('authMessage');
+            el.textContent = text;
+            el.className = isError
+                ? 'text-xs p-3 rounded-xl border font-medium bg-[#a64438]/10 border-[#a64438]/30 text-[#a64438]'
+                : 'text-xs p-3 rounded-xl border font-medium bg-[#527362]/10 border-[#527362]/30 text-[#527362]';
+            el.classList.remove('hidden');
+        }
+
+        function enterApp(profile) {
+            activeProfile = profile;
+            localStorage.setItem(SESSION_KEY, JSON.stringify({
+                username: profile.username,
+                partnerUsername: profile.partnerUsername || '',
+                pairId: profile.pairId || '',
+                role: profile.role || 'Yuvada'
+            }));
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+
+            document.getElementById('headerUsername').textContent = profile.username;
+            document.getElementById('headerUserRole').textContent = profile.role || 'Yuvada';
+            document.getElementById('userAvatar').textContent = (profile.username || '?').charAt(0).toUpperCase();
+            document.getElementById('headerPartnerName').textContent = profile.partnerUsername || '-';
+
+            subscribeToData();
+        }
+
+        window.logoutUser = function() {
+            unsubscribers.forEach(unsub => unsub());
+            unsubscribers = [];
+            activeProfile = null;
+            reposData = [];
+            issuesData = [];
+            notesData = [];
+            usersData = [];
+            localStorage.removeItem(SESSION_KEY);
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+            switchAuthTab('login');
+        }
+
+        // Yardımcı: Toast bildirim göster
+        window.showToast = function(message, isError = false) {
+            const box = document.getElementById('toastBox');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+            
+            msg.textContent = message;
+            if (isError) {
+                icon.className = 'fa-solid fa-triangle-exclamation text-[#a64438]';
+            } else {
+                icon.className = 'fa-solid fa-circle-check text-[#527362]';
+            }
+            
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Yardımcı: Modal aç/kapa
+        window.toggleModal = function(modalId, show) {
+            const modal = document.getElementById(modalId);
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Yardımcı: Sekme değiştir
+        window.switchTab = function(tabName) {
+            const tabs = ['repos', 'issues', 'notes'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('border-[#527362]', 'text-[#2c2e2d]', 'font-semibold');
+                    btn.classList.remove('border-transparent', 'text-[#666a67]', 'font-medium');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('border-[#527362]', 'text-[#2c2e2d]', 'font-semibold');
+                    btn.classList.add('border-transparent', 'text-[#666a67]', 'font-medium');
+                }
+            });
+        }
+
+        // Firebase Başlatma ve Kimlik Doğrulama
+        async function initApp() {
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                const statusEl = document.getElementById('connectionStatus');
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#527362]"></span><span class="hidden lg:inline text-[#527362] font-medium">Çevrimiçi</span>`;
+                document.getElementById('userIdDisplay').textContent = `Oturum ID: ${currentUser.uid}`;
+
+                // Kayıtlı oturumu kontrol et
+                const saved = localStorage.getItem(SESSION_KEY);
+                if (saved) {
+                    try {
+                        const parsed = JSON.parse(saved);
+                        if (parsed && parsed.username && parsed.pairId) {
+                            enterApp(parsed);
+                        }
+                    } catch (_) {
+                        localStorage.removeItem(SESSION_KEY);
+                    }
+                }
+            } catch (error) {
+                console.error("Başlatma hatası:", error);
+                const statusEl = document.getElementById('connectionStatus');
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#a64438]"></span><span class="hidden lg:inline text-[#a64438]">Bağlantı Yok</span>`;
+            }
+        }
+
+        // Gerçek Zamanlı Veri Dinleme (Sadece aktif çiftin pairId'si ile filtrelenir)
+        function subscribeToData() {
+            if (!currentUser || !activeProfile || !activeProfile.pairId) return;
+
+            unsubscribers.forEach(unsub => unsub());
+            unsubscribers = [];
+            const myPairId = activeProfile.pairId;
+
+            // 0. Bu çifte ait kullanıcılar
+            unsubscribers.push(onSnapshot(getPublicCol('gh_users'), (snapshot) => {
+                usersData = snapshot.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .filter(u => u.pairId === myPairId);
+                renderUserSuggestions();
+                updateStats();
+            }, (err) => {
+                console.error("Kullanıcı okuma hatası:", err);
+            }));
+
+            // 1. Ortak Linkler
+            unsubscribers.push(onSnapshot(getPublicCol('gh_repos'), (snapshot) => {
+                reposData = snapshot.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .filter(r => r.pairId === myPairId);
+                reposData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderRepos();
+                updateStats();
+            }, (err) => {
+                console.error("Link okuma hatası:", err);
+                showToast("Linkler yüklenirken hata oluştu.", true);
+            }));
+
+            // 2. Birlikte Yapılacaklar
+            unsubscribers.push(onSnapshot(getPublicCol('gh_issues'), (snapshot) => {
+                issuesData = snapshot.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .filter(i => i.pairId === myPairId);
+                issuesData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderIssues();
+                updateStats();
+            }, (err) => {
+                console.error("Plan okuma hatası:", err);
+                showToast("Planlar yüklenirken hata oluştu.", true);
+            }));
+
+            // 3. Birbirimize Notlar
+            unsubscribers.push(onSnapshot(getPublicCol('gh_notes'), (snapshot) => {
+                notesData = snapshot.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .filter(n => n.pairId === myPairId);
+                notesData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderNotes();
+                updateStats();
+            }, (err) => {
+                console.error("Not okuma hatası:", err);
+                showToast("Notlar yüklenirken hata oluştu.", true);
+            }));
+        }
+
+        function renderUserSuggestions() {
+            const datalist = document.getElementById('registeredUsersList');
+            if (!datalist) return;
+            datalist.innerHTML = usersData
+                .map(u => `<option value="${escapeHtml(u.username)}">`)
+                .join('') + `<option value="İkimiz">`;
+        }
+
+        function updateStats() {
+            const openCount = issuesData.filter(i => i.status === 'open' || i.status === 'progress').length;
+            const doneCount = issuesData.filter(i => i.status === 'done').length;
+
+            document.getElementById('statRepos').textContent = reposData.length;
+            document.getElementById('statOpenIssues').textContent = openCount;
+            document.getElementById('statDoneIssues').textContent = doneCount;
+            document.getElementById('statUsers').textContent = usersData.length;
+
+            document.getElementById('badge-repos').textContent = reposData.length;
+            document.getElementById('badge-issues').textContent = issuesData.length;
+            document.getElementById('badge-notes').textContent = notesData.length;
+        }
+
+        // Kategori Renkleri (Unisex Pastel & Toprak Tonları)
+        function getCategoryStyle(cat) {
+            const styles = {
+                'Tatil': 'bg-[#5d7285]/12 text-[#475969] border-[#5d7285]/25',
+                'Film & Dizi': 'bg-[#b98265]/12 text-[#8f5e44] border-[#b98265]/25',
+                'Mekan': 'bg-[#527362]/12 text-[#3e594b] border-[#527362]/25',
+                'Alışveriş': 'bg-[#8a7d6b]/12 text-[#63594b] border-[#8a7d6b]/25',
+                'Hedef': 'bg-[#527362]/15 text-[#2c2e2d] border-[#527362]/30',
+                'Diğer': 'bg-[#eae4d9] text-[#666a67] border-[#d6cfc2]'
+            };
+            return styles[cat] || styles['Diğer'];
+        }
+
+        // Öncelik Renkleri
+        function getPriorityStyle(prio) {
+            if (prio === 'Yüksek') return 'bg-[#a64438]/10 text-[#a64438] border-[#a64438]/25';
+            if (prio === 'Orta') return 'bg-[#b98265]/12 text-[#8f5e44] border-[#b98265]/25';
+            return 'bg-[#5d7285]/12 text-[#475969] border-[#5d7285]/25';
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // ORTAK LİNKLER LİSTESİNİ ÇİZ
+        window.renderRepos = function() {
+            const list = document.getElementById('repoList');
+            const filter = document.getElementById('repoFilter').value;
+            
+            const filtered = filter === 'ALL' ? reposData : reposData.filter(r => r.category === filter);
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="home-card p-10 col-span-full text-center text-[#666a67]">
+                        <i class="fa-regular fa-bookmark text-3xl mb-2 opacity-50 text-[#527362]"></i>
+                        <p class="text-sm font-medium">Bu kategoride henüz kaydedilmiş bir link yok.</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(repo => `
+                <div class="home-card p-4 flex flex-col justify-between hover:border-[#527362]/50 transition-all">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer" 
+                               class="text-[#2c2e2d] font-semibold hover:text-[#527362] flex items-center gap-2 truncate transition-colors">
+                                <i class="fa-solid fa-link text-xs text-[#527362] flex-shrink-0"></i>
+                                <span class="truncate">${escapeHtml(repo.name)}</span>
+                            </a>
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border flex-shrink-0 ${getCategoryStyle(repo.category)}">
+                                ${escapeHtml(repo.category || 'Diğer')}
+                            </span>
+                        </div>
+                        <p class="text-xs text-[#666a67] mt-2.5 line-clamp-2 min-h-[32px] leading-relaxed">
+                            ${escapeHtml(repo.description) || 'Açıklama eklenmemiş.'}
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#e4dfd5]">
+                        <div class="flex items-center gap-3 text-xs text-[#666a67]">
+                            <button onclick="starRepo('${repo.id}', ${repo.stars || 0})" 
+                                    class="flex items-center gap-1 hover:text-[#b98265] transition-colors font-medium" title="Beğen">
+                                <i class="fa-regular fa-star text-[#b98265]"></i>
+                                <span>${repo.stars || 0}</span>
+                            </button>
+                            <span class="truncate max-w-[110px]" title="Ekleyen">
+                                <i class="fa-regular fa-user mr-1 text-[10px]"></i>${escapeHtml(repo.addedBy || 'Yuvadan')}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer" 
+                               class="text-xs text-[#666a67] hover:text-[#527362] p-1" title="Bağlantıyı Aç">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <button onclick="deleteRepo('${repo.id}')" 
+                                    class="text-xs text-[#666a67] hover:text-[#a64438] p-1" title="Sil">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // BİRLİKTE YAPILACAKLAR PANOSUNU ÇİZ
+        function renderIssues() {
+            const cols = {
+                open: document.getElementById('col-open'),
+                progress: document.getElementById('col-progress'),
+                done: document.getElementById('col-done')
+            };
+
+            const counts = { open: 0, progress: 0, done: 0 };
+            cols.open.innerHTML = '';
+            cols.progress.innerHTML = '';
+            cols.done.innerHTML = '';
+
+            issuesData.forEach(issue => {
+                const st = ['open', 'progress', 'done'].includes(issue.status) ? issue.status : 'open';
+                counts[st]++;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-[#e4dfd5] rounded-xl p-3.5 space-y-2.5 shadow-sm hover:border-[#527362]/40 transition-all';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="text-sm font-medium text-[#2c2e2d] leading-snug ${st === 'done' ? 'line-through text-[#8c908b]' : ''}">
+                            ${escapeHtml(issue.title)}
+                        </p>
+                        <button onclick="deleteIssue('${issue.id}')" class="text-[#9a9d98] hover:text-[#a64438] text-xs flex-shrink-0" title="Sil">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                        <span class="px-2 py-0.5 rounded-full border font-medium ${getPriorityStyle(issue.priority)}">
+                            ${escapeHtml(issue.priority || 'Orta')}
+                        </span>
+                        ${issue.assignee ? `
+                            <span class="bg-[#f5f2eb] border border-[#e4dfd5] text-[#2c2e2d] px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <i class="fa-regular fa-user text-[10px] text-[#527362]"></i>
+                                ${escapeHtml(issue.assignee)}
+                            </span>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-[#e4dfd5]/70">
+                        <span class="text-[10px] text-[#666a67] font-medium">Taşı:</span>
+                        <div class="flex gap-1">
+                            ${st !== 'open' ? `<button onclick="moveIssue('${issue.id}', 'open')" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#f5f2eb] hover:bg-[#5d7285]/15 hover:text-[#475969] text-[#666a67]">Planlandı</button>` : ''}
+                            ${st !== 'progress' ? `<button onclick="moveIssue('${issue.id}', 'progress')" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#f5f2eb] hover:bg-[#b98265]/15 hover:text-[#8f5e44] text-[#666a67]">Sürüyor</button>` : ''}
+                            ${st !== 'done' ? `<button onclick="moveIssue('${issue.id}', 'done')" class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#f5f2eb] hover:bg-[#527362]/15 hover:text-[#3e594b] text-[#666a67]">Bitti</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                cols[st].appendChild(card);
+            });
+
+            document.getElementById('count-open').textContent = counts.open;
+            document.getElementById('count-progress').textContent = counts.progress;
+            document.getElementById('count-done').textContent = counts.done;
+
+            Object.keys(cols).forEach(k => {
+                if (counts[k] === 0) {
+                    cols[k].innerHTML = `<p class="text-xs text-center text-[#666a67] py-8">Bu alanda henüz plan yok.</p>`;
+                }
+            });
+        }
+
+        // BİRBİRİMİZE NOTLARI ÇİZ
+        function renderNotes() {
+            const list = document.getElementById('notesList');
+            if (notesData.length === 0) {
+                list.innerHTML = `
+                    <div class="home-card p-8 text-center text-[#666a67]">
+                        <i class="fa-regular fa-note-sticky text-2xl mb-2 opacity-50 text-[#b98265]"></i>
+                        <p class="text-sm font-medium">Henüz not bırakılmadı. İlk notu sen yaz!</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = notesData.map(note => {
+                const dateStr = note.createdAt ? new Date(note.createdAt).toLocaleString('tr-TR', { 
+                    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' 
+                }) : '';
+                return `
+                    <div class="home-card p-4 flex items-start justify-between gap-3">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="font-semibold text-[#2c2e2d] flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-full bg-[#527362]/15 text-[#527362] text-[10px] font-bold flex items-center justify-center uppercase">
+                                        ${escapeHtml((note.author || '?').charAt(0))}
+                                    </span>
+                                    ${escapeHtml(note.author || 'Yuvadan')}
+                                </span>
+                                <span class="text-[#9a9d98]">• ${dateStr}</span>
+                            </div>
+                            <p class="text-sm text-[#2c2e2d] whitespace-pre-wrap leading-relaxed pl-6">${escapeHtml(note.content)}</p>
+                        </div>
+                        <button onclick="deleteNote('${note.id}')" class="text-[#9a9d98] hover:text-[#a64438] text-xs p-1" title="Sil">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // FORM İŞLEMLERİ: Yeni Link Ekle
+        document.getElementById('repoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !activeProfile) return showToast("Bağlantı bekleniyor...", true);
+
+            try {
+                await addDoc(getPublicCol('gh_repos'), {
+                    name: document.getElementById('repoName').value.trim(),
+                    url: document.getElementById('repoUrl').value.trim(),
+                    category: document.getElementById('repoCategory').value,
+                    description: document.getElementById('repoDesc').value.trim(),
+                    stars: 0,
+                    addedBy: getCurrentUsername(),
+                    pairId: activeProfile.pairId,
+                    createdAt: Date.now()
+                });
+                e.target.reset();
+                toggleModal('repoModal', false);
+                showToast("Link listeye eklendi!");
+            } catch (err) {
+                console.error(err);
+                showToast("Link eklenirken hata oluştu.", true);
+            }
+        });
+
+        window.starRepo = async function(id, currentStars) {
+            if (!currentUser) return;
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gh_repos', id), {
+                    stars: (currentStars || 0) + 1
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.deleteRepo = async function(id) {
+            if (!currentUser) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gh_repos', id));
+                showToast("Link silindi.");
+            } catch (err) {
+                console.error(err);
+                showToast("Silme işlemi başarısız.", true);
+            }
+        }
+
+        // FORM İŞLEMLERİ: Yeni Plan Ekle
+        document.getElementById('issueForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !activeProfile) return showToast("Bağlantı bekleniyor...", true);
+
+            try {
+                await addDoc(getPublicCol('gh_issues'), {
+                    title: document.getElementById('issueTitle').value.trim(),
+                    assignee: document.getElementById('issueAssignee').value.trim(),
+                    priority: document.getElementById('issuePriority').value,
+                    status: document.getElementById('issueStatus').value,
+                    createdBy: getCurrentUsername(),
+                    pairId: activeProfile.pairId,
+                    createdAt: Date.now()
+                });
+                e.target.reset();
+                toggleModal('issueModal', false);
+                showToast("Plan eklendi!");
+            } catch (err) {
+                console.error(err);
+                showToast("Plan eklenirken hata oluştu.", true);
+            }
+        });
+
+        window.moveIssue = async function(id, newStatus) {
+            if (!currentUser) return;
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gh_issues', id), {
+                    status: newStatus
+                });
+            } catch (err) {
+                console.error(err);
+                showToast("Durum güncellenemedi.", true);
+            }
+        }
+
+        window.deleteIssue = async function(id) {
+            if (!currentUser) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gh_issues', id));
+                showToast("Plan silindi.");
+            } catch (err) {
+                console.error(err);
+                showToast("Plan silinemedi.", true);
+            }
+        }
+
+        // FORM İŞLEMLERİ: Not Ekle
+        document.getElementById('noteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !activeProfile) return showToast("Bağlantı bekleniyor...", true);
+
+            const content = document.getElementById('noteContent').value.trim();
+            if (!content) return;
+
+            try {
+                await addDoc(getPublicCol('gh_notes'), {
+                    content: content,
+                    author: getCurrentUsername(),
+                    pairId: activeProfile.pairId,
+                    createdAt: Date.now()
+                });
+                document.getElementById('noteContent').value = '';
+                showToast("Not bırakıldı!");
+            } catch (err) {
+                console.error(err);
+                showToast("Not gönderilemedi.", true);
+            }
+        });
+
+        window.deleteNote = async function(id) {
+            if (!currentUser) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gh_notes', id));
+                showToast("Not silindi.");
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // GİRİŞ FORMU
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return showAuthMessage("Sunucu bağlantısı bekleniyor...");
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+
+            try {
+                const pwHash = await hashPassword(password);
+                const snap = await getDocs(getPublicCol('gh_users'));
+                const found = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .find(u => (u.username || '').toLowerCase() === username.toLowerCase());
+
+                if (!found) {
+                    showAuthMessage("Bu kullanıcı adı bulunamadı. Önce 'Kayıt Ol' sekmesinden hesap oluştur.");
+                } else if (found.passwordHash !== pwHash) {
+                    showAuthMessage("Şifre hatalı. Lütfen tekrar dene.");
+                } else {
+                    const pairId = found.pairId || computePairId(found.username, found.partnerUsername || found.username);
+                    enterApp({
+                        username: found.username,
+                        partnerUsername: found.partnerUsername || '-',
+                        pairId: pairId,
+                        role: found.role || 'Yuvada'
+                    });
+                    showToast(`Hoş geldin, ${found.username}!`);
+                }
+            } catch (err) {
+                console.error(err);
+                showAuthMessage("Giriş sırasında bir hata oluştu.");
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // KAYIT FORMU
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return showAuthMessage("Sunucu bağlantısı bekleniyor...");
+
+            const username = document.getElementById('regUsername').value.trim();
+            const partnerUsername = document.getElementById('regPartnerUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regPasswordConfirm').value;
+            const role = document.getElementById('regRole').value.trim() || 'Yuvada';
+            const btn = document.getElementById('registerBtn');
+
+            if (password !== confirm) {
+                return showAuthMessage("Şifreler eşleşmiyor.");
+            }
+            if (!partnerUsername || partnerUsername.toLowerCase() === username.toLowerCase()) {
+                return showAuthMessage("Lütfen kendinden farklı, geçerli bir partner kullanıcı adı gir.");
+            }
+
+            btn.disabled = true;
+            try {
+                const snap = await getDocs(getPublicCol('gh_users'));
+                const exists = snap.docs.some(d => (d.data().username || '').toLowerCase() === username.toLowerCase());
+
+                if (exists) {
+                    showAuthMessage("Bu kullanıcı adı zaten alınmış. Başka bir ad seç veya giriş yap.");
+                } else {
+                    const pwHash = await hashPassword(password);
+                    const pairId = computePairId(username, partnerUsername);
+                    await addDoc(getPublicCol('gh_users'), {
+                        username: username,
+                        partnerUsername: partnerUsername,
+                        pairId: pairId,
+                        passwordHash: pwHash,
+                        role: role,
+                        createdAt: Date.now()
+                    });
+                    enterApp({ username, partnerUsername, pairId, role });
+                    showToast(`Ortak yuvanız hazır! Hoş geldin, ${username}!`);
+                }
+            } catch (err) {
+                console.error(err);
+                showAuthMessage("Kayıt sırasında bir hata oluştu.");
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Başlat
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
