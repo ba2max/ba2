@@ -31,10 +31,9 @@
       min-height: 100vh;
       line-height: 1.5;
     }
-
     .hidden { display: none !important; }
 
-    /* Auth Screen */
+    /* Auth */
     .auth-wrap {
       min-height: 100vh;
       display: flex;
@@ -51,10 +50,7 @@
       padding: 28px 24px;
       box-shadow: var(--shadow);
     }
-    .brand-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    .brand-header { text-align: center; margin-bottom: 20px; }
     .brand-badge {
       display: inline-block;
       background: var(--surface);
@@ -65,15 +61,8 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .brand-header h1 {
-      font-size: 24px;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .brand-header p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .brand-header h1 { font-size: 24px; margin-bottom: 4px; }
+    .brand-header p { font-size: 13px; color: var(--muted); }
 
     .tabs {
       display: grid;
@@ -92,7 +81,6 @@
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
-      transition: 0.2s;
     }
     .tab-btn.active {
       background: var(--card);
@@ -107,25 +95,10 @@
       margin-bottom: 14px;
       border: 1px solid transparent;
     }
-    .status-error {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: #ebcaca;
-    }
-    .status-success {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: #c7dfd2;
-    }
+    .status-error { background: var(--danger-bg); color: var(--danger); border-color: #ebcaca; }
 
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     .field input, .field textarea, .field select {
       width: 100%;
       padding: 11px 12px;
@@ -135,36 +108,23 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s;
     }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      border-color: var(--primary);
-    }
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
 
     .btn {
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 11px 14px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.18s;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
+    .btn-accent { background: var(--accent); color: #fff; }
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border);
@@ -173,19 +133,10 @@
       padding: 8px 12px;
       font-size: 13px;
     }
-    .btn-sm {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #ebcaca;
-    }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #ebcaca; }
 
-    /* App Layout */
+    /* App */
     .topbar {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -195,7 +146,7 @@
       z-index: 10;
     }
     .topbar-inner {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -203,61 +154,69 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .user-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .user-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      text-transform: uppercase;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px;
     }
     .pill {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--primary);
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--surface); color: var(--primary);
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-    }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px 44px; }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .stat-card {
-      background: var(--card);
+    /* Pet Room Hero */
+    .room-card {
+      background: linear-gradient(145deg, #fffdf9 0%, #f3ede1 100%);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 24px; font-weight: 700; color: var(--primary); margin-top: 4px; }
-
-    .grid {
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
+      grid-template-columns: minmax(220px, 280px) 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
     }
+    @media (max-width: 720px) {
+      .room-card { grid-template-columns: 1fr; text-align: center; }
+    }
+    .pet-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-svg {
+      width: 150px;
+      height: 130px;
+      animation: floatCat 3.4s ease-in-out infinite;
+    }
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .pet-mood { font-size: 12px; font-weight: 700; color: var(--primary); }
+
+    .bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+    .bar-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .track { height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+    .fill-warm { background: var(--accent); }
+
+    .care-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -265,21 +224,11 @@
       padding: 18px;
       box-shadow: var(--shadow);
     }
-    .panel h2 {
-      font-size: 17px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .panel h2 { font-size: 17px; margin-bottom: 12px; }
 
     .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-      max-height: 420px;
-      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      margin-top: 14px; max-height: 410px; overflow-y: auto;
     }
     .item {
       background: var(--bg);
@@ -287,71 +236,33 @@
       border-radius: 12px;
       padding: 12px;
     }
-    .item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+    .letter-item {
+      background: #fffaf1;
+      border-left: 4px solid var(--accent);
     }
-    .item-title {
-      font-weight: 600;
-      font-size: 14px;
-      word-break: break-word;
-    }
-    .item-meta {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 6px;
-    }
-    .item-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .link-a {
-      color: var(--primary);
-      font-size: 13px;
-      text-decoration: none;
-      word-break: break-all;
-    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .item-title { font-weight: 600; font-size: 14px; word-break: break-word; }
+    .item-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .link-a { color: var(--primary); font-size: 13px; text-decoration: none; word-break: break-all; }
     .link-a:hover { text-decoration: underline; }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-    }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface); }
     .badge-open { background: #f4ebe1; color: #8c5a3c; }
     .badge-doing { background: #e6eef5; color: #3d6382; }
     .badge-done { background: var(--success-bg); color: var(--success); }
-
-    .empty {
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-      padding: 18px 8px;
-    }
+    .empty { font-size: 13px; color: var(--muted); text-align: center; padding: 18px 8px; }
   </style>
 </head>
 <body>
 
-  <!-- GİRİŞ / KAYIT EKRANI -->
+  <!-- AUTH -->
   <div id="authView" class="auth-wrap">
     <div class="auth-card">
       <div class="brand-header">
-        <span class="brand-badge">Ortak Yaşam Alanı</span>
+        <span class="brand-badge">Evcil Hayvan & Mektup Kutusu</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p>E-posta gerekmeden kullanıcı adı ve partner eşleşmesiyle giriş yap.</p>
+        <p>Ortak kedinize bakın, mektup bırakın ve planlarınızı birlikte yönetin.</p>
       </div>
 
       <div class="tabs">
@@ -361,11 +272,10 @@
 
       <div id="authStatus" class="status-box hidden"></div>
 
-      <!-- Giriş Formu -->
       <form id="loginForm">
         <div class="field">
           <label for="loginUser">Kullanıcı Adı</label>
-          <input id="loginUser" type="text" required placeholder="Örn: batuhan" />
+          <input id="loginUser" type="text" required placeholder="Örn: Test1" />
         </div>
         <div class="field">
           <label for="loginPass">Şifre</label>
@@ -374,7 +284,6 @@
         <button class="btn btn-primary" type="submit">Yuvaya Giriş Yap</button>
       </form>
 
-      <!-- Kayıt Formu -->
       <form id="registerForm" class="hidden">
         <div class="field">
           <label for="regUser">Kullanıcı Adı *</label>
@@ -391,18 +300,18 @@
         <div class="field">
           <label for="regPartner">Partnerinin Kullanıcı Adı *</label>
           <input id="regPartner" type="text" required placeholder="Örn: Test2" />
-          <div class="hint">İkiniz de birbirinizin kullanıcı adını yazdığınızda otomatik olarak aynı ortak yuvaya bağlanırsınız.</div>
+          <div class="hint">İkiniz de birbirinizin kullanıcı adını yazdığınızda aynı yuvaya düşersiniz.</div>
         </div>
         <div class="field">
-          <label for="regNote">Kısa Not / Hitap (İsteğe bağlı)</label>
-          <input id="regNote" type="text" placeholder="Örn: Evin Şefi, Planlayıcı" />
+          <label for="regNote">Kısa Hitap (İsteğe bağlı)</label>
+          <input id="regNote" type="text" placeholder="Örn: Mektupçu, Mama Şefi" />
         </div>
         <button class="btn btn-primary" type="submit">Yuvayı Oluştur ve Gir</button>
       </form>
     </div>
   </div>
 
-  <!-- ANA PANEL -->
+  <!-- APP -->
   <div id="appView" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
@@ -414,7 +323,7 @@
               <span id="displayRole" class="pill" style="margin-left:6px;"></span>
             </div>
             <div style="font-size:12px; color:var(--muted);">
-              Partner: <strong id="displayPartner">-</strong> • Yuva Kodu: <span id="displayPair">-</span>
+              Partner: <strong id="displayPartner">-</strong> • Yuva: <span id="displayPair">-</span>
             </div>
           </div>
         </div>
@@ -423,50 +332,90 @@
     </header>
 
     <main class="container">
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-label">Ortak Linkler</div>
-          <div id="statLinks" class="stat-val">0</div>
+      <!-- Ortak Evcil Hayvan -->
+      <section class="room-card">
+        <div class="pet-stage">
+          <svg id="catSvg" class="cat-svg" viewBox="0 0 160 140" aria-label="Ortak Kedi">
+            <!-- Kulaklar -->
+            <polygon points="34,58 46,18 68,48" fill="#527362" />
+            <polygon points="126,58 114,18 92,48" fill="#527362" />
+            <polygon points="42,52 49,28 62,46" fill="#dfb39b" />
+            <polygon points="118,52 111,28 98,46" fill="#dfb39b" />
+            <!-- Baş -->
+            <ellipse cx="80" cy="74" rx="46" ry="38" fill="#fffdf9" stroke="#527362" stroke-width="3" />
+            <!-- Kedi deseni -->
+            <circle cx="104" cy="60" r="13" fill="#b98265" opacity="0.45" />
+            <!-- Gözler -->
+            <circle cx="62" cy="72" r="5.5" fill="#2f3530" />
+            <circle cx="98" cy="72" r="5.5" fill="#2f3530" />
+            <circle cx="64" cy="70" r="1.8" fill="#fff" />
+            <circle cx="100" cy="70" r="1.8" fill="#fff" />
+            <!-- Burun & Ağız -->
+            <polygon points="80,79 75,85 85,85" fill="#b98265" />
+            <path id="catMouth" d="M72 90 Q80 97 88 90" fill="none" stroke="#2f3530" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Yanaklar -->
+            <circle cx="53" cy="83" r="6" fill="#e4a993" opacity="0.55" />
+            <circle cx="107" cy="83" r="6" fill="#e4a993" opacity="0.55" />
+            <!-- Gövde -->
+            <ellipse cx="80" cy="122" rx="34" ry="16" fill="#efeae0" stroke="#527362" stroke-width="2.5" />
+          </svg>
+          <div id="petMood" class="pet-mood">Mırıldanıyor • Sev. 1</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Açık Planlar</div>
-          <div id="statOpen" class="stat-val">0</div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:20px;">Yuvamızın Kedisi: <span id="petName">Pofuduk</span></h2>
+            <span id="petXpBadge" class="pill">0 XP</span>
+          </div>
+          <p style="font-size:13px; color:var(--muted); margin-top:4px;">
+            Mektup bıraktıkça, plan tamamladıkça veya mama verdikçe birlikte büyür.
+          </p>
+
+          <div class="bars">
+            <div class="bar-box">
+              <div class="bar-top"><span>Tokluk</span><span id="hungerVal">70%</span></div>
+              <div class="track"><div id="hungerBar" class="fill fill-warm" style="width:70%;"></div></div>
+            </div>
+            <div class="bar-box">
+              <div class="bar-top"><span>Mutluluk</span><span id="happyVal">75%</span></div>
+              <div class="track"><div id="happyBar" class="fill" style="width:75%;"></div></div>
+            </div>
+          </div>
+
+          <div class="care-actions">
+            <button id="feedBtn" class="btn btn-sm btn-accent" type="button">Mama Ver (+15 Tokluk)</button>
+            <button id="petBtn" class="btn btn-sm btn-primary" type="button">Sev (+15 Mutluluk)</button>
+            <button id="renamePetBtn" class="btn btn-sm btn-outline" type="button">İsmini Değiştir</button>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Tamamlananlar</div>
-          <div id="statDone" class="stat-val">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Birbirimize Notlar</div>
-          <div id="statNotes" class="stat-val">0</div>
-        </div>
-      </div>
+      </section>
 
       <div class="grid">
-        <!-- Ortak Linkler & Listeler -->
+        <!-- Mektup Kutusu -->
         <section class="panel">
-          <h2>Ortak Linkler & Listeler</h2>
-          <form id="linkForm">
+          <h2>Mektup Kutusu</h2>
+          <form id="letterForm">
             <div class="field">
-              <input id="linkTitle" type="text" required placeholder="Başlık (Örn: Tatil oteli, Film önerisi)" />
+              <input id="letterTitle" type="text" required placeholder="Mektup başlığı (Örn: Bugün seni düşündüm)" />
             </div>
             <div class="field">
-              <input id="linkUrl" type="url" required placeholder="https://..." />
+              <textarea id="letterText" rows="3" required placeholder="Partnerine içinden geçen mektubu yaz..."></textarea>
             </div>
             <div class="field">
-              <input id="linkCat" type="text" placeholder="Kategori (Örn: Film, Gezi, Alışveriş)" />
+              <label for="letterUnlock" style="font-size:12px; color:var(--muted);">Zaman Kilidi (İsteğe bağlı)</label>
+              <input id="letterUnlock" type="datetime-local" />
             </div>
-            <button class="btn btn-primary" type="submit">Link Ekle</button>
+            <button class="btn btn-accent" type="submit">Mektubu Bırak (+10 XP)</button>
           </form>
-          <div id="linkList" class="item-list"></div>
+          <div id="letterList" class="item-list"></div>
         </section>
 
-        <!-- Birlikte Yapılacaklar -->
+        <!-- Ortak Planlar -->
         <section class="panel">
           <h2>Birlikte Yapılacaklar</h2>
           <form id="taskForm">
             <div class="field">
-              <input id="taskTitle" type="text" required placeholder="Yapılacak plan veya görev..." />
+              <input id="taskTitle" type="text" required placeholder="Birlikte yapılacak plan..." />
             </div>
             <div class="field">
               <select id="taskPriority">
@@ -475,21 +424,24 @@
                 <option value="Düşük">Öncelik: Düşük</option>
               </select>
             </div>
-            <button class="btn btn-accent" type="submit">Plan Ekle</button>
+            <button class="btn btn-primary" type="submit">Plan Ekle</button>
           </form>
           <div id="taskList" class="item-list"></div>
         </section>
 
-        <!-- Birbirimize Notlar -->
+        <!-- Ortak Linkler -->
         <section class="panel">
-          <h2>Birbirimize Notlar</h2>
-          <form id="noteForm">
+          <h2>Ortak Linkler & Listeler</h2>
+          <form id="linkForm">
             <div class="field">
-              <textarea id="noteText" rows="3" required placeholder="Partnerine küçük bir not bırak..."></textarea>
+              <input id="linkTitle" type="text" required placeholder="Başlık (Örn: Film, rota, hediye)" />
             </div>
-            <button class="btn btn-primary" type="submit">Not Bırak</button>
+            <div class="field">
+              <input id="linkUrl" type="url" required placeholder="https://..." />
+            </div>
+            <button class="btn btn-outline" style="width:100%;" type="submit">Link Kaydet</button>
           </form>
-          <div id="noteList" class="item-list"></div>
+          <div id="linkList" class="item-list"></div>
         </section>
       </div>
     </main>
@@ -498,17 +450,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      setDoc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      query,
-      where,
-      onSnapshot
+      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -524,10 +466,10 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Helpers
     const $ = (id) => document.getElementById(id);
     const norm = (s) => (s || "").trim().toLowerCase();
     const makePairId = (u1, u2) => [norm(u1), norm(u2)].sort().join("_");
+    const clamp = (n, min = 0, max = 100) => Math.max(min, Math.min(max, n));
 
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
@@ -535,17 +477,19 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function showStatus(msg, type = "error") {
-      const el = $("authStatus");
-      el.textContent = msg;
-      el.className = "status-box " + (type === "success" ? "status-success" : "status-error");
-      el.classList.remove("hidden");
-    }
-    function hideStatus() {
-      $("authStatus").classList.add("hidden");
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
     }
 
-    // Tabs
+    function showStatus(msg) {
+      const el = $("authStatus");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+    function hideStatus() { $("authStatus").classList.add("hidden"); }
+
     $("tabLogin").addEventListener("click", () => {
       $("tabLogin").classList.add("active");
       $("tabRegister").classList.remove("active");
@@ -561,8 +505,8 @@
       hideStatus();
     });
 
-    // Session state
     let currentUser = null;
+    let currentPet = { name: "Pofuduk", hunger: 70, happiness: 75, xp: 0 };
     let unsubs = [];
 
     function clearListeners() {
@@ -570,91 +514,61 @@
       unsubs = [];
     }
 
-    function saveSession(user) {
-      localStorage.setItem("ortakyuvam_user", JSON.stringify(user));
-    }
+    function saveSession(user) { localStorage.setItem("ortakyuvam_user", JSON.stringify(user)); }
     function loadSession() {
       try { return JSON.parse(localStorage.getItem("ortakyuvam_user") || "null"); }
       catch { return null; }
     }
 
-    // Register
     $("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       hideStatus();
-
       const usernameRaw = $("regUser").value.trim();
       const partnerRaw = $("regPartner").value.trim();
       const pass = $("regPass").value;
       const pass2 = $("regPass2").value;
-      const role = $("regNote").value.trim() || "Ortak";
-
+      const role = $("regNote").value.trim() || "Yuva Ortağı";
       const username = norm(usernameRaw);
       const partner = norm(partnerRaw);
 
       if (!username || !partner) return showStatus("Kullanıcı adı ve partner adı zorunlu.");
       if (username === partner) return showStatus("Kendi kullanıcı adını partner olarak yazamazsın.");
-      if (pass !== pass2) return showStatus("Şifreler birbiriyle eşleşmiyor.");
+      if (pass !== pass2) return showStatus("Şifreler eşleşmiyor.");
 
       try {
-        const userRef = doc(db, "gh_users", username);
-        const snap = await getDoc(userRef);
-        if (snap.exists()) {
-          return showStatus("Bu kullanıcı adı zaten alınmış. Giriş yapabilirsin.");
-        }
-
-        const passHash = await sha256(pass);
+        const ref = doc(db, "gh_users", username);
+        const snap = await getDoc(ref);
+        if (snap.exists()) return showStatus("Bu kullanıcı adı zaten alınmış. Giriş yap.");
         const pairId = makePairId(username, partner);
         const userData = {
-          username,
-          displayName: usernameRaw,
-          partner,
-          partnerDisplay: partnerRaw,
-          pairId,
-          role,
-          passHash,
-          createdAt: Date.now()
+          username, displayName: usernameRaw, partner, partnerDisplay: partnerRaw,
+          pairId, role, passHash: await sha256(pass), createdAt: Date.now()
         };
-
-        await setDoc(userRef, userData);
+        await setDoc(ref, userData);
         saveSession(userData);
         enterApp(userData);
       } catch (err) {
-        console.error(err);
-        showStatus("Kayıt hatası: " + (err.message || "Firestore bağlantısı kurulamadı."));
+        showStatus("Kayıt hatası: " + (err.message || "Bağlantı sorunu"));
       }
     });
 
-    // Login
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       hideStatus();
-
       const username = norm($("loginUser").value);
       const pass = $("loginPass").value;
-
       try {
-        const userRef = doc(db, "gh_users", username);
-        const snap = await getDoc(userRef);
-        if (!snap.exists()) {
-          return showStatus("Böyle bir kullanıcı bulunamadı. Önce Kayıt Ol sekmesini kullan.");
-        }
-
+        const snap = await getDoc(doc(db, "gh_users", username));
+        if (!snap.exists()) return showStatus("Kullanıcı bulunamadı. Önce Kayıt Ol.");
         const userData = snap.data();
-        const passHash = await sha256(pass);
-        if (userData.passHash !== passHash) {
-          return showStatus("Şifre yanlış.");
-        }
-
+        if (userData.passHash !== await sha256(pass)) return showStatus("Şifre yanlış.");
         saveSession(userData);
         enterApp(userData);
       } catch (err) {
-        console.error(err);
-        showStatus("Giriş hatası: " + (err.message || "Firestore bağlantısı kurulamadı."));
+        showStatus("Giriş hatası: " + (err.message || "Bağlantı sorunu"));
       }
     });
 
-    // Logout
     $("logoutBtn").addEventListener("click", () => {
       clearListeners();
       currentUser = null;
@@ -663,138 +577,145 @@
       $("authView").classList.remove("hidden");
     });
 
-    // Enter App & Subscribe
+    function renderPet(pet) {
+      currentPet = { ...currentPet, ...pet };
+      const level = Math.floor((currentPet.xp || 0) / 50) + 1;
+      $("petName").textContent = currentPet.name || "Pofuduk";
+      $("petXpBadge").textContent = `${currentPet.xp || 0} XP`;
+      $("hungerVal").textContent = `${currentPet.hunger}%`;
+      $("happyVal").textContent = `${currentPet.happiness}%`;
+      $("hungerBar").style.width = `${currentPet.hunger}%`;
+      $("happyBar").style.width = `${currentPet.happiness}%`;
+
+      const mood = currentPet.happiness >= 75 ? "Mutlu ve mırıldanıyor"
+        : currentPet.hunger < 35 ? "Karnı zil çalıyor" : "Yuvada dinleniyor";
+      $("petMood").textContent = `${mood} • Sev. ${level}`;
+    }
+
+    async function updatePet(delta) {
+      if (!currentUser) return;
+      const petRef = doc(db, "couple_pets", currentUser.pairId);
+      const next = {
+        pairId: currentUser.pairId,
+        name: currentPet.name || "Pofuduk",
+        hunger: clamp((currentPet.hunger ?? 70) + (delta.hunger || 0)),
+        happiness: clamp((currentPet.happiness ?? 75) + (delta.happiness || 0)),
+        xp: Math.max(0, (currentPet.xp || 0) + (delta.xp || 0))
+      };
+      await setDoc(petRef, next, { merge: true });
+    }
+
+    $("feedBtn").addEventListener("click", () => updatePet({ hunger: 15, xp: 5 }));
+    $("petBtn").addEventListener("click", () => updatePet({ happiness: 15, xp: 5 }));
+    $("renamePetBtn").addEventListener("click", async () => {
+      const nextName = prompt("Kedinizin yeni adı:", currentPet.name || "Pofuduk");
+      if (nextName && nextName.trim()) {
+        await updatePet({ name: nextName.trim().slice(0, 24) });
+      }
+    });
+
     function enterApp(user) {
       currentUser = user;
       $("authView").classList.add("hidden");
       $("appView").classList.remove("hidden");
 
       $("displayUser").textContent = user.displayName || user.username;
-      $("displayRole").textContent = user.role || "Ortak";
+      $("displayRole").textContent = user.role || "Yuva Ortağı";
       $("displayPartner").textContent = user.partnerDisplay || user.partner;
       $("displayPair").textContent = user.pairId;
       $("userAvatar").textContent = (user.displayName || user.username).charAt(0).toUpperCase();
 
       clearListeners();
 
-      // 1. Links
-      const linksQ = query(collection(db, "couple_links"), where("pairId", "==", user.pairId));
-      unsubs.push(onSnapshot(linksQ, (snap) => {
+      // Pet doc
+      const petRef = doc(db, "couple_pets", user.pairId);
+      unsubs.push(onSnapshot(petRef, (snap) => {
+        if (snap.exists()) renderPet(snap.data());
+        else setDoc(petRef, { pairId: user.pairId, name: "Pofuduk", hunger: 70, happiness: 75, xp: 0 }, { merge: true });
+      }));
+
+      // Letters
+      unsubs.push(onSnapshot(query(collection(db, "couple_letters"), where("pairId", "==", user.pairId)), (snap) => {
         const items = [];
         snap.forEach(d => items.push({ id: d.id, ...d.data() }));
         items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        $("statLinks").textContent = items.length;
-        renderLinks(items);
+        const now = Date.now();
+        $("letterList").innerHTML = items.length ? items.map(it => {
+          const locked = it.unlockAt && it.unlockAt > now;
+          return `
+            <div class="item letter-item">
+              <div class="item-top">
+                <div class="item-title">${locked ? "Zaman Kilitli Mektup" : escapeHtml(it.title)}</div>
+                <span class="badge">${locked ? "Kilitli" : "Açık"}</span>
+              </div>
+              <div style="font-size:13px; white-space:pre-wrap;">
+                ${locked ? `Bu mektup ${new Date(it.unlockAt).toLocaleString("tr-TR")} tarihinde açılacak.` : escapeHtml(it.text)}
+              </div>
+              <div class="item-meta">
+                <span>${escapeHtml(it.author)}</span>
+                <span>${new Date(it.createdAt || now).toLocaleString("tr-TR")}</span>
+                <button class="btn btn-sm btn-danger" onclick="window.delDoc('couple_letters','${it.id}')">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty">Henüz mektup bırakılmadı.</div>`;
       }));
 
-      // 2. Tasks
-      const tasksQ = query(collection(db, "couple_tasks"), where("pairId", "==", user.pairId));
-      unsubs.push(onSnapshot(tasksQ, (snap) => {
+      // Tasks
+      unsubs.push(onSnapshot(query(collection(db, "couple_tasks"), where("pairId", "==", user.pairId)), (snap) => {
         const items = [];
         snap.forEach(d => items.push({ id: d.id, ...d.data() }));
         items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        $("statOpen").textContent = items.filter(x => x.status !== "Tamamlandı").length;
-        $("statDone").textContent = items.filter(x => x.status === "Tamamlandı").length;
-        renderTasks(items);
+        $("taskList").innerHTML = items.length ? items.map(it => {
+          const cls = it.status === "Tamamlandı" ? "badge-done" : (it.status === "Devam Ediyor" ? "badge-doing" : "badge-open");
+          return `
+            <div class="item">
+              <div class="item-top">
+                <div class="item-title">${escapeHtml(it.title)}</div>
+                <span class="badge ${cls}">${escapeHtml(it.status)}</span>
+              </div>
+              <div class="item-meta"><span>${escapeHtml(it.priority || "Normal")}</span><span>• ${escapeHtml(it.author)}</span></div>
+              <div class="item-actions">
+                ${it.status !== "Tamamlandı" ? `<button class="btn btn-sm btn-primary" onclick="window.completeTask('${it.id}')">Tamamla (+10 XP)</button>` : ""}
+                <button class="btn btn-sm btn-danger" onclick="window.delDoc('couple_tasks','${it.id}')">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty">Henüz ortak plan yok.</div>`;
       }));
 
-      // 3. Notes
-      const notesQ = query(collection(db, "couple_notes"), where("pairId", "==", user.pairId));
-      unsubs.push(onSnapshot(notesQ, (snap) => {
+      // Links
+      unsubs.push(onSnapshot(query(collection(db, "couple_links"), where("pairId", "==", user.pairId)), (snap) => {
         const items = [];
         snap.forEach(d => items.push({ id: d.id, ...d.data() }));
         items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        $("statNotes").textContent = items.length;
-        renderNotes(items);
-      }));
-    }
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
-    }
-
-    function renderLinks(items) {
-      const box = $("linkList");
-      if (!items.length) {
-        box.innerHTML = `<div class="empty">Henüz ortak link eklenmedi.</div>`;
-        return;
-      }
-      box.innerHTML = items.map(it => `
-        <div class="item">
-          <div class="item-top">
-            <div class="item-title">${escapeHtml(it.title)}</div>
-            <span class="badge">${escapeHtml(it.category || "Genel")}</span>
-          </div>
-          <a class="link-a" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">${escapeHtml(it.url)}</a>
-          <div class="item-meta">
-            <span>Ekleyen: ${escapeHtml(it.author)}</span>
-            <button class="btn btn-sm btn-danger" onclick="window.delDoc('couple_links','${it.id}')">Sil</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderTasks(items) {
-      const box = $("taskList");
-      if (!items.length) {
-        box.innerHTML = `<div class="empty">Henüz birlikte yapılacak bir plan yok.</div>`;
-        return;
-      }
-      box.innerHTML = items.map(it => {
-        const cls = it.status === "Tamamlandı" ? "badge-done" : (it.status === "Devam Ediyor" ? "badge-doing" : "badge-open");
-        return `
+        $("linkList").innerHTML = items.length ? items.map(it => `
           <div class="item">
-            <div class="item-top">
-              <div class="item-title">${escapeHtml(it.title)}</div>
-              <span class="badge ${cls}">${escapeHtml(it.status)}</span>
-            </div>
+            <div class="item-title">${escapeHtml(it.title)}</div>
+            <a class="link-a" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">${escapeHtml(it.url)}</a>
             <div class="item-meta">
-              <span>Öncelik: ${escapeHtml(it.priority || "Normal")}</span>
-              <span>• ${escapeHtml(it.author)}</span>
-            </div>
-            <div class="item-actions">
-              ${it.status !== "Açık" ? `<button class="btn btn-sm btn-outline" onclick="window.setTaskStatus('${it.id}','Açık')">Açık</button>` : ""}
-              ${it.status !== "Devam Ediyor" ? `<button class="btn btn-sm btn-outline" onclick="window.setTaskStatus('${it.id}','Devam Ediyor')">Devam Ediyor</button>` : ""}
-              ${it.status !== "Tamamlandı" ? `<button class="btn btn-sm btn-primary" onclick="window.setTaskStatus('${it.id}','Tamamlandı')">Tamamla</button>` : ""}
-              <button class="btn btn-sm btn-danger" onclick="window.delDoc('couple_tasks','${it.id}')">Sil</button>
+              <span>${escapeHtml(it.author)}</span>
+              <button class="btn btn-sm btn-danger" onclick="window.delDoc('couple_links','${it.id}')">Sil</button>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("") : `<div class="empty">Henüz link eklenmedi.</div>`;
+      }));
     }
 
-    function renderNotes(items) {
-      const box = $("noteList");
-      if (!items.length) {
-        box.innerHTML = `<div class="empty">Partnerine ilk notunu bırak!</div>`;
-        return;
-      }
-      box.innerHTML = items.map(it => `
-        <div class="item">
-          <div style="font-size:14px; white-space:pre-wrap;">${escapeHtml(it.text)}</div>
-          <div class="item-meta">
-            <span><strong>${escapeHtml(it.author)}</strong></span>
-            <span>${new Date(it.createdAt || Date.now()).toLocaleString("tr-TR")}</span>
-            <button class="btn btn-sm btn-danger" onclick="window.delDoc('couple_notes','${it.id}')">Sil</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    // Add Actions
-    $("linkForm").addEventListener("submit", async (e) => {
+    $("letterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
-      await addDoc(collection(db, "couple_links"), {
+      const unlockRaw = $("letterUnlock").value;
+      const unlockAt = unlockRaw ? new Date(unlockRaw).getTime() : null;
+      await addDoc(collection(db, "couple_letters"), {
         pairId: currentUser.pairId,
-        title: $("linkTitle").value.trim(),
-        url: $("linkUrl").value.trim(),
-        category: $("linkCat").value.trim() || "Genel",
+        title: $("letterTitle").value.trim(),
+        text: $("letterText").value.trim(),
+        unlockAt,
         author: currentUser.displayName || currentUser.username,
         createdAt: Date.now()
       });
+      await updatePet({ happiness: 10, xp: 10 });
       e.target.reset();
     });
 
@@ -812,30 +733,29 @@
       e.target.reset();
     });
 
-    $("noteForm").addEventListener("submit", async (e) => {
+    $("linkForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
-      await addDoc(collection(db, "couple_notes"), {
+      await addDoc(collection(db, "couple_links"), {
         pairId: currentUser.pairId,
-        text: $("noteText").value.trim(),
+        title: $("linkTitle").value.trim(),
+        url: $("linkUrl").value.trim(),
         author: currentUser.displayName || currentUser.username,
         createdAt: Date.now()
       });
       e.target.reset();
     });
 
-    window.setTaskStatus = async (id, status) => {
-      await updateDoc(doc(db, "couple_tasks", id), { status });
+    window.completeTask = async (id) => {
+      await updateDoc(doc(db, "couple_tasks", id), { status: "Tamamlandı" });
+      await updatePet({ happiness: 8, xp: 10 });
     };
     window.delDoc = async (col, id) => {
       await deleteDoc(doc(db, col, id));
     };
 
-    // Auto-login if saved
     const saved = loadSession();
-    if (saved && saved.username && saved.pairId) {
-      enterApp(saved);
-    }
+    if (saved && saved.username && saved.pairId) enterApp(saved);
   </script>
 </body>
 </html>
