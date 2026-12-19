@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v3.7</title>
+  <title>Sevgilinle Ortak Yuvan v3.8</title>
   <style>
     :root {
-      --card: rgba(255, 253, 249, 0.94);
+      --card: rgba(255, 253, 249, 0.92);
       --surface: #efeae0;
       --border: #d9d0c1;
       --text: #27302a;
@@ -17,7 +17,7 @@
       --danger: #b24747;
       --danger-bg: #fae9e9;
       --radius: 18px;
-      --shadow: 0 12px 32px rgba(24, 34, 28, 0.12);
+      --shadow: 0 12px 32px rgba(24, 34, 28, 0.10);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,21 +29,9 @@
       background-size: cover;
       background-attachment: fixed;
       background-position: center;
-      transition: background-image 0.35s ease;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23dceee7'/><stop offset='65%25' stop-color='%23f7efe3'/><stop offset='100%25' stop-color='%23e8f3dc'/></linearGradient></defs><rect width='1200' height='700' fill='url(%23sky)'/><circle cx='980' cy='125' r='68' fill='%23fff3c4' opacity='0.85'/><ellipse cx='260' cy='130' rx='110' ry='30' fill='%23ffffff' opacity='0.75'/><ellipse cx='640' cy='95' rx='135' ry='34' fill='%23ffffff' opacity='0.65'/><path d='M0 470 Q300 390 600 465 T1200 445 L1200 700 L0 700 Z' fill='%23b9d8c2'/><path d='M0 535 Q360 475 720 535 T1200 515 L1200 700 L0 700 Z' fill='%2393c4a8'/><circle cx='140' cy='450' r='55' fill='%2388b89b' opacity='0.65'/><rect x='132' y='450' width='16' height='75' rx='6' fill='%239c7a62'/><circle cx='1040' cy='435' r='64' fill='%237eb094' opacity='0.65'/><rect x='1032' y='435' width='18' height='85' rx='6' fill='%239c7a62'/><circle cx='240' cy='585' r='8' fill='%23f4a6b8'/><circle cx='490' cy='610' r='7' fill='%23f7d47c'/><circle cx='830' cy='590' r='8' fill='%23c3b1e1'/><circle cx='1080' cy='620' r='7' fill='%23f4a6b8'/></svg>");
     }
     .hidden { display: none !important; }
-
-    /* 10 Renkli Çizimli Arka Plan */
-    .bg-0 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23ffd8be'/><stop offset='50%25' stop-color='%23ffe8d6'/><stop offset='100%25' stop-color='%23cbecd8'/></linearGradient></defs><rect width='800' height='500' fill='url(%23g)'/><circle cx='660' cy='95' r='55' fill='%23ff9f68' opacity='0.45'/><path d='M0 370 Q200 300 400 365 T800 350 L800 500 L0 500 Z' fill='%2374b49b' opacity='0.55'/></svg>"); }
-    .bg-1 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23a8edea'/><stop offset='100%25' stop-color='%23fed6e3'/></defs><rect width='800' height='500' fill='url(%23g)'/><polygon points='110,410 180,220 250,410' fill='%235aa897' opacity='0.5'/><polygon points='540,420 630,200 720,420' fill='%23e08e79' opacity='0.45'/></svg>"); }
-    .bg-2 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0%25' stop-color='%23f6d365'/><stop offset='100%25' stop-color='%23fda085'/></defs><rect width='800' height='500' fill='url(%23g)'/><circle cx='140' cy='110' r='68' fill='%23fff3b0' opacity='0.6'/><path d='M0 390 Q260 320 520 395 T800 370 L800 500 L0 500 Z' fill='%234f776d' opacity='0.5'/></svg>"); }
-    .bg-3 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%232b5876'/><stop offset='100%25' stop-color='%234e4376'/></defs><rect width='800' height='500' fill='url(%23g)'/><circle cx='650' cy='90' r='42' fill='%23fff9c4' opacity='0.85'/><path d='M0 380 L190 260 L380 385 L590 245 L800 380 L800 500 L0 500 Z' fill='%231c2e42' opacity='0.7'/></svg>"); }
-    .bg-4 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%23d4fc79'/><path d='M0 310 Q200 260 400 320 T800 300 L800 500 L0 500 Z' fill='%2396e6a1'/><circle cx='120' cy='90' r='45' fill='%23fff59d'/></svg>"); }
-    .bg-5 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%2389f7fe'/><stop offset='100%25' stop-color='%2366a6ff'/></defs><rect width='800' height='500' fill='url(%23g)'/><path d='M0 330 Q180 295 360 335 T800 325 L800 500 L0 500 Z' fill='%231e88e5' opacity='0.55'/></svg>"); }
-    .bg-6 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23fbc2eb'/><stop offset='100%25' stop-color='%23a6c1ee'/></defs><rect width='800' height='500' fill='url(%23g)'/><circle cx='220' cy='140' r='90' fill='%23fff' opacity='0.28'/><circle cx='610' cy='340' r='120' fill='%23ffeaa7' opacity='0.35'/></svg>"); }
-    .bg-7 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%23f6e58d'/><path d='M0 350 Q240 300 480 350 T800 340 L800 500 L0 500 Z' fill='%23f0932b' opacity='0.45'/></svg>"); }
-    .bg-8 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%23c7ecee'/><path d='M0 360 L150 280 L300 360 L480 250 L660 360 L800 300 L800 500 L0 500 Z' fill='%237ed6df' opacity='0.65'/></svg>"); }
-    .bg-9 { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23ff9a9e'/><stop offset='100%25' stop-color='%23fecfef'/></defs><rect width='800' height='500' fill='url(%23g)'/><circle cx='700' cy='100' r='55' fill='%23fff' opacity='0.45'/></svg>"); }
 
     /* Hediye Parlama Overlay (3 sn) */
     .gift-flash {
@@ -56,18 +44,15 @@
     .gift-box-card {
       background: #fffdf9; border: 3px solid var(--accent); border-radius: 26px;
       padding: 32px 38px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.25);
-      animation: popGift 0.4s ease;
     }
-    @keyframes popGift { from { transform: scale(0.6) rotate(-6deg); } to { transform: scale(1) rotate(0deg); } }
 
-    /* Auth + Direkt Güncelleme Notları */
+    /* Auth + Samimi Güncelleme Notları */
     .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .auth-grid {
-      width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;
-    }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: var(--shadow); }
+    .auth-grid { width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
     .version-pill { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .notes-box ul { padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .notes-box p.friendly { font-size: 13px; color: var(--text); background: var(--surface); padding: 12px; border-radius: 14px; margin-top: 8px; }
+    .notes-box ul { padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 
     .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); padding: 4px; border-radius: 12px; margin: 14px 0; }
     .tab-btn { border: none; background: transparent; padding: 9px; border-radius: 9px; font-weight: 700; color: var(--muted); cursor: pointer; }
@@ -76,7 +61,6 @@
     .field { margin-bottom: 11px; }
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; background: #fff; font-size: 14px; }
-    .status-box { padding: 10px; border-radius: 10px; background: var(--danger-bg); color: var(--danger); font-size: 13px; margin-bottom: 10px; }
 
     .btn { width: 100%; border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -86,37 +70,87 @@
     .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
 
-    /* Presence Lock Screen */
     .lock-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-
-    /* App */
     .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 18px; position: sticky; top: 0; z-index: 30; }
     .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--primary); }
     .container { max-width: 1220px; margin: 16px auto; padding: 0 14px 48px; display: flex; flex-direction: column; gap: 16px; }
 
-    .bg-picker { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    /* 3D Hayvan Ekranları & Doğal Ortamlar */
+    .pets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
     .pet-slot { background: #fffdf9; border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
-    .pet-stage { height: 155px; border-radius: 15px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; position: relative; overflow: hidden; background: linear-gradient(180deg, #d8f3dc, #b7e4c7); }
-    .pet-actor { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
-    .pet-emoji { font-size: 56px; line-height: 1; position: relative; }
-    .acc-overlay { position: absolute; pointer-events: none; }
-    .acc-cap { font-size: 25px; top: -16px; left: 50%; transform: translateX(-50%); }
-    .acc-crown { font-size: 25px; top: -18px; left: 50%; transform: translateX(-50%); }
-    .acc-glasses { font-size: 23px; top: 14px; left: 50%; transform: translateX(-50%); }
-    .acc-bow { font-size: 19px; top: -6px; right: -4px; }
-    .acc-scarf { font-size: 23px; bottom: -10px; left: 50%; transform: translateX(-50%); }
-    .acc-flower { font-size: 19px; top: -4px; left: -6px; }
+    .pet-stage-3d {
+      height: 182px; border-radius: 16px; position: relative; overflow: hidden;
+      perspective: 700px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .env-ocean { background: linear-gradient(180deg, #9be7ff 0%, #4ecdc4 55%, #1b7f9e 100%); }
+    .env-forest { background: linear-gradient(180deg, #c8e6c9 0%, #81c784 62%, #3b7a57 100%); }
+    .env-meadow { background: linear-gradient(180deg, #e0f7fa 0%, #dcedc8 62%, #7cb342 100%); }
+    .env-garden { background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 55%, #8bc34a 100%); }
+    .env-night { background: linear-gradient(180deg, #1d2d44 0%, #3e5c76 62%, #243b4a 100%); }
 
-    .anim-walk { animation: walkX 4.5s linear infinite; }
-    @keyframes walkX { 0%,100% { transform: translateX(-75px); } 50% { transform: translateX(75px); } }
-    .anim-eat { animation: eatPop 0.35s infinite; }
-    @keyframes eatPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-    .anim-bath { animation: scrub 0.45s infinite; }
-    @keyframes scrub { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-    .anim-angry { animation: shake 0.38s infinite; filter: saturate(1.4); }
-    @keyframes shake { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+    .ground-3d {
+      position: absolute; bottom: 0; left: -10%; right: -10%; height: 42px;
+      background: rgba(255,255,255,0.28); transform: rotateX(58deg); transform-origin: bottom;
+    }
+
+    .pet-3d-body {
+      position: relative; z-index: 2; transform-style: preserve-3d;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .pet-emoji-3d {
+      font-size: 62px; line-height: 1; position: relative;
+      filter: drop-shadow(0 12px 10px rgba(0,0,0,0.26));
+    }
+
+    /* Aksesuarlar Hayvanın Üstünde */
+    .acc-layer { position: absolute; pointer-events: none; z-index: 4; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25)); }
+    .acc-cap { font-size: 28px; top: -20px; left: 50%; transform: translateX(-50%) translateZ(14px); }
+    .acc-crown { font-size: 28px; top: -22px; left: 50%; transform: translateX(-50%) translateZ(16px); }
+    .acc-glasses { font-size: 26px; top: 15px; left: 50%; transform: translateX(-50%) translateZ(18px); }
+    .acc-bow { font-size: 22px; top: -8px; right: -6px; transform: translateZ(14px); }
+    .acc-scarf { font-size: 26px; bottom: -12px; left: 50%; transform: translateX(-50%) translateZ(14px); }
+    .acc-flower { font-size: 22px; top: -6px; left: -8px; transform: translateZ(14px); }
+
+    /* Türe Özel 3D Animasyonlar */
+    .anim-3d-hop { animation: hop3d 1.9s ease-in-out infinite; }
+    @keyframes hop3d {
+      0%,100% { transform: translateY(0) rotateY(-12deg) scale(1); }
+      50% { transform: translateY(-14px) rotateY(14deg) scale(1.06); }
+    }
+    .anim-3d-glide { animation: glide3d 2.8s ease-in-out infinite; }
+    @keyframes glide3d {
+      0%,100% { transform: translateY(-4px) rotateY(-22deg) rotateZ(-4deg); }
+      50% { transform: translateY(-16px) rotateY(22deg) rotateZ(4deg); }
+    }
+    .anim-3d-swim { animation: swim3d 2.4s ease-in-out infinite; }
+    @keyframes swim3d {
+      0%,100% { transform: translateY(0) rotateZ(-8deg) rotateY(-15deg); }
+      50% { transform: translateY(-10px) rotateZ(8deg) rotateY(15deg); }
+    }
+    .anim-3d-eat { animation: eat3d 0.36s ease-in-out infinite; }
+    @keyframes eat3d {
+      0%,100% { transform: scale(1) rotateX(0deg); }
+      50% { transform: scale(1.14, 0.9) rotateX(18deg); }
+    }
+    .anim-3d-bath { animation: bath3d 0.45s ease-in-out infinite; }
+    @keyframes bath3d {
+      0%,100% { transform: rotateY(-18deg) rotateZ(-5deg); }
+      50% { transform: rotateY(18deg) rotateZ(5deg); }
+    }
+    .anim-3d-walk { animation: walk3d 4.2s ease-in-out infinite; }
+    @keyframes walk3d {
+      0% { transform: translateX(-52px) rotateY(16deg); }
+      50% { transform: translateX(52px) rotateY(-16deg); }
+      100% { transform: translateX(-52px) rotateY(16deg); }
+    }
+
+    .fx-tag {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      font-size: 18px; white-space: nowrap; z-index: 5; animation: fxUp 1s ease-out infinite;
+    }
+    @keyframes fxUp { 0% { opacity: 1; transform: translate(-50%, 6px); } 100% { opacity: 0; transform: translate(-50%, -18px); } }
 
     .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .bar-box { background: var(--surface); border-radius: 10px; padding: 6px 8px; font-size: 10px; font-weight: 700; }
@@ -125,53 +159,51 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .shop-grid, .garden-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; margin-top: 10px; }
+    .shop-grid, .garden-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
     .tile { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; }
-    .plant-growth-1 { font-size: 18px; }
-    .plant-growth-2 { font-size: 24px; }
-    .plant-growth-3 { font-size: 30px; }
-    .plant-growth-4 { font-size: 36px; }
-    .plant-growth-5 { font-size: 44px; }
+    .stage-1 { font-size: 18px; }
+    .stage-2 { font-size: 24px; }
+    .stage-3 { font-size: 30px; }
+    .stage-4 { font-size: 38px; }
+    .stage-5 { font-size: 46px; }
 
-    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 260px; overflow-y: auto; }
     .item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; }
     .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .banner-danger { background: var(--danger-bg); color: var(--danger); padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; }
   </style>
 </head>
-<body class="bg-0">
+<body>
 
-  <!-- Hediye Parlama Bildirimi (3 sn) -->
+  <!-- Hediye Parlama (3 sn) -->
   <div id="giftFlash" class="gift-flash hidden">
     <div class="gift-box-card">
       <div id="giftFlashIcon" style="font-size:64px;">🎁</div>
       <h2 id="giftFlashTitle" style="margin-top:8px;">Partnerinden Hediye!</h2>
-      <p id="giftFlashSub" style="color:var(--muted); margin-top:4px;"></p>
     </div>
   </div>
 
-  <!-- Partner Oyunda Kilidi -->
+  <!-- Tek Kişi Yuvada Kilit -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v3.7 • Yuva Koruması</span>
+      <span class="version-pill">v3.8 • Yuva Koruması</span>
       <h2 style="margin-bottom:8px;">Partneriniz sizin yerinize yuvayla ilgileniyor :)</h2>
-      <p style="color:var(--muted); font-size:14px; margin-bottom:14px;">İki kişi aynı anda yuvaya giremez. Partnerin çıkınca tekrar deneyebilirsin.</p>
+      <p style="color:var(--muted); font-size:14px; margin-bottom:14px;">İki kişi aynı anda yuvaya giremez.</p>
       <button id="retryLockBtn" class="btn btn-primary" type="button">Tekrar Kontrol Et</button>
     </div>
   </div>
 
-  <!-- AUTH + DİREKT GÜNCELLEME NOTLARI -->
+  <!-- AUTH + SAMİMİ GÜNCELLEME NOTLARI -->
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v3.7</span>
+        <span class="version-pill">Sürüm v3.8</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p style="font-size:13px; color:var(--muted);">E-postasız giriş, partner eşleşmesi ve ortak yuva.</p>
+        <p style="font-size:13px; color:var(--muted);">E-postasız giriş, partner eşleşmesi ve 3D ortak yuva.</p>
         <div class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">Giriş Yap</button>
           <button id="tabRegister" class="tab-btn" type="button">Kayıt Ol</button>
         </div>
-        <div id="authStatus" class="status-box hidden"></div>
         <form id="loginForm">
           <div class="field"><label>Kullanıcı Adı</label><input id="loginUser" type="text" required placeholder="Örn: Test1" /></div>
           <div class="field"><label>Şifre</label><input id="loginPass" type="password" required /></div>
@@ -187,15 +219,16 @@
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v3.7 Güncelleme Notları</span>
-        <h3>Neler Yenilendi?</h3>
+        <span class="version-pill">v3.8 Güncelleme Notları</span>
+        <h3>Selam yuvanın sakinleri!</h3>
+        <p class="friendly">
+          v3.8 ile ortalığı bayağı şenlendirdik. Artık 10 farklı tema yerine göz yormayan, pastel çizimli huzurlu bir doğa manzarasında takılıyoruz. Dostlarımızın ekranları da kendi doğal ortamlarına (okyanus, orman, çimen, bahçe) kavuştu; üstelik hepsi 3D derinlik ve kendi karakterine göre animasyonlarla geliyor. Dükkan'dan aldığın aksesuarlar artık gerçekten hayvanın üstünde duruyor. Bahçede de çiçek ekmek XP istiyor ve her bitkinin 1–10 dakika arası kendi hasat süresi var.
+        </p>
         <ul>
-          <li><strong>10 Çizimli Arka Plan:</strong> Sayfaya renkli doğa ve sahne çizimleri eklendi.</li>
-          <li><strong>Partner Hediyeleri:</strong> Çiçek, Çikolata, Kahve, Pelüş, Yıldız Kutusu; gelince 3 sn parlar.</li>
-          <li><strong>36 Saat Emanet:</strong> Partner onayıyla arkadaş çiftine 36 saatlik bakım emaneti.</li>
-          <li><strong>Kalıcı Terk:</strong> 24 saatten fazla aç bırakma 3'ü geçerse dostun geri dönmez.</li>
-          <li><strong>Ortak Bahçe:</strong> Mini oyunlar kalktı; 10 çiçek türü ve 5 aşamalı büyüme geldi.</li>
-          <li><strong>Tek Kişi Yuvada:</strong> Partnerin içerideyse kilit ekranı çıkar.</li>
+          <li><strong>Pastel Doğa Sahnesi:</strong> Huzurlu çimen, ağaç ve çiçek çizimi.</li>
+          <li><strong>3D Dostlar & Özel Hareket:</strong> Zıplama, süzülme, yüzme ve yeme/banyo animasyonları.</li>
+          <li><strong>Üzerinde Görünen Aksesuarlar:</strong> Şapka, taç, gözlük, atkı ve çiçek.</li>
+          <li><strong>XP'li Bahçe (1–10 Dk):</strong> Her çiçek farklı sürede olgunlaşır.</li>
         </ul>
       </div>
     </div>
@@ -207,7 +240,7 @@
       <div class="topbar-inner">
         <div>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill" style="margin-left:6px;">v3.7</span>
+          <span class="pill" style="margin-left:6px;">v3.8</span>
           <span id="displayPair" class="pill" style="margin-left:4px;">-</span>
           <span id="xpBadge" class="pill" style="margin-left:4px;">0 XP</span>
         </div>
@@ -216,24 +249,16 @@
     </header>
 
     <main class="container">
-      <!-- 10 Arka Plan Seçici -->
+      <!-- 3D Evcil Hayvanlar -->
       <section class="card">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
-          <strong>10 Çizimli Arka Plan</strong>
-          <div id="bgPicker" class="bg-picker"></div>
-        </div>
-      </section>
-
-      <!-- Evcil Hayvanlar -->
-      <section class="card">
-        <h2 style="margin-bottom:10px;">Ortak Evcil Hayvanlar</h2>
+        <h2 style="margin-bottom:10px;">3D Ortak Evcil Hayvanlar</h2>
         <div id="petsGrid" class="pets-grid"></div>
       </section>
 
-      <!-- Ortak Bahçe (10 Çiçek, 5 Büyüme Aşaması) -->
+      <!-- Ortak Bahçe (XP + 1-10 Dk Hasat) -->
       <section class="card">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
-          <h2>Ortak Bahçe (10 Çiçek • 5 Büyüme Aşaması)</h2>
+          <h2>Ortak Bahçe (1–10 Dk Hasat Süresi)</h2>
           <div class="row-actions">
             <select id="flowerSelect" style="padding:7px 10px; border-radius:9px; border:1px solid var(--border);"></select>
             <button id="plantBtn" class="btn btn-sm btn-primary" type="button">Çiçek Ek</button>
@@ -242,7 +267,7 @@
         <div id="gardenGrid" class="garden-grid"></div>
       </section>
 
-      <!-- Hediye Mağazası & Aksesuarlar -->
+      <!-- Hediye & Aksesuarlar -->
       <section class="grid-2">
         <div class="card">
           <h2>Partnere Hediye Gönder</h2>
@@ -271,7 +296,7 @@
           <h2>Mektup Kutusu</h2>
           <form id="letterForm">
             <div class="field"><input id="letterTitle" type="text" required placeholder="Başlık" /></div>
-            <div class="field"><textarea id="letterText" rows="2" required placeholder="Mektup..." ></textarea></div>
+            <div class="field"><textarea id="letterText" rows="2" required placeholder="Mektup..."></textarea></div>
             <button class="btn btn-accent" type="submit">Bırak (+15 XP)</button>
           </form>
           <div id="letterList" class="list"></div>
@@ -300,7 +325,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot
+      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, query, where, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -317,22 +342,36 @@
     const db = getFirestore(app);
 
     const PET_POOL = [
-      { id: "squirrel", name: "Sincap", emoji: "🐿️" }, { id: "cat", name: "Kedi", emoji: "🐱" },
-      { id: "dog", name: "Köpek", emoji: "🐶" }, { id: "fox", name: "Tilki", emoji: "🦊" },
-      { id: "owl", name: "Baykuş", emoji: "🦉" }, { id: "panda", name: "Panda", emoji: "🐼" },
-      { id: "hedgehog", name: "Kirpi", emoji: "🦔" }, { id: "bunny", name: "Tavşan", emoji: "🐰" },
-      { id: "hamster", name: "Hamster", emoji: "🐹" }, { id: "koala", name: "Koala", emoji: "🐨" },
-      { id: "frog", name: "Kurbağa", emoji: "🐸" }, { id: "penguin", name: "Penguen", emoji: "🐧" },
-      { id: "dragon", name: "Ejderha", emoji: "🐲" }, { id: "unicorn", name: "Tek Boynuz", emoji: "🦄" },
-      { id: "otter", name: "Su Samuru", emoji: "🦦" }, { id: "capybara", name: "Kapibara", emoji: "🦫" }
+      { id: "squirrel", name: "Sincap", emoji: "🐿️", env: "env-forest", anim: "anim-3d-hop" },
+      { id: "cat", name: "Kedi", emoji: "🐱", env: "env-garden", anim: "anim-3d-hop" },
+      { id: "dog", name: "Köpek", emoji: "🐶", env: "env-meadow", anim: "anim-3d-hop" },
+      { id: "fox", name: "Tilki", emoji: "🦊", env: "env-forest", anim: "anim-3d-hop" },
+      { id: "owl", name: "Baykuş", emoji: "🦉", env: "env-night", anim: "anim-3d-glide" },
+      { id: "panda", name: "Panda", emoji: "🐼", env: "env-forest", anim: "anim-3d-hop" },
+      { id: "hedgehog", name: "Kirpi", emoji: "🦔", env: "env-garden", anim: "anim-3d-hop" },
+      { id: "bunny", name: "Tavşan", emoji: "🐰", env: "env-meadow", anim: "anim-3d-hop" },
+      { id: "hamster", name: "Hamster", emoji: "🐹", env: "env-garden", anim: "anim-3d-hop" },
+      { id: "koala", name: "Koala", emoji: "🐨", env: "env-forest", anim: "anim-3d-glide" },
+      { id: "frog", name: "Kurbağa", emoji: "🐸", env: "env-ocean", anim: "anim-3d-swim" },
+      { id: "penguin", name: "Penguen", emoji: "🐧", env: "env-ocean", anim: "anim-3d-swim" },
+      { id: "dragon", name: "Ejderha", emoji: "🐲", env: "env-night", anim: "anim-3d-glide" },
+      { id: "unicorn", name: "Tek Boynuz", emoji: "🦄", env: "env-meadow", anim: "anim-3d-glide" },
+      { id: "otter", name: "Su Samuru", emoji: "🦦", env: "env-ocean", anim: "anim-3d-swim" },
+      { id: "capybara", name: "Kapibara", emoji: "🦫", env: "env-ocean", anim: "anim-3d-swim" }
     ];
 
+    // Her çiçek farklı XP ve 1-10 dakika arası hasat süresi
     const FLOWERS = [
-      { id: "daisy", name: "Papatya", icon: "🌼" }, { id: "tulip", name: "Lale", icon: "🌷" },
-      { id: "rose", name: "Gül", icon: "🌹" }, { id: "sunflower", name: "Ayçiçeği", icon: "🌻" },
-      { id: "blossom", name: "Kiraz Çiçeği", icon: "🌸" }, { id: "hibiscus", name: "Hibiskus", icon: "🌺" },
-      { id: "herb", name: "Yonca", icon: "🍀" }, { id: "lotus", name: "Lotus", icon: "🪷" },
-      { id: "bouquet", name: "Kır Çiçeği", icon: "💐" }, { id: "cactus", name: "Çiçekli Kaktüs", icon: "🌵" }
+      { id: "clover", name: "Yonca", icon: "🍀", costXp: 10, growMin: 1 },
+      { id: "daisy", name: "Papatya", icon: "🌼", costXp: 15, growMin: 2 },
+      { id: "blossom", name: "Kiraz Çiçeği", icon: "🌸", costXp: 20, growMin: 3 },
+      { id: "tulip", name: "Lale", icon: "🌷", costXp: 25, growMin: 4 },
+      { id: "hibiscus", name: "Hibiskus", icon: "🌺", costXp: 30, growMin: 5 },
+      { id: "rose", name: "Gül", icon: "🌹", costXp: 35, growMin: 6 },
+      { id: "sunflower", name: "Ayçiçeği", icon: "🌻", costXp: 40, growMin: 7 },
+      { id: "lotus", name: "Lotus", icon: "🪷", costXp: 45, growMin: 8 },
+      { id: "bouquet", name: "Kır Çiçeği", icon: "💐", costXp: 50, growMin: 9 },
+      { id: "cactus", name: "Çiçekli Kaktüs", icon: "🌵", costXp: 60, growMin: 10 }
     ];
 
     const GIFTS = [
@@ -367,8 +406,9 @@
     $("tabRegister").onclick = () => { $("tabRegister").classList.add("active"); $("tabLogin").classList.remove("active"); $("registerForm").classList.remove("hidden"); $("loginForm").classList.add("hidden"); };
 
     let currentUser = null, unsubs = [], lastSeenGiftId = null;
+    let actionFx = { pet1: null };
     let roomState = {
-      xp: 80, bgIndex: 0, ownedAcc: [], friends: [], garden: [],
+      xp: 120, ownedAcc: [], friends: [], garden: [],
       activeUser: null, activeAt: 0,
       pet1: { hatched: false, hatchedAt: null, speciesId: null, name: "Yumurta 1", hunger: 80, happiness: 85, cleanliness: 90, lastFedAt: Date.now(), walkUntil: null, runaway: false, runawayAt: null, abandonedCount: 0, permanentGone: false, dirty: false, acc: null }
     };
@@ -414,20 +454,11 @@
       await setDoc(doc(db, "couple_rooms", currentUser.pairId), { pairId: currentUser.pairId, ...roomState }, { merge: true });
     }
 
-    function applyBg() {
-      document.body.className = `bg-${roomState.bgIndex || 0}`;
-      $("bgPicker").innerHTML = Array.from({ length: 10 }, (_, i) =>
-        `<button class="btn btn-sm ${roomState.bgIndex === i ? "btn-primary" : "btn-outline"}" onclick="window.setBg(${i})">Sahne ${i + 1}</button>`
-      ).join("");
-    }
-    window.setBg = (i) => saveRoom({ bgIndex: i });
-
     function evalPet(p) {
       const now = Date.now();
       const hours = (now - (p.lastFedAt || now)) / 3600000;
       let runaway = Boolean(p.runaway), runawayAt = p.runawayAt || null, dirty = Boolean(p.dirty);
       let abandonedCount = p.abandonedCount || 0, permanentGone = Boolean(p.permanentGone);
-
       if (p.hatched && !permanentGone && !runaway && hours >= 24) {
         abandonedCount += 1;
         if (abandonedCount > 3) permanentGone = true;
@@ -442,14 +473,17 @@
     }
 
     function renderAll() {
-      applyBg();
       $("xpBadge").textContent = `${roomState.xp || 0} XP`;
-
       const p = roomState.pet1;
       const st = evalPet(p);
-      const sp = PET_POOL.find(x => x.id === p.speciesId);
+      const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
       const acc = ACCS.find(a => a.id === p.acc);
-      const anim = st.permanentGone ? "" : st.walking ? "anim-walk" : st.runaway ? "anim-angry" : "anim-walk";
+      const fx = actionFx.pet1;
+
+      const anim = fx === "eat" ? "anim-3d-eat"
+        : fx === "bath" ? "anim-3d-bath"
+        : st.walking ? "anim-3d-walk"
+        : sp.anim;
 
       $("petsGrid").innerHTML = `
         <div class="pet-slot">
@@ -457,16 +491,18 @@
             <strong>${escapeHtml(p.name)}</strong>
             <span class="pill">Aç Kalma: ${st.abandonedCount}/3</span>
           </div>
-          <div class="pet-stage">
-            <div class="pet-actor ${anim}">
-              <div class="pet-emoji">
-                ${acc ? `<span class="acc-overlay ${acc.cls}">${acc.icon}</span>` : ""}
-                ${st.permanentGone ? "🏚️" : !p.hatched ? "🥚" : st.runaway ? "💨" : (sp?.emoji || "🐿️")}
+          <div class="pet-stage-3d ${p.hatched ? sp.env : "env-meadow"}">
+            <div class="ground-3d"></div>
+            <div class="pet-3d-body ${anim}">
+              ${fx === "eat" ? `<div class="fx-tag">🍪 😋</div>` : ""}
+              ${fx === "bath" ? `<div class="fx-tag">🫧 🧼</div>` : ""}
+              <div class="pet-emoji-3d">
+                ${acc ? `<span class="acc-layer ${acc.cls}">${acc.icon}</span>` : ""}
+                ${st.permanentGone ? "🏚️" : !p.hatched ? "🥚" : st.runaway ? "💨" : sp.emoji}
               </div>
             </div>
           </div>
-          ${st.permanentGone ? `<div class="banner-danger">3 defadan fazla aç kaldığı için seni terk etti ve geri dönmeyecek.</div>` : ""}
-          ${st.runaway && !st.permanentGone ? `<div class="banner-danger">Evden kaçtı! 1 gün sonra kirli dönecek.</div>` : ""}
+          ${st.permanentGone ? `<div class="banner-danger">3 defadan fazla aç kaldığı için seni terk etti.</div>` : ""}
           <div class="bars">
             <div class="bar-box">Tokluk ${st.hunger}%<div class="track"><div class="fill" style="width:${st.hunger}%"></div></div></div>
             <div class="bar-box">Mutlu ${p.happiness ?? 85}%<div class="track"><div class="fill" style="width:${p.happiness ?? 85}%"></div></div></div>
@@ -486,35 +522,50 @@
         </div>
       `;
 
-      // Bahçe (5 aşamalı büyüme)
+      // Bahçe (1-10 dk hasat süresi, 5 aşama)
       const now = Date.now();
       $("gardenGrid").innerHTML = (roomState.garden || []).length ? (roomState.garden || []).map((pl, idx) => {
         const fl = FLOWERS.find(f => f.id === pl.flowerId) || FLOWERS[0];
-        const hours = (now - pl.plantedAt) / 3600000;
-        const stage = hours < 1 ? 1 : hours < 4 ? 2 : hours < 12 ? 3 : hours < 24 ? 4 : 5;
-        return `<div class="tile"><div class="plant-growth-${stage}">${fl.icon}</div><strong>${fl.name}</strong><div>Aşama ${stage}/5</div><button class="btn btn-sm btn-danger" style="margin-top:4px;" onclick="window.removePlant(${idx})">Topla</button></div>`;
+        const durationMs = (pl.growMin || fl.growMin || 1) * 60000;
+        const ratio = clamp((now - pl.plantedAt) / durationMs, 0, 1);
+        const stage = Math.min(5, Math.floor(ratio * 4.99) + 1);
+        const ready = ratio >= 1;
+        const leftSec = Math.max(0, Math.ceil((durationMs - (now - pl.plantedAt)) / 1000));
+        return `
+          <div class="tile">
+            <div class="stage-${stage}">${fl.icon}</div>
+            <strong>${fl.name}</strong>
+            <div>Aşama ${stage}/5</div>
+            <div style="color:var(--muted);">${ready ? "Hasada hazır!" : `Kalan: ${leftSec} sn`}</div>
+            <button class="btn btn-sm ${ready ? "btn-primary" : "btn-outline"}" style="margin-top:4px;" onclick="window.harvest(${idx})">${ready ? "Hasat Et (+20 XP)" : "Bekle"}</button>
+          </div>
+        `;
       }).join("") : `<div class="item">Henüz çiçek ekilmedi.</div>`;
 
-      // Hediye Mağazası
       $("giftShopGrid").innerHTML = GIFTS.map(g =>
         `<div class="tile"><div style="font-size:26px;">${g.icon}</div><strong>${g.name}</strong><div>${g.xp} XP</div><button class="btn btn-sm btn-accent" style="margin-top:4px;" onclick="window.sendGift('${g.id}')">Gönder</button></div>`
       ).join("");
 
-      // Aksesuar Mağazası
       $("accShopGrid").innerHTML = ACCS.map(a => {
         const owned = (roomState.ownedAcc || []).includes(a.id);
         return `<div class="tile"><div style="font-size:26px;">${a.icon}</div><strong>${a.name}</strong><div>${owned ? "Alındı" : a.cost + " XP"}</div>${!owned ? `<button class="btn btn-sm btn-primary" style="margin-top:4px;" onclick="window.buyAcc('${a.id}',${a.cost})">Al</button>` : ""}</div>`;
       }).join("");
     }
 
-    $("flowerSelect").innerHTML = FLOWERS.map(f => `<option value="${f.id}">${f.icon} ${f.name}</option>`).join("");
+    $("flowerSelect").innerHTML = FLOWERS.map(f => `<option value="${f.id}">${f.icon} ${f.name} (${f.costXp} XP • ${f.growMin} dk)</option>`).join("");
     $("plantBtn").onclick = async () => {
-      const garden = [...(roomState.garden || []), { flowerId: $("flowerSelect").value, plantedAt: Date.now() }];
-      await saveRoom({ garden, xp: (roomState.xp || 0) + 5 });
+      const fl = FLOWERS.find(f => f.id === $("flowerSelect").value) || FLOWERS[0];
+      if ((roomState.xp || 0) < fl.costXp) return alert(`Bu çiçek için ${fl.costXp} XP gerekli.`);
+      const garden = [...(roomState.garden || []), { flowerId: fl.id, growMin: fl.growMin, plantedAt: Date.now() }];
+      await saveRoom({ garden, xp: (roomState.xp || 0) - fl.costXp });
     };
-    window.removePlant = async (idx) => {
+    window.harvest = async (idx) => {
+      const pl = (roomState.garden || [])[idx];
+      if (!pl) return;
+      const durationMs = (pl.growMin || 1) * 60000;
+      if (Date.now() - pl.plantedAt < durationMs) return alert("Henüz olgunlaşmadı!");
       const garden = (roomState.garden || []).filter((_, i) => i !== idx);
-      await saveRoom({ garden, xp: (roomState.xp || 0) + 10 });
+      await saveRoom({ garden, xp: (roomState.xp || 0) + 20 });
     };
 
     window.hatch = async () => {
@@ -522,17 +573,24 @@
       await saveRoom({ pet1: { ...roomState.pet1, hatched: true, hatchedAt: Date.now(), speciesId: sp.id, name: sp.name, hunger: 85, lastFedAt: Date.now(), runaway: false, permanentGone: false } });
     };
     window.feed = async () => {
-      await saveRoom({ pet1: { ...roomState.pet1, hunger: clamp((roomState.pet1.hunger ?? 80) + 25), lastFedAt: Date.now(), runaway: false }, xp: (roomState.xp || 0) + 6 });
+      actionFx.pet1 = "eat"; renderAll();
+      setTimeout(async () => {
+        actionFx.pet1 = null;
+        await saveRoom({ pet1: { ...roomState.pet1, hunger: clamp((roomState.pet1.hunger ?? 80) + 25), lastFedAt: Date.now(), runaway: false }, xp: (roomState.xp || 0) + 6 });
+      }, 1200);
     };
-    window.walk = async () => {
-      await saveRoom({ pet1: { ...roomState.pet1, walkUntil: Date.now() + 3600000 }, xp: (roomState.xp || 0) + 8 });
-    };
+    window.walk = async () => saveRoom({ pet1: { ...roomState.pet1, walkUntil: Date.now() + 3600000 }, xp: (roomState.xp || 0) + 8 });
     window.bath = async () => {
-      await saveRoom({ pet1: { ...roomState.pet1, dirty: false, cleanliness: 100 }, xp: (roomState.xp || 0) + 10 });
+      actionFx.pet1 = "bath"; renderAll();
+      setTimeout(async () => {
+        actionFx.pet1 = null;
+        await saveRoom({ pet1: { ...roomState.pet1, dirty: false, cleanliness: 100 }, xp: (roomState.xp || 0) + 10 });
+      }, 1200);
     };
     window.buyAcc = async (id, cost) => {
       if ((roomState.xp || 0) < cost) return alert("Yeterli XP yok.");
-      await saveRoom({ ownedAcc: Array.from(new Set([...(roomState.ownedAcc || []), id])), xp: (roomState.xp || 0) - cost });
+      const ownedAcc = Array.from(new Set([...(roomState.ownedAcc || []), id]));
+      await saveRoom({ ownedAcc, pet1: { ...roomState.pet1, acc: id }, xp: (roomState.xp || 0) - cost });
     };
     window.cycleAcc = async () => {
       const owned = roomState.ownedAcc || [];
@@ -545,12 +603,9 @@
       const g = GIFTS.find(x => x.id === giftId);
       if (!g || (roomState.xp || 0) < g.xp) return alert("Yeterli XP yok.");
       await saveRoom({ xp: (roomState.xp || 0) - g.xp });
-      await addDoc(collection(db, "couple_gifts"), {
-        toPair: currentUser.pairId, fromUser: currentUser.username, giftId, createdAt: Date.now()
-      });
+      await addDoc(collection(db, "couple_gifts"), { toPair: currentUser.pairId, fromUser: currentUser.username, giftId, createdAt: Date.now() });
     };
 
-    // 36 Saatlik Emanet
     $("addFriendBtn").onclick = async () => {
       const code = norm($("friendCodeInput").value);
       if (!code || code === currentUser.pairId) return;
@@ -558,7 +613,7 @@
       $("friendCodeInput").value = "";
       renderFriends();
     };
-    async function renderFriends() {
+    function renderFriends() {
       const list = roomState.friends || [];
       $("friendsBox").innerHTML = list.length ? list.map(code =>
         `<div class="item" style="display:flex; justify-content:space-between; align-items:center;"><strong>${escapeHtml(code)}</strong><button class="btn btn-sm btn-accent" onclick="window.requestCustody('${escapeHtml(code)}')">36 Saat Emanet İste</button></div>`
@@ -566,13 +621,10 @@
     }
     window.requestCustody = async (toPair) => {
       await addDoc(collection(db, "couple_custody"), { fromPair: currentUser.pairId, toPair, status: "pending_partner", createdAt: Date.now(), expiresAt: null });
-      alert("Emanet isteği partner onayına gönderildi.");
+      alert("Emanet isteği gönderildi.");
     };
     window.approveCustody = async (id, approve) => {
-      await updateDoc(doc(db, "couple_custody", id), {
-        status: approve ? "active" : "rejected",
-        expiresAt: approve ? Date.now() + 36 * 3600000 : null
-      });
+      await updateDoc(doc(db, "couple_custody", id), { status: approve ? "active" : "rejected", expiresAt: approve ? Date.now() + 36 * 3600000 : null });
     };
 
     async function enterApp(user) {
@@ -582,7 +634,6 @@
       const snap = await getDoc(roomRef);
       const data = snap.exists() ? snap.data() : roomState;
 
-      // Tek kişi yuvada kilidi (10 dk aktiflik penceresi)
       if (data.activeUser && data.activeUser !== user.username && (Date.now() - (data.activeAt || 0)) < 600000) {
         $("authView").classList.add("hidden"); $("appView").classList.add("hidden"); $("lockView").classList.remove("hidden");
         return;
@@ -597,7 +648,8 @@
         if (s.exists()) { roomState = { ...roomState, ...s.data() }; renderAll(); renderFriends(); }
       }));
 
-      // Gelen hediye 3 sn parlama
+      setInterval(() => { if (currentUser) renderAll(); }, 1000);
+
       unsubs.push(onSnapshot(query(collection(db, "couple_gifts"), where("toPair", "==", user.pairId)), (s) => {
         s.forEach(d => {
           const gData = d.data();
@@ -612,7 +664,6 @@
         });
       }));
 
-      // Emanet kutusu
       unsubs.push(onSnapshot(query(collection(db, "couple_custody"), where("toPair", "==", user.pairId)), (s) => {
         const rows = [];
         s.forEach(d => {
