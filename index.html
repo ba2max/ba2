@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v4.1</title>
+  <title>Sevgilinle Ortak Yuvan v4.2</title>
   <style>
     :root {
       --card: rgba(255, 253, 249, 0.94);
@@ -35,13 +35,11 @@
     }
     .hidden { display: none !important; }
 
-    /* Parlaklık Katmanı */
     .brightness-layer {
       position: fixed; inset: 0; pointer-events: none; z-index: 400;
       background: #000; opacity: 0; transition: opacity 0.2s ease;
     }
 
-    /* Ekran Kırılma & Yavaşlatılmış Taş Fırlatma */
     .crack-overlay {
       position: fixed; inset: 0; z-index: 500; pointer-events: none;
       display: flex; align-items: center; justify-content: center;
@@ -64,7 +62,6 @@
     }
     @keyframes crackFade { 0% { opacity: 1; } 70% { opacity: 0.9; } 100% { opacity: 0; } }
 
-    /* Hediye Parlama */
     .gift-flash {
       position: fixed; inset: 0; z-index: 350; display: flex; align-items: center; justify-content: center;
       background: rgba(255, 245, 220, 0.62); backdrop-filter: blur(4px);
@@ -74,7 +71,6 @@
       padding: 32px 38px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.25);
     }
 
-    /* Sol Üst 3 Çizgi Menü & Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 200; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: min(380px, 90vw);
@@ -85,7 +81,6 @@
     .dtab { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .dtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Auth */
     .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
     .auth-grid { width: 100%; max-width: 920px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
@@ -116,7 +111,6 @@
     .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--primary); }
     .container { max-width: 1260px; margin: 16px auto; padding: 0 14px 48px; display: flex; flex-direction: column; gap: 16px; }
 
-    /* Slot Kartları & 3D Sahneler */
     .slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
     .slot-card { background: #fffdf9; border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
     .stage-wrap {
@@ -201,7 +195,6 @@
   <div id="screenCrack" class="screen-crack hidden"></div>
   <div id="stoneOverlay" class="crack-overlay hidden"><div class="stone-fly">🪨</div></div>
 
-  <!-- Hediye Parlama -->
   <div id="giftFlash" class="gift-flash hidden">
     <div class="gift-box-card">
       <div id="giftFlashIcon" style="font-size:68px;">🎁</div>
@@ -209,7 +202,6 @@
     </div>
   </div>
 
-  <!-- Sol Üst 3 Çizgi Menü Çekmecesi -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
   <aside id="menuDrawer" class="drawer hidden">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -224,8 +216,8 @@
 
     <div id="dtab-profile">
       <form id="profileForm">
-        <div class="field"><label>Görünen Ad</label><input id="profName" type="text" /></div>
-        <div class="field"><label>Bio</label><input id="profBio" type="text" /></div>
+        <div class="field"><label>Görünen Ad</label><input id="profName" type="text" maxlength="40" /></div>
+        <div class="field"><label>Bio</label><input id="profBio" type="text" maxlength="140" /></div>
         <button class="btn btn-primary" type="submit">Profili Kaydet</button>
       </form>
       <div id="partnerInfoDrawer" class="item" style="margin-top:12px;"></div>
@@ -249,12 +241,16 @@
     </div>
   </aside>
 
-  <!-- Tek Kişi Kilit -->
+  <!-- Tek Kişi Kilit (60 sn hareketsizlikte otomatik düşer) -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v4.1 • Yuva Koruması</span>
-      <h2 style="margin-bottom:8px;">Partneriniz sizin yerinize yuvayla ilgileniyor :)</h2>
-      <button id="retryLockBtn" class="btn btn-primary" type="button">Tekrar Kontrol Et</button>
+      <span class="version-pill">v4.2 • Güvenlik &amp; 60sn Kilit</span>
+      <h2 style="margin-bottom:8px;">Partneriniz şu an yuvayla ilgileniyor :)</h2>
+      <p id="lockTimerText" style="font-size:13px; color:var(--muted); margin-bottom:14px;">Partner 60 saniye eylem yapmazsa kilit otomatik kalkar.</p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button id="retryLockBtn" class="btn btn-primary" style="width:auto;" type="button">Tekrar Kontrol Et</button>
+        <button id="lockLogoutBtn" class="btn btn-outline" type="button">Çıkış Yap</button>
+      </div>
     </div>
   </div>
 
@@ -262,37 +258,35 @@
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v4.1</span>
+        <span class="version-pill">Sürüm v4.2</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p style="font-size:13px; color:var(--muted);">Tam vücut 3D oturan hayvanlar, mutluluğa göre yüz ifadeleri, 8 saat uyku ve özel sesler.</p>
+        <p style="font-size:13px; color:var(--muted);">Güvenlik güncellemeleri, 2. slot seviye 15 kilidi ve 60 saniye hareketsizlikte otomatik kilit açma.</p>
         <div class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">Giriş Yap</button>
           <button id="tabRegister" class="tab-btn" type="button">Kayıt Ol</button>
         </div>
         <form id="loginForm">
-          <div class="field"><label>Kullanıcı Adı</label><input id="loginUser" type="text" required /></div>
+          <div class="field"><label>Kullanıcı Adı</label><input id="loginUser" type="text" required maxlength="32" /></div>
           <div class="field"><label>Şifre</label><input id="loginPass" type="password" required /></div>
           <button class="btn btn-primary" type="submit">Yuvaya Giriş Yap</button>
         </form>
         <form id="registerForm" class="hidden">
-          <div class="field"><label>Kullanıcı Adı *</label><input id="regUser" type="text" required /></div>
+          <div class="field"><label>Kullanıcı Adı *</label><input id="regUser" type="text" required maxlength="32" /></div>
           <div class="field"><label>Şifre *</label><input id="regPass" type="password" required minlength="4" /></div>
           <div class="field"><label>Şifre Tekrar *</label><input id="regPass2" type="password" required minlength="4" /></div>
-          <div class="field"><label>Partnerinin Kullanıcı Adı *</label><input id="regPartner" type="text" required /></div>
+          <div class="field"><label>Partnerinin Kullanıcı Adı *</label><input id="regPartner" type="text" required maxlength="32" /></div>
           <button class="btn btn-primary" type="submit">Yuvayı Oluştur ve Gir</button>
         </form>
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v4.1 Güncelleme Notları</span>
+        <span class="version-pill">v4.2 Güncelleme Notları</span>
         <h3>Bu Sürümde Neler Değişti?</h3>
         <ul>
-          <li><strong>Tam Vücut 3D Hayvanlar:</strong> Emoji yerine gölgeli, tüm vücut olarak sahnede oturan 3D görünümlü hayvanlar.</li>
-          <li><strong>Mutluluğa Göre Yüz İfadesi:</strong> Mutlu, normal, üzgün, sinirli ve uyku yüzleri dinamik değişir.</li>
-          <li><strong>Uyut (8 Saat Gerçek Süre):</strong> Uyut butonu geri geldi; gerçek dünya saatiyle 8 saat uyur.</li>
-          <li><strong>Dokununca Sevme & İsim Verme:</strong> Hayvana tıklayınca sevilir (+Mutluluk), slotlarda isim değiştirme kutusu eklendi.</li>
-          <li><strong>Tuvalet Dışkısı & Yavaş Taş Atışı:</strong> Tuvalette sahnede dışkı görünür ve çıkınca kaybolur; 10. vuruşta hayvan yavaşlatılmış taş fırlatır.</li>
-          <li><strong>Tüm Eylemlere Özel Sesler:</strong> Mama, sevme, banyo, tuvalet, uyku, yürüyüş, vurma ve taş fırlatma sesleri eklendi.</li>
+          <li><strong>2. Slot Temizliği &amp; Seviye 15 Kilidi:</strong> Tüm odalardaki 2. slot hayvanları tek seferlik silindi; 2. slot 15. seviyede açılır, 3. slot 30. seviyede açılır.</li>
+          <li><strong>Güvenlik Güncellemeleri:</strong> Oturum sahipliği doğrulaması, URL/HTML doğrulama (<code>https:</code>/<code>http:</code>), <code>sessionStorage</code> kullanımı ve alan uzunluk sınırları eklendi.</li>
+          <li><strong>60 Saniye Otomatik Çıkış:</strong> Partner 60 sn boyunca eylem yapmazsa oturumu otomatik düşer ve kilidin kalkar.</li>
+          <li><strong>Canlı Kilit Ekranı:</strong> Kilit ekranındayken bile Firestore dinleyicisi açık kalır; partner çıkınca oyun otomatik açılır.</li>
         </ul>
       </div>
     </div>
@@ -305,23 +299,22 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="openDrawerBtn" class="btn btn-outline" type="button" aria-label="Menü">☰</button>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill">v4.1</span>
+          <span class="pill">v4.2</span>
           <span id="myLevelBadge" class="pill">Seviye 1</span>
           <span id="partnerLevelBadge" class="pill">Partner Sv.-</span>
           <span id="xpBadge" class="pill">0 XP</span>
+          <span id="idleBadge" class="pill">Oto-Çıkış: 60sn</span>
         </div>
         <button id="logoutBtn" class="btn btn-outline" type="button">Çıkış Yap</button>
       </div>
     </header>
 
     <main class="container">
-      <!-- 3 Slot (3. Slot Seviye 30'da Açılır) -->
       <section class="card">
-        <h2 style="margin-bottom:10px;">Evcil Hayvan Slotları (3. Slot: Seviye 30)</h2>
+        <h2 style="margin-bottom:10px;">Evcil Hayvan Slotları (2. Slot: Seviye 15 • 3. Slot: Seviye 30)</h2>
         <div id="slotsGrid" class="slots-grid"></div>
       </section>
 
-      <!-- Bahçe -->
       <section class="card">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
           <h2>Ortak Bahçe (1–10 Dk Hasat)</h2>
@@ -333,27 +326,24 @@
         <div id="gardenGrid" class="garden-grid"></div>
       </section>
 
-      <!-- Hediye & Aksesuar -->
       <section class="grid-2">
         <div class="card"><h2>Partnere Hediye Gönder</h2><div id="giftShopGrid" class="shop-grid"></div></div>
         <div class="card"><h2>Aksesuar Mağazası</h2><div id="accShopGrid" class="shop-grid"></div></div>
       </section>
 
-      <!-- Arkadaşlar -->
       <section class="card">
-        <h2>Arkadaşlar, Haftalık Ödünç & 36 Saat Emanet</h2>
+        <h2>Arkadaşlar, Haftalık Ödünç &amp; 36 Saat Emanet</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          <input id="friendCodeInput" type="text" placeholder="Arkadaş yuva kodu" style="flex:1; min-width:200px; padding:9px 12px; border:1px solid var(--border); border-radius:10px;" />
+          <input id="friendCodeInput" type="text" maxlength="80" placeholder="Arkadaş yuva kodu" style="flex:1; min-width:200px; padding:9px 12px; border:1px solid var(--border); border-radius:10px;" />
           <button id="addFriendBtn" class="btn btn-sm btn-primary" type="button">Ekle</button>
         </div>
         <div id="friendsBox" class="list"></div>
       </section>
 
-      <!-- Mektup, Plan, Link -->
       <section class="grid-3">
-        <div class="card"><h2>Mektup Kutusu</h2><form id="letterForm"><div class="field"><input id="letterTitle" type="text" required placeholder="Başlık" /></div><div class="field"><textarea id="letterText" rows="2" required placeholder="Mektup..."></textarea></div><button class="btn btn-accent" type="submit">Bırak (+15 XP)</button></form><div id="letterList" class="list"></div></div>
-        <div class="card"><h2>Birlikte Yapılacaklar</h2><form id="taskForm"><div class="field"><input id="taskTitle" type="text" required placeholder="Plan..." /></div><button class="btn btn-primary" type="submit">Ekle</button></form><div id="taskList" class="list"></div></div>
-        <div class="card"><h2>Ortak Linkler</h2><form id="linkForm"><div class="field"><input id="linkTitle" type="text" required placeholder="Başlık" /></div><div class="field"><input id="linkUrl" type="url" required placeholder="https://..." /></div><button class="btn btn-outline" style="width:100%;" type="submit">Kaydet</button></form><div id="linkList" class="list"></div></div>
+        <div class="card"><h2>Mektup Kutusu</h2><form id="letterForm"><div class="field"><input id="letterTitle" type="text" required maxlength="80" placeholder="Başlık" /></div><div class="field"><textarea id="letterText" rows="2" required maxlength="1000" placeholder="Mektup..."></textarea></div><button class="btn btn-accent" type="submit">Bırak (+15 XP)</button></form><div id="letterList" class="list"></div></div>
+        <div class="card"><h2>Birlikte Yapılacaklar</h2><form id="taskForm"><div class="field"><input id="taskTitle" type="text" required maxlength="140" placeholder="Plan..." /></div><button class="btn btn-primary" type="submit">Ekle</button></form><div id="taskList" class="list"></div></div>
+        <div class="card"><h2>Ortak Linkler</h2><form id="linkForm"><div class="field"><input id="linkTitle" type="text" required maxlength="80" placeholder="Başlık" /></div><div class="field"><input id="linkUrl" type="url" required maxlength="400" placeholder="https://..." /></div><button class="btn btn-outline" style="width:100%;" type="submit">Kaydet</button></form><div id="linkList" class="list"></div></div>
       </section>
     </main>
   </div>
@@ -376,6 +366,12 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    const IDLE_LIMIT_MS = 60 * 1000;
+    const HEARTBEAT_MS = 25 * 1000;
+    const SLOT2_UNLOCK_LEVEL = 15;
+    const SLOT3_UNLOCK_LEVEL = 30;
+    const SLOT2_MIGRATION_FLAG = "v4_2_slot2_cleared";
 
     function makeSceneSvg(sky1, sky2, ground, accent, motif) {
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 220'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='${sky1}'/><stop offset='100%25' stop-color='${sky2}'/></linearGradient></defs><rect width='500' height='220' fill='url(%23g)'/><path d='M0 155 Q125 125 250 155 T500 148 L500 220 L0 220 Z' fill='${ground}'/>${motif}<circle cx='430' cy='46' r='22' fill='${accent}' opacity='0.85'/></svg>`;
@@ -401,13 +397,11 @@
       { id: "capybara", name: "Kapibara", body: "#9c704c", belly: "#d9b996", ear: "round", tail: "none", bg: makeSceneSvg("%23dcedc8","%23b2ebf2","%2326a69a","%23ffe082","<circle cx='80' cy='162' r='16' fill='%23ffab91'/>") }
     ];
 
-    // Tam vücut oturan 3D SVG hayvan üretici (mutluluğa ve duruma göre dinamik yüz ifadesi)
     function renderFullBodyPetSVG(sp, mood, idx) {
       const gId = `pb_${idx}_${sp.id}`;
       const limbColor = sp.darkLimbs ? "#262626" : sp.body;
       const earColor = sp.darkLimbs ? "#262626" : sp.body;
 
-      // Kuyruk
       let tail = "";
       if (sp.tail === "bushy") {
         tail = `<path d="M98 118 C134 112 138 66 108 62 C92 60 88 86 98 102 Z" fill="url(#${gId})" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>`;
@@ -419,7 +413,6 @@
         tail = `<ellipse cx="100" cy="122" rx="8" ry="6" fill="${limbColor}"/>`;
       }
 
-      // Kulaklar
       let ears = "";
       if (sp.ear === "pointy") {
         ears = `<polygon points="44,44 36,12 62,32" fill="${earColor}"/><polygon points="96,44 104,12 78,32" fill="${earColor}"/>
@@ -437,7 +430,6 @@
                 <circle cx="46" cy="30" r="6" fill="${sp.belly}" opacity="0.75"/><circle cx="94" cy="30" r="6" fill="${sp.belly}" opacity="0.75"/>`;
       }
 
-      // Yüz ifadesi (mutluluk / durum)
       let eyes = "", brows = "", mouth = "", blush = "";
       if (mood === "sleep") {
         eyes = `<path d="M51 54 Q57 60 63 54" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/>
@@ -479,23 +471,16 @@
             <stop offset="100%" stop-color="${sp.body}" stop-opacity="0.92"/>
           </radialGradient>
         </defs>
-        <!-- Zemin gölgesi -->
         <ellipse cx="70" cy="138" rx="44" ry="9" fill="rgba(0,0,0,0.26)"/>
         ${tail}
         ${ears}
-        <!-- Oturan tam gövde -->
         <ellipse cx="70" cy="108" rx="34" ry="30" fill="url(#${gId})" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
-        <!-- Göbek -->
         <ellipse cx="70" cy="112" rx="21" ry="20" fill="${sp.belly}" opacity="0.92"/>
-        <!-- Oturan arka ayaklar -->
         <ellipse cx="48" cy="131" rx="13" ry="8" fill="${limbColor}" stroke="rgba(0,0,0,0.14)"/>
         <ellipse cx="92" cy="131" rx="13" ry="8" fill="${limbColor}" stroke="rgba(0,0,0,0.14)"/>
-        <!-- Önde duran patiler/kollar -->
         <ellipse cx="52" cy="108" rx="8" ry="13" fill="${limbColor}" transform="rotate(-12 52 108)" stroke="rgba(0,0,0,0.1)"/>
         <ellipse cx="88" cy="108" rx="8" ry="13" fill="${limbColor}" transform="rotate(12 88 108)" stroke="rgba(0,0,0,0.1)"/>
-        <!-- 3D Kafa -->
         <circle cx="70" cy="56" r="30" fill="url(#${gId})" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
-        <!-- Ağız/burun bölgesi -->
         <ellipse cx="70" cy="64" rx="14" ry="10" fill="${sp.belly}" opacity="0.92"/>
         <ellipse cx="70" cy="60" rx="4.6" ry="3.2" fill="#2c201b"/>
         ${blush}${brows}${eyes}${mouth}
@@ -550,7 +535,6 @@
       { id: "flower", name: "Çiçek", icon: "🌸", cost: 20, cls: "acc-flower" }
     ];
 
-    // Her eyleme özel Web Audio sesi
     let volumeLevel = 0.7;
     function playTone(type) {
       if (volumeLevel <= 0) return;
@@ -583,10 +567,18 @@
     }
 
     const $ = (id) => document.getElementById(id);
-    const norm = (s) => (s || "").trim().toLowerCase();
+    const norm = (s) => (s || "").trim().toLowerCase().replace(/[^a-z0-9_.-]/g, "");
     const makePairId = (u1, u2) => [norm(u1), norm(u2)].sort().join("_");
     const clamp = (n, min = 0, max = 100) => Math.max(min, Math.min(max, n));
     const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const isSafeHttpUrl = (raw) => {
+      try {
+        const u = new URL(String(raw || "").trim());
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch {
+        return false;
+      }
+    };
 
     async function sha256(text) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -596,7 +588,6 @@
     $("tabLogin").onclick = () => { $("tabLogin").classList.add("active"); $("tabRegister").classList.remove("active"); $("loginForm").classList.remove("hidden"); $("registerForm").classList.add("hidden"); };
     $("tabRegister").onclick = () => { $("tabRegister").classList.add("active"); $("tabLogin").classList.remove("active"); $("registerForm").classList.remove("hidden"); $("loginForm").classList.add("hidden"); };
 
-    // Menü Drawer
     $("openDrawerBtn").onclick = () => { $("drawerBackdrop").classList.remove("hidden"); $("menuDrawer").classList.remove("hidden"); renderDrawerAch(); };
     $("closeDrawerBtn").onclick = $("drawerBackdrop").onclick = () => { $("drawerBackdrop").classList.add("hidden"); $("menuDrawer").classList.add("hidden"); };
     document.querySelectorAll(".dtab").forEach(btn => {
@@ -609,6 +600,7 @@
     $("volRange").oninput = (e) => { volumeLevel = Number(e.target.value) / 100; $("volVal").textContent = e.target.value + "%"; };
     $("brightRange").oninput = (e) => { const v = Number(e.target.value); $("brightnessLayer").style.opacity = String((100 - v) / 100 * 0.7); $("brightVal").textContent = v + "%"; };
 
+    const makeEmptySlot = () => null;
     const makePet = (name, speciesId = "squirrel") => ({
       hatched: true, speciesId, name, hunger: 85, happiness: 85, cleanliness: 90, energy: 95,
       lastFedAt: Date.now(), walkUntil: null, toiletUntil: null, sleepUntil: null, acc: null, hitCount: 0, leavingWild: false
@@ -616,17 +608,95 @@
 
     let currentUser = null, unsubs = [], seenGiftIds = new Set(), partnerRoom = null;
     let slotFx = { 0: null, 1: null, 2: null };
+    let lastLocalActionAt = Date.now();
+    let lastHeartbeatSentAt = 0;
+    let watchTimer = null;
+    let isLockedView = false;
+
     let roomState = {
       xp: 120, ownedAcc: [], friends: [], garden: [],
       profile: { name: "", bio: "" },
       stats: { feeds: 0, baths: 0, plays: 0, planted: 0, harvested: 0, gifts: 0, letters: 0, walks: 0, sleeps: 0, interactions: 0 },
-      activeUser: null, activeAt: 0,
-      pets: [makePet("Dost 1", "squirrel"), makePet("Dost 2", "cat"), makePet("Dost 3", "fox")]
+      activeUser: null, activeAt: 0, lastActionAt: 0,
+      migrations: { [SLOT2_MIGRATION_FLAG]: true },
+      pets: [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()]
     };
 
-    function clearSubs() { unsubs.forEach(fn => { try { fn(); } catch (_) {} }); unsubs = []; }
-    function saveSession(u) { localStorage.setItem("ortakyuvam_user", JSON.stringify(u)); }
-    function loadSession() { try { return JSON.parse(localStorage.getItem("ortakyuvam_user") || "null"); } catch { return null; } }
+    function applySlot2Migration(data) {
+      const next = { ...data };
+      const pets = Array.isArray(next.pets) ? [...next.pets] : [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()];
+      const migrations = { ...(next.migrations || {}) };
+      let changed = false;
+
+      if (!migrations[SLOT2_MIGRATION_FLAG]) {
+        pets[1] = makeEmptySlot();
+        migrations[SLOT2_MIGRATION_FLAG] = true;
+        changed = true;
+      }
+      if (!pets[0]) {
+        pets[0] = makePet("Dost 1", "squirrel");
+        changed = true;
+      }
+      next.pets = [pets[0], pets[1] || null, pets[2] || null];
+      next.migrations = migrations;
+      return { next, changed };
+    }
+
+    function clearSubs() {
+      unsubs.forEach(fn => { try { fn(); } catch (_) {} });
+      unsubs = [];
+      if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
+    }
+
+    function saveSession(u) {
+      localStorage.removeItem("ortakyuvam_user");
+      sessionStorage.setItem("ortakyuvam_user", JSON.stringify({ username: u.username, displayName: u.displayName, partner: u.partner, pairId: u.pairId }));
+    }
+    function loadSession() {
+      localStorage.removeItem("ortakyuvam_user");
+      try { return JSON.parse(sessionStorage.getItem("ortakyuvam_user") || "null"); } catch { return null; }
+    }
+
+    function isHolderActive(data) {
+      if (!data?.activeUser) return false;
+      const lastRef = Math.max(Number(data.lastActionAt || 0), Number(data.activeAt || 0));
+      return (Date.now() - lastRef) < IDLE_LIMIT_MS;
+    }
+
+    function canCurrentUserWriteRoom() {
+      return Boolean(currentUser && !isLockedView && roomState.activeUser === currentUser.username);
+    }
+
+    async function releaseLockIfExpired(data) {
+      if (!currentUser || !data?.activeUser) return false;
+      if (data.activeUser === currentUser.username) return false;
+      if (isHolderActive(data)) return false;
+
+      await setDoc(doc(db, "couple_rooms", currentUser.pairId), {
+        activeUser: currentUser.username,
+        activeAt: Date.now(),
+        lastActionAt: Date.now()
+      }, { merge: true });
+      return true;
+    }
+
+    async function touchActivity(forcePush = false) {
+      lastLocalActionAt = Date.now();
+      if (!canCurrentUserWriteRoom()) return;
+      if (!forcePush && (lastLocalActionAt - lastHeartbeatSentAt) < HEARTBEAT_MS) return;
+      lastHeartbeatSentAt = lastLocalActionAt;
+      await setDoc(doc(db, "couple_rooms", currentUser.pairId), {
+        activeUser: currentUser.username,
+        activeAt: lastLocalActionAt,
+        lastActionAt: lastLocalActionAt
+      }, { merge: true });
+    }
+
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(ev => {
+      window.addEventListener(ev, () => {
+        if (canCurrentUserWriteRoom()) touchActivity(false);
+      }, { passive: true });
+    });
 
     $("registerForm").onsubmit = async (e) => {
       e.preventDefault();
@@ -635,7 +705,7 @@
       if (!u || !p || u === p || pass !== pass2) return alert("Bilgileri kontrol et.");
       const ref = doc(db, "gh_users", u);
       if ((await getDoc(ref)).exists()) return alert("Kullanıcı adı alınmış.");
-      const userData = { username: u, displayName: uRaw, partner: p, partnerDisplay: pRaw, pairId: makePairId(u, p), passHash: await sha256(pass) };
+      const userData = { username: u, displayName: uRaw.slice(0, 32), partner: p, partnerDisplay: pRaw.slice(0, 32), pairId: makePairId(u, p), passHash: await sha256(pass) };
       await setDoc(ref, userData); saveSession(userData); enterApp(userData);
     };
 
@@ -649,27 +719,49 @@
       saveSession(data); enterApp(data);
     };
 
-    $("logoutBtn").onclick = async () => {
+    async function logoutUser() {
       if (currentUser && roomState.activeUser === currentUser.username) {
-        await setDoc(doc(db, "couple_rooms", currentUser.pairId), { activeUser: null, activeAt: 0 }, { merge: true });
+        await setDoc(doc(db, "couple_rooms", currentUser.pairId), { activeUser: null, activeAt: 0, lastActionAt: 0 }, { merge: true });
       }
-      clearSubs(); currentUser = null; localStorage.removeItem("ortakyuvam_user");
-      $("appView").classList.add("hidden"); $("authView").classList.remove("hidden");
+      clearSubs(); currentUser = null; isLockedView = false; sessionStorage.removeItem("ortakyuvam_user");
+      $("lockView").classList.add("hidden"); $("appView").classList.add("hidden"); $("authView").classList.remove("hidden");
+    }
+
+    $("logoutBtn").onclick = logoutUser;
+    $("lockLogoutBtn").onclick = logoutUser;
+    $("retryLockBtn").onclick = async () => {
+      if (!currentUser) return;
+      const snap = await getDoc(doc(db, "couple_rooms", currentUser.pairId));
+      const data = snap.exists() ? snap.data() : {};
+      if (!isHolderActive(data)) {
+        await releaseLockIfExpired(data);
+        enterApp(currentUser);
+      } else {
+        updateLockText(data);
+      }
     };
-    $("retryLockBtn").onclick = () => { if (currentUser) enterApp(currentUser); };
+
+    function updateLockText(data) {
+      const lastRef = Math.max(Number(data?.lastActionAt || 0), Number(data?.activeAt || 0));
+      const rem = Math.max(0, Math.ceil((IDLE_LIMIT_MS - (Date.now() - lastRef)) / 1000));
+      $("lockTimerText").textContent = `${data?.activeUser || "Partner"} aktif. ${rem} saniye eylem yapmazsa kilit otomatik kalkar.`;
+    }
 
     async function saveRoom(next) {
-      if (!currentUser) return;
-      roomState = { ...roomState, ...next };
+      if (!canCurrentUserWriteRoom()) return;
+      const now = Date.now();
+      lastLocalActionAt = now;
+      lastHeartbeatSentAt = now;
+      roomState = { ...roomState, ...next, activeUser: currentUser.username, activeAt: now, lastActionAt: now };
       await setDoc(doc(db, "couple_rooms", currentUser.pairId), { pairId: currentUser.pairId, ...roomState }, { merge: true });
     }
 
-    function levelFromXp(xp) { return Math.floor((xp || 0) / 100) + 1; }
+    function levelFromXp(xp) { return Math.floor(Math.max(0, Number(xp || 0)) / 100) + 1; }
 
     function renderDrawerAch() {
       $("drawerAchGrid").innerHTML = ACHIEVEMENTS.map(a => {
         const done = a.check(roomState);
-        return `<div class="tile ${done ? "unlocked" : ""}"><strong>${done ? "✅" : "🔒"} ${a.title}</strong><div>${a.desc}</div></div>`;
+        return `<div class="tile ${done ? "unlocked" : ""}"><strong>${done ? "✅" : "🔒"} ${escapeHtml(a.title)}</strong><div>${escapeHtml(a.desc)}</div></div>`;
       }).join("");
     }
 
@@ -679,20 +771,30 @@
       $("xpBadge").textContent = `${roomState.xp || 0} XP`;
       $("myLevelBadge").textContent = `Seviye ${lv}`;
       $("partnerLevelBadge").textContent = `Partner Sv.${pLv}`;
-      $("partnerInfoDrawer").innerHTML = `<strong>Partner Yuvası:</strong> Seviye ${pLv} (${partnerRoom?.xp ?? 0} XP)`;
+      $("partnerInfoDrawer").innerHTML = `<strong>Partner Yuvası:</strong> Seviye ${pLv} (${Number(partnerRoom?.xp ?? 0)} XP)`;
 
       const now = Date.now();
-      const pets = roomState.pets || [makePet("Dost 1", "squirrel"), makePet("Dost 2", "cat"), makePet("Dost 3", "fox")];
+      const idleRem = Math.max(0, Math.ceil((IDLE_LIMIT_MS - (now - lastLocalActionAt)) / 1000));
+      $("idleBadge").textContent = `Oto-Çıkış: ${idleRem}sn`;
+
+      const pets = roomState.pets || [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()];
 
       $("slotsGrid").innerHTML = [0, 1, 2].map(idx => {
-        if (idx === 2 && lv < 30) {
+        if (idx === 1 && lv < SLOT2_UNLOCK_LEVEL) {
+          return `<div class="slot-card" style="justify-content:center; align-items:center; min-height:280px; text-align:center;">
+            <div style="font-size:38px;">🔒</div>
+            <strong>2. Slot Kilitli</strong>
+            <p style="font-size:12px; color:var(--muted);">${SLOT2_UNLOCK_LEVEL}. Seviyede açılır (Şu an Sv.${lv}).</p>
+          </div>`;
+        }
+        if (idx === 2 && lv < SLOT3_UNLOCK_LEVEL) {
           return `<div class="slot-card" style="justify-content:center; align-items:center; min-height:280px; text-align:center;">
             <div style="font-size:38px;">🔒</div>
             <strong>3. Slot Kilitli</strong>
-            <p style="font-size:12px; color:var(--muted);">30. Seviyede açılır (Şu an Sv.${lv}).</p>
+            <p style="font-size:12px; color:var(--muted);">${SLOT3_UNLOCK_LEVEL}. Seviyede açılır (Şu an Sv.${lv}).</p>
           </div>`;
         }
-        const p = pets[idx] || makePet(`Dost ${idx + 1}`);
+        const p = pets[idx] || makePet(`Dost ${idx + 1}`, idx === 1 ? "cat" : "fox");
         const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
         const acc = ACCS.find(a => a.id === p.acc);
         const walking = Boolean(p.walkUntil && p.walkUntil > now);
@@ -762,17 +864,21 @@
         const fl = FLOWERS.find(f => f.id === pl.flowerId) || FLOWERS[0];
         const dur = (pl.growMin || 1) * 60000;
         const ready = now - pl.plantedAt >= dur;
-        return `<div class="tile"><div style="font-size:28px;">${fl.icon}</div><strong>${fl.name}</strong><div>${ready ? "Hazır!" : Math.ceil((dur - (now - pl.plantedAt)) / 1000) + " sn"}</div><button class="btn btn-sm ${ready ? "btn-primary" : "btn-outline"}" style="margin-top:4px;" onclick="window.harvest(${idx})">${ready ? "Hasat" : "Bekle"}</button></div>`;
+        return `<div class="tile"><div style="font-size:28px;">${fl.icon}</div><strong>${escapeHtml(fl.name)}</strong><div>${ready ? "Hazır!" : Math.ceil((dur - (now - pl.plantedAt)) / 1000) + " sn"}</div><button class="btn btn-sm ${ready ? "btn-primary" : "btn-outline"}" style="margin-top:4px;" onclick="window.harvest(${idx})">${ready ? "Hasat" : "Bekle"}</button></div>`;
       }).join("") : `<div class="item">Henüz çiçek ekilmedi.</div>`;
 
-      $("giftShopGrid").innerHTML = GIFTS.map(g => `<div class="tile"><div style="font-size:26px;">${g.icon}</div><strong>${g.name}</strong><div>${g.xp} XP</div><button class="btn btn-sm btn-accent" style="margin-top:4px;" onclick="window.sendGift('${g.id}')">Gönder</button></div>`).join("");
+      $("giftShopGrid").innerHTML = GIFTS.map(g => `<div class="tile"><div style="font-size:26px;">${g.icon}</div><strong>${escapeHtml(g.name)}</strong><div>${g.xp} XP</div><button class="btn btn-sm btn-accent" style="margin-top:4px;" onclick="window.sendGift('${g.id}')">Gönder</button></div>`).join("");
       $("accShopGrid").innerHTML = ACCS.map(a => {
         const owned = (roomState.ownedAcc || []).includes(a.id);
-        return `<div class="tile"><div style="font-size:26px;">${a.icon}</div><strong>${a.name}</strong><div>${owned ? "Alındı" : a.cost + " XP"}</div>${!owned ? `<button class="btn btn-sm btn-primary" style="margin-top:4px;" onclick="window.buyAcc('${a.id}',${a.cost})">Al</button>` : ""}</div>`;
+        return `<div class="tile"><div style="font-size:26px;">${a.icon}</div><strong>${escapeHtml(a.name)}</strong><div>${owned ? "Alındı" : a.cost + " XP"}</div>${!owned ? `<button class="btn btn-sm btn-primary" style="margin-top:4px;" onclick="window.buyAcc('${a.id}',${a.cost})">Al</button>` : ""}</div>`;
       }).join("");
     }
 
     function canInteract(idx) {
+      if (!canCurrentUserWriteRoom()) return false;
+      const lv = levelFromXp(roomState.xp);
+      if (idx === 1 && lv < SLOT2_UNLOCK_LEVEL) { alert("2. Slot 15. seviyede açılır."); return false; }
+      if (idx === 2 && lv < SLOT3_UNLOCK_LEVEL) { alert("3. Slot 30. seviyede açılır."); return false; }
       const p = roomState.pets?.[idx];
       if (!p || p.leavingWild) { alert("Hata: Hayvan sahnede yok!"); return false; }
       if (p.walkUntil && p.walkUntil > Date.now()) { alert("Hata: Yürüyüşe gönderilen hayvanla etkileşime geçilemez!"); return false; }
@@ -780,19 +886,21 @@
     }
 
     window.renamePet = async (idx) => {
+      if (!canCurrentUserWriteRoom()) return;
       const input = $(`renameInput-${idx}`);
-      const newName = (input?.value || "").trim();
+      const newName = (input?.value || "").trim().slice(0, 24);
       if (!newName) return alert("İsim boş olamaz.");
       playTone("rename");
       const pets = [...roomState.pets];
-      pets[idx] = { ...pets[idx], name: newName };
+      pets[idx] = { ...(pets[idx] || makePet(`Dost ${idx + 1}`)), name: newName };
       await saveRoom({ pets });
     };
 
     window.petAct = async (idx, act) => {
       if (act !== "walk" && !canInteract(idx)) return;
+      if (act === "walk" && !canCurrentUserWriteRoom()) return;
       const pets = [...roomState.pets];
-      const p = { ...pets[idx] };
+      const p = { ...(pets[idx] || makePet(`Dost ${idx + 1}`)) };
       const stats = { ...roomState.stats, interactions: (roomState.stats?.interactions || 0) + 1 };
 
       if (act === "walk") {
@@ -852,73 +960,165 @@
       await saveRoom({ pets, stats, xp: (roomState.xp || 0) + 4 });
     };
 
-    // Ayarlar -> Sıfırla (Çift onay + doğaya bırakma animasyonu + yeni yumurta)
     $("resetWildBtn").onclick = async () => {
+      if (!canCurrentUserWriteRoom()) return;
       if (!confirm("Hayvanını doğaya bırakmak istediğine emin misin?")) return;
       if (!confirm("Son onay: Bu işlem hayvanı senden ayıracak. Onaylıyor musun?")) return;
       const pets = [...roomState.pets];
-      pets[0] = { ...pets[0], leavingWild: true };
+      pets[0] = { ...(pets[0] || makePet("Dost 1")), leavingWild: true };
       await saveRoom({ pets });
       renderAll();
       setTimeout(async () => {
-        const fresh = [makePet("Yeni Yumurta", "squirrel"), pets[1], pets[2]];
+        const fresh = [makePet("Yeni Yumurta", "squirrel"), makeEmptySlot(), makeEmptySlot()];
         fresh[0].hatched = false;
         await saveRoom({ pets: fresh, garden: [], xp: 50 });
         alert("Hayvan doğaya bırakıldı. Yeni yumurtayla yeniden başladın!");
       }, 1350);
     };
 
-    $("profileForm").onsubmit = async (e) => { e.preventDefault(); await saveRoom({ profile: { name: $("profName").value.trim(), bio: $("profBio").value.trim() } }); alert("Profil kaydedildi."); };
+    $("profileForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!canCurrentUserWriteRoom()) return;
+      await saveRoom({ profile: { name: $("profName").value.trim().slice(0, 40), bio: $("profBio").value.trim().slice(0, 140) } });
+      alert("Profil kaydedildi.");
+    };
     $("flowerSelect").innerHTML = FLOWERS.map(f => `<option value="${f.id}">${f.icon} ${f.name} (${f.costXp} XP • ${f.growMin} dk)</option>`).join("");
     $("plantBtn").onclick = async () => {
+      if (!canCurrentUserWriteRoom()) return;
       const fl = FLOWERS.find(f => f.id === $("flowerSelect").value) || FLOWERS[0];
       if ((roomState.xp || 0) < fl.costXp) return alert("Yeterli XP yok.");
       await saveRoom({ garden: [...(roomState.garden || []), { flowerId: fl.id, growMin: fl.growMin, plantedAt: Date.now() }], xp: (roomState.xp || 0) - fl.costXp, stats: { ...roomState.stats, planted: (roomState.stats?.planted || 0) + 1 } });
     };
     window.harvest = async (idx) => {
+      if (!canCurrentUserWriteRoom()) return;
       const pl = (roomState.garden || [])[idx];
       if (!pl || Date.now() - pl.plantedAt < (pl.growMin || 1) * 60000) return alert("Henüz olgunlaşmadı.");
       await saveRoom({ garden: (roomState.garden || []).filter((_, i) => i !== idx), xp: (roomState.xp || 0) + 20, stats: { ...roomState.stats, harvested: (roomState.stats?.harvested || 0) + 1 } });
     };
     window.buyAcc = async (id, cost) => {
+      if (!canCurrentUserWriteRoom()) return;
       if ((roomState.xp || 0) < cost) return alert("Yeterli XP yok.");
-      const pets = [...roomState.pets]; pets[0] = { ...pets[0], acc: id };
+      const pets = [...roomState.pets]; pets[0] = { ...(pets[0] || makePet("Dost 1")), acc: id };
       await saveRoom({ ownedAcc: Array.from(new Set([...(roomState.ownedAcc || []), id])), pets, xp: (roomState.xp || 0) - cost });
     };
     window.sendGift = async (giftId) => {
+      if (!canCurrentUserWriteRoom()) return;
       const g = GIFTS.find(x => x.id === giftId);
       if (!g || (roomState.xp || 0) < g.xp) return alert("Yeterli XP yok.");
       await saveRoom({ xp: (roomState.xp || 0) - g.xp, stats: { ...roomState.stats, gifts: (roomState.stats?.gifts || 0) + 1 } });
       await addDoc(collection(db, "couple_gifts"), { toPair: currentUser.pairId, toUser: currentUser.partner, fromUser: currentUser.username, giftId, createdAt: Date.now() });
     };
     $("addFriendBtn").onclick = async () => {
+      if (!canCurrentUserWriteRoom()) return;
       const code = norm($("friendCodeInput").value);
       if (!code || code === currentUser.pairId) return;
-      await saveRoom({ friends: Array.from(new Set([...(roomState.friends || []), code])) });
+      const nextFriends = Array.from(new Set([...(roomState.friends || []), code]));
+      await saveRoom({ friends: nextFriends });
       $("friendCodeInput").value = "";
-      $("friendsBox").innerHTML = (roomState.friends || []).map(c => `<div class="item">${escapeHtml(c)}</div>`).join("");
+      $("friendsBox").innerHTML = nextFriends.map(c => `<div class="item">${escapeHtml(c)}</div>`).join("");
     };
 
+    function showAppUI() {
+      isLockedView = false;
+      $("lockView").classList.add("hidden");
+      $("authView").classList.add("hidden");
+      $("appView").classList.remove("hidden");
+      $("displayUser").textContent = currentUser.displayName || currentUser.username;
+      renderAll();
+    }
+
+    function showLockUI(data) {
+      isLockedView = true;
+      $("appView").classList.add("hidden");
+      $("authView").classList.add("hidden");
+      $("lockView").classList.remove("hidden");
+      updateLockText(data);
+    }
+
     async function enterApp(user) {
-      currentUser = user; clearSubs();
+      currentUser = user;
+      clearSubs();
+      lastLocalActionAt = Date.now();
+      lastHeartbeatSentAt = Date.now();
+
       const roomRef = doc(db, "couple_rooms", user.pairId);
       const snap = await getDoc(roomRef);
-      const data = snap.exists() ? snap.data() : roomState;
-      if (data.activeUser && data.activeUser !== user.username && (Date.now() - (data.activeAt || 0)) < 600000) {
-        $("authView").classList.add("hidden"); $("appView").classList.add("hidden"); $("lockView").classList.remove("hidden"); return;
-      }
-      await setDoc(roomRef, { pairId: user.pairId, ...roomState, ...data, activeUser: user.username, activeAt: Date.now() }, { merge: true });
-      $("lockView").classList.add("hidden"); $("authView").classList.add("hidden"); $("appView").classList.remove("hidden");
-      $("displayUser").textContent = user.displayName || user.username;
+      const rawData = snap.exists() ? snap.data() : roomState;
+      const { next: migratedData, changed: needsMigrationSave } = applySlot2Migration(rawData);
 
-      unsubs.push(onSnapshot(roomRef, (s) => {
-        if (s.exists()) {
-          roomState = { ...roomState, ...s.data() };
-          $("profName").value = roomState.profile?.name || "";
-          $("profBio").value = roomState.profile?.bio || "";
+      const blockedByPartner = migratedData.activeUser && migratedData.activeUser !== user.username && isHolderActive(migratedData);
+      if (blockedByPartner) {
+        roomState = { ...roomState, ...migratedData };
+        showLockUI(migratedData);
+      } else {
+        const initialWrite = {
+          pairId: user.pairId,
+          ...roomState,
+          ...migratedData,
+          activeUser: user.username,
+          activeAt: Date.now(),
+          lastActionAt: Date.now()
+        };
+        if (needsMigrationSave || !snap.exists()) {
+          await setDoc(roomRef, initialWrite, { merge: true });
+        } else {
+          await setDoc(roomRef, {
+            activeUser: user.username,
+            activeAt: Date.now(),
+            lastActionAt: Date.now()
+          }, { merge: true });
+        }
+        roomState = initialWrite;
+        showAppUI();
+      }
+
+      unsubs.push(onSnapshot(roomRef, async (s) => {
+        if (!s.exists() || !currentUser) return;
+        const { next: latest, changed } = applySlot2Migration(s.data());
+        roomState = { ...roomState, ...latest };
+        $("profName").value = roomState.profile?.name || "";
+        $("profBio").value = roomState.profile?.bio || "";
+        $("friendsBox").innerHTML = (roomState.friends || []).map(c => `<div class="item">${escapeHtml(c)}</div>`).join("");
+
+        const lockedByOther = latest.activeUser && latest.activeUser !== currentUser.username && isHolderActive(latest);
+        if (lockedByOther) {
+          showLockUI(latest);
+        } else if (isLockedView) {
+          await setDoc(roomRef, {
+            ...latest,
+            activeUser: currentUser.username,
+            activeAt: Date.now(),
+            lastActionAt: Date.now()
+          }, { merge: true });
+          showAppUI();
+        } else {
+          if (changed && latest.activeUser === currentUser.username) {
+            await setDoc(roomRef, { pets: latest.pets, migrations: latest.migrations }, { merge: true });
+          }
           renderAll();
         }
       }));
+
+      watchTimer = setInterval(async () => {
+        if (!currentUser) return;
+        if (isLockedView) {
+          updateLockText(roomState);
+          const lockedByOther = roomState.activeUser && roomState.activeUser !== currentUser.username && isHolderActive(roomState);
+          if (!lockedByOther) {
+            await releaseLockIfExpired(roomState);
+          }
+        } else {
+          const idleMs = Date.now() - lastLocalActionAt;
+          if (idleMs >= IDLE_LIMIT_MS && roomState.activeUser === currentUser.username) {
+            await setDoc(roomRef, { activeUser: null, activeAt: 0, lastActionAt: 0 }, { merge: true });
+            await logoutUser();
+            alert("60 saniye boyunca eylem yapmadığın için yuvadan otomatik çıkış yapıldı.");
+          } else {
+            renderAll();
+          }
+        }
+      }, 1000);
+
       unsubs.push(onSnapshot(doc(db, "couple_rooms", makePairId(user.partner, user.username)), (s) => { if (s.exists()) { partnerRoom = s.data(); renderAll(); } }));
       unsubs.push(onSnapshot(query(collection(db, "couple_gifts"), where("toUser", "==", user.username)), (s) => {
         s.forEach(d => {
@@ -926,7 +1126,7 @@
           if (!seenGiftIds.has(d.id) && (Date.now() - gData.createdAt) < 86400000) {
             seenGiftIds.add(d.id);
             const g = GIFTS.find(x => x.id === gData.giftId) || GIFTS[0];
-            playTone("letter"); $("giftFlashIcon").textContent = g.icon; $("giftFlashTitle").textContent = `${gData.fromUser} sana ${g.name} gönderdi!`;
+            playTone("letter"); $("giftFlashIcon").textContent = g.icon; $("giftFlashTitle").textContent = `${escapeHtml(gData.fromUser)} sana ${escapeHtml(g.name)} gönderdi!`;
             $("giftFlash").classList.remove("hidden"); setTimeout(() => $("giftFlash").classList.add("hidden"), 3000);
           }
         });
@@ -941,13 +1141,35 @@
       }));
       unsubs.push(onSnapshot(query(collection(db, "couple_links"), where("pairId", "==", user.pairId)), (s) => {
         const arr = []; s.forEach(d => arr.push(d.data()));
-        $("linkList").innerHTML = arr.map(x => `<div class="item"><a href="${escapeHtml(x.url)}" target="_blank">${escapeHtml(x.title)}</a></div>`).join("");
+        $("linkList").innerHTML = arr.map(x => {
+          const safeUrl = isSafeHttpUrl(x.url) ? escapeHtml(x.url) : "#";
+          return `<div class="item"><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title)}</a></div>`;
+        }).join("");
       }));
     }
 
-    $("letterForm").onsubmit = async (e) => { e.preventDefault(); playTone("letter"); await addDoc(collection(db, "couple_letters"), { pairId: currentUser.pairId, title: $("letterTitle").value.trim(), text: $("letterText").value.trim(), createdAt: Date.now() }); await saveRoom({ xp: (roomState.xp || 0) + 15, stats: { ...roomState.stats, letters: (roomState.stats?.letters || 0) + 1 } }); e.target.reset(); };
-    $("taskForm").onsubmit = async (e) => { e.preventDefault(); await addDoc(collection(db, "couple_tasks"), { pairId: currentUser.pairId, title: $("taskTitle").value.trim(), createdAt: Date.now() }); e.target.reset(); };
-    $("linkForm").onsubmit = async (e) => { e.preventDefault(); await addDoc(collection(db, "couple_links"), { pairId: currentUser.pairId, title: $("linkTitle").value.trim(), url: $("linkUrl").value.trim(), createdAt: Date.now() }); e.target.reset(); };
+    $("letterForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!canCurrentUserWriteRoom()) return;
+      playTone("letter");
+      await addDoc(collection(db, "couple_letters"), { pairId: currentUser.pairId, title: $("letterTitle").value.trim().slice(0, 80), text: $("letterText").value.trim().slice(0, 1000), createdAt: Date.now() });
+      await saveRoom({ xp: (roomState.xp || 0) + 15, stats: { ...roomState.stats, letters: (roomState.stats?.letters || 0) + 1 } });
+      e.target.reset();
+    };
+    $("taskForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!canCurrentUserWriteRoom()) return;
+      await addDoc(collection(db, "couple_tasks"), { pairId: currentUser.pairId, title: $("taskTitle").value.trim().slice(0, 140), createdAt: Date.now() });
+      e.target.reset();
+    };
+    $("linkForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!canCurrentUserWriteRoom()) return;
+      const rawUrl = $("linkUrl").value.trim();
+      if (!isSafeHttpUrl(rawUrl)) return alert("Sadece http:// veya https:// bağlantıları kaydedilebilir.");
+      await addDoc(collection(db, "couple_links"), { pairId: currentUser.pairId, title: $("linkTitle").value.trim().slice(0, 80), url: rawUrl.slice(0, 400), createdAt: Date.now() });
+      e.target.reset();
+    };
 
     const saved = loadSession();
     if (saved && saved.username && saved.pairId) enterApp(saved);
