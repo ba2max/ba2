@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v4.2</title>
+  <meta name="google-adsense-account" content="ca-pub-2080038541295973" />
+  <title>Sevgilinle Ortak Yuvan v4.3</title>
+
+  <!-- Google AdSense (ca-pub-2080038541295973) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2080038541295973"
+     crossorigin="anonymous"></script>
+
   <style>
     :root {
       --card: rgba(255, 253, 249, 0.94);
@@ -62,6 +68,15 @@
     }
     @keyframes crackFade { 0% { opacity: 1; } 70% { opacity: 0.9; } 100% { opacity: 0; } }
 
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 360; display: flex; align-items: center; justify-content: center;
+      background: rgba(18, 24, 20, 0.56); backdrop-filter: blur(4px); padding: 16px;
+    }
+    .modal-card {
+      background: #fffdf9; border: 2px solid var(--border); border-radius: 22px;
+      padding: 24px; width: min(440px, 100%); box-shadow: 0 25px 60px rgba(0,0,0,0.28); text-align: center;
+    }
+
     .gift-flash {
       position: fixed; inset: 0; z-index: 350; display: flex; align-items: center; justify-content: center;
       background: rgba(255, 245, 220, 0.62); backdrop-filter: blur(4px);
@@ -75,8 +90,19 @@
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: min(380px, 90vw);
       background: var(--card); border-right: 1px solid var(--border); z-index: 210;
-      padding: 20px; overflow-y: auto; box-shadow: 16px 0 40px rgba(0,0,0,0.18);
+      padding: 20px; display: flex; flex-direction: column; box-shadow: 16px 0 40px rgba(0,0,0,0.18);
     }
+    .drawer-scroll { flex: 1; overflow-y: auto; padding-bottom: 12px; }
+    .drawer-footer {
+      border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .code-box {
+      background: var(--surface); border: 1px dashed var(--primary); border-radius: 12px;
+      padding: 9px 10px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .code-box code { font-weight: 800; color: var(--primary); word-break: break-all; }
+
     .drawer-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
     .dtab { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .dtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -85,7 +111,7 @@
     .auth-grid { width: 100%; max-width: 920px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
     .version-pill { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .notes-box ul { padding-left: 18px; font-size: 12.5px; display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+    .notes-box ul { padding-left: 18px; font-size: 12.5px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 
     .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); padding: 4px; border-radius: 12px; margin: 14px 0; }
     .tab-btn { border: none; background: transparent; padding: 9px; border-radius: 9px; font-weight: 700; color: var(--muted); cursor: pointer; }
@@ -101,6 +127,7 @@
     .btn-bath { background: var(--bath); color: #fff; }
     .btn-toilet { background: var(--toilet); color: #fff; }
     .btn-sleep { background: var(--sleep); color: #fff; }
+    .btn-ad { background: linear-gradient(135deg, #6d4aff, #b04cff); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); width: auto; padding: 7px 11px; }
     .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
@@ -110,6 +137,12 @@
     .topbar-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--primary); }
     .container { max-width: 1260px; margin: 16px auto; padding: 0 14px 48px; display: flex; flex-direction: column; gap: 16px; }
+
+    .ad-slot-card {
+      background: rgba(255, 253, 249, 0.92); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 14px; text-align: center;
+    }
+    .ad-slot-label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 6px; }
 
     .slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
     .slot-card { background: #fffdf9; border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
@@ -124,12 +157,19 @@
       position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center;
       cursor: pointer; transition: transform 0.35s ease, opacity 0.35s ease;
       width: 146px; height: 158px; justify-content: flex-end;
+      transform-origin: bottom center;
     }
     .pet-3d-svg {
       width: 138px; height: 148px;
       filter: drop-shadow(0 14px 10px rgba(0,0,0,0.28));
       user-select: none;
+      transform-origin: bottom center;
+      transition: transform 0.35s ease;
     }
+    .stage-baby { transform: scale(0.74); }
+    .stage-young { transform: scale(1.0); }
+    .stage-elder { transform: scale(1.04) saturate(0.82); }
+
     .anim-breathe { animation: breathe3d 2.8s ease-in-out infinite; }
     @keyframes breathe3d { 0%,100% { transform: scale(1) translateZ(0); } 50% { transform: scale(1.04, 0.97) translateZ(14px); } }
     .anim-stroke { animation: strokePet 0.45s ease-in-out infinite; }
@@ -195,6 +235,52 @@
   <div id="screenCrack" class="screen-crack hidden"></div>
   <div id="stoneOverlay" class="crack-overlay hidden"><div class="stone-fly">🪨</div></div>
 
+  <!-- Destek & Öneri Modalı -->
+  <div id="supportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="font-size:38px; margin-bottom:6px;">📩</div>
+      <h3>Destek &amp; Öneri</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin:10px 0 14px;">
+        Her türlü destek, hata bildirimi ve öneriniz için bize şu e-posta adresinden ulaşabilirsiniz:
+      </p>
+      <div class="code-box" style="justify-content:center; margin-bottom:14px;">
+        <code id="supportEmailText">sadeceoyun010101@gmail.com</code>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button id="copySupportBtn" class="btn btn-primary btn-sm" type="button">E-postayı Kopyala</button>
+        <a href="mailto:sadeceoyun010101@gmail.com" class="btn btn-accent btn-sm" style="text-decoration:none;">Mail Gönder</a>
+        <button id="closeSupportBtn" class="btn btn-outline btn-sm" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ödüllü Reklam Modalı (%50 Süre Kısaltma) -->
+  <div id="adModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <span class="version-pill">Ödüllü Reklam • ca-pub-2080038541295973</span>
+      <h3 style="margin:6px 0;">Süre %50 Kısaltılıyor...</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Reklam tamamlandığında aktif etkileşim/bitki süresinin yarısı anında düşülecektir.
+      </p>
+      <div id="adCountdown" style="font-size:34px; font-weight:800; color:var(--primary); margin:8px 0;">5</div>
+      <p style="font-size:11px; color:var(--muted);">AdSense H5 Games Ads / AdMob SDK bağlandığında otomatik devralınır.</p>
+    </div>
+  </div>
+
+  <!-- Arkadaş Yuvası Ziyaret Modalı -->
+  <div id="visitModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="width:min(560px, 100%); text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="visitTitle">Arkadaş Yuvası</h3>
+        <button id="closeVisitBtn" class="btn btn-outline btn-sm" type="button">Kapat</button>
+      </div>
+      <div id="visitInfo" style="font-size:12.5px; color:var(--muted); margin-bottom:10px;"></div>
+      <div id="visitPets" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"></div>
+      <h4 style="font-size:13.5px; margin-bottom:6px;">Arkadaşın Bahçesi (Sulayarak %10 Kısalt + 8 XP Kazan)</h4>
+      <div id="visitGarden" class="garden-grid"></div>
+    </div>
+  </div>
+
   <div id="giftFlash" class="gift-flash hidden">
     <div class="gift-box-card">
       <div id="giftFlashIcon" style="font-size:68px;">🎁</div>
@@ -214,37 +300,48 @@
       <button class="dtab" data-dtab="settings" type="button">Ayarlar</button>
     </div>
 
-    <div id="dtab-profile">
-      <form id="profileForm">
-        <div class="field"><label>Görünen Ad</label><input id="profName" type="text" maxlength="40" /></div>
-        <div class="field"><label>Bio</label><input id="profBio" type="text" maxlength="140" /></div>
-        <button class="btn btn-primary" type="submit">Profili Kaydet</button>
-      </form>
-      <div id="partnerInfoDrawer" class="item" style="margin-top:12px;"></div>
+    <div class="drawer-scroll">
+      <div id="dtab-profile">
+        <form id="profileForm">
+          <div class="field"><label>Görünen Ad</label><input id="profName" type="text" maxlength="40" /></div>
+          <div class="field"><label>Bio</label><input id="profBio" type="text" maxlength="140" /></div>
+          <button class="btn btn-primary" type="submit">Profili Kaydet</button>
+        </form>
+        <div id="partnerInfoDrawer" class="item" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="dtab-ach" class="hidden">
+        <div id="drawerAchGrid" class="ach-grid"></div>
+      </div>
+
+      <div id="dtab-settings" class="hidden">
+        <div class="field">
+          <label>Ses Seviyesi (<span id="volVal">70%</span>)</label>
+          <input id="volRange" type="range" min="0" max="100" value="70" />
+        </div>
+        <div class="field">
+          <label>Parlaklık (<span id="brightVal">100%</span>)</label>
+          <input id="brightRange" type="range" min="40" max="100" value="100" />
+        </div>
+        <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+        <button id="resetWildBtn" class="btn btn-danger" type="button">Sıfırla (Hayvanı Doğaya Bırak)</button>
+      </div>
     </div>
 
-    <div id="dtab-ach" class="hidden">
-      <div id="drawerAchGrid" class="ach-grid"></div>
-    </div>
-
-    <div id="dtab-settings" class="hidden">
-      <div class="field">
-        <label>Ses Seviyesi (<span id="volVal">70%</span>)</label>
-        <input id="volRange" type="range" min="0" max="100" value="70" />
+    <div class="drawer-footer">
+      <div style="font-size:11px; font-weight:700; color:var(--muted);">YUVA KODUNUZ</div>
+      <div class="code-box">
+        <code id="myPairCodeText">-</code>
+        <button id="copyPairCodeBtn" class="btn btn-outline btn-sm" type="button">Kopyala</button>
       </div>
-      <div class="field">
-        <label>Parlaklık (<span id="brightVal">100%</span>)</label>
-        <input id="brightRange" type="range" min="40" max="100" value="100" />
-      </div>
-      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
-      <button id="resetWildBtn" class="btn btn-danger" type="button">Sıfırla (Hayvanı Doğaya Bırak)</button>
+      <button id="drawerSupportBtn" class="btn btn-outline" style="width:100%;" type="button">📩 Destek ve Öneri</button>
     </div>
   </aside>
 
   <!-- Tek Kişi Kilit (60 sn hareketsizlikte otomatik düşer) -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v4.2 • Güvenlik &amp; 60sn Kilit</span>
+      <span class="version-pill">v4.3 • Güvenlik &amp; 60sn Kilit</span>
       <h2 style="margin-bottom:8px;">Partneriniz şu an yuvayla ilgileniyor :)</h2>
       <p id="lockTimerText" style="font-size:13px; color:var(--muted); margin-bottom:14px;">Partner 60 saniye eylem yapmazsa kilit otomatik kalkar.</p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
@@ -258,9 +355,9 @@
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v4.2</span>
+        <span class="version-pill">Sürüm v4.3</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p style="font-size:13px; color:var(--muted);">Güvenlik güncellemeleri, 2. slot seviye 15 kilidi ve 60 saniye hareketsizlikte otomatik kilit açma.</p>
+        <p style="font-size:13px; color:var(--muted);">Hayvan ve bitki büyüme sistemi, sulama, arkadaş yuvası ziyareti ve ödüllü reklam hızlandırma.</p>
         <div class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">Giriş Yap</button>
           <button id="tabRegister" class="tab-btn" type="button">Kayıt Ol</button>
@@ -277,16 +374,19 @@
           <div class="field"><label>Partnerinin Kullanıcı Adı *</label><input id="regPartner" type="text" required maxlength="32" /></div>
           <button class="btn btn-primary" type="submit">Yuvayı Oluştur ve Gir</button>
         </form>
+        <div style="margin-top:12px; text-align:center;">
+          <button id="authSupportBtn" class="btn btn-outline btn-sm" type="button">📩 Destek ve Öneri</button>
+        </div>
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v4.2 Güncelleme Notları</span>
+        <span class="version-pill">v4.3 Güncelleme Notları</span>
         <h3>Bu Sürümde Neler Değişti?</h3>
         <ul>
-          <li><strong>2. Slot Temizliği &amp; Seviye 15 Kilidi:</strong> Tüm odalardaki 2. slot hayvanları tek seferlik silindi; 2. slot 15. seviyede açılır, 3. slot 30. seviyede açılır.</li>
-          <li><strong>Güvenlik Güncellemeleri:</strong> Oturum sahipliği doğrulaması, URL/HTML doğrulama (<code>https:</code>/<code>http:</code>), <code>sessionStorage</code> kullanımı ve alan uzunluk sınırları eklendi.</li>
-          <li><strong>60 Saniye Otomatik Çıkış:</strong> Partner 60 sn boyunca eylem yapmazsa oturumu otomatik düşer ve kilidin kalkar.</li>
-          <li><strong>Canlı Kilit Ekranı:</strong> Kilit ekranındayken bile Firestore dinleyicisi açık kalır; partner çıkınca oyun otomatik açılır.</li>
+          <li>Sizleri düşünüyoruz ve oyun detaylanıyor. Detaylandıkça da keyifli oluyor.</li>
+          <li>Oynanabilir bir oyun olmaya adım adım.</li>
+          <li>Bu sürümde bitkiler ve hayvanlar için büyüme seçenekleri ekledik.</li>
+          <li>Çiftlerin vazgeçilmezi olmak için çabalıyoruz.</li>
         </ul>
       </div>
     </div>
@@ -299,7 +399,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="openDrawerBtn" class="btn btn-outline" type="button" aria-label="Menü">☰</button>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill">v4.2</span>
+          <span class="pill">v4.3</span>
           <span id="myLevelBadge" class="pill">Seviye 1</span>
           <span id="partnerLevelBadge" class="pill">Partner Sv.-</span>
           <span id="xpBadge" class="pill">0 XP</span>
@@ -310,6 +410,17 @@
     </header>
 
     <main class="container">
+      <!-- AdSense Banner Alanı (ca-pub-2080038541295973) -->
+      <section class="ad-slot-card">
+        <div class="ad-slot-label">REKLAM • pub-2080038541295973</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-2080038541295973"
+             data-ad-slot="auto"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </section>
+
       <section class="card">
         <h2 style="margin-bottom:10px;">Evcil Hayvan Slotları (2. Slot: Seviye 15 • 3. Slot: Seviye 30)</h2>
         <div id="slotsGrid" class="slots-grid"></div>
@@ -317,7 +428,7 @@
 
       <section class="card">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
-          <h2>Ortak Bahçe (1–10 Dk Hasat)</h2>
+          <h2>Ortak Bahçe (1 Dk – 3 Saat • Sulama %10 Kısaltır)</h2>
           <div class="row-actions">
             <select id="flowerSelect" style="padding:7px 10px; border-radius:9px; border:1px solid var(--border);"></select>
             <button id="plantBtn" class="btn btn-sm btn-primary" type="button">Çiçek Ek</button>
@@ -332,7 +443,7 @@
       </section>
 
       <section class="card">
-        <h2>Arkadaşlar, Haftalık Ödünç &amp; 36 Saat Emanet</h2>
+        <h2>Arkadaşlar, Yuva Ziyareti &amp; Bahçe Yardımı</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
           <input id="friendCodeInput" type="text" maxlength="80" placeholder="Arkadaş yuva kodu" style="flex:1; min-width:200px; padding:9px 12px; border:1px solid var(--border); border-radius:10px;" />
           <button id="addFriendBtn" class="btn btn-sm btn-primary" type="button">Ekle</button>
@@ -364,8 +475,22 @@
       measurementId: "G-684DGQ04Q9"
     };
 
+    const ADSENSE_PUBLISHER_ID = "pub-2080038541295973";
+    const ADSENSE_CLIENT_ID = `ca-${ADSENSE_PUBLISHER_ID}`;
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    // AdSense banner başlatma (onaylı domainlerde reklam doldurur)
+    function initAdSenseSlots() {
+      try {
+        document.querySelectorAll("ins.adsbygoogle").forEach((ins) => {
+          if (!ins.getAttribute("data-ad-status")) {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          }
+        });
+      } catch (_) {}
+    }
 
     const IDLE_LIMIT_MS = 60 * 1000;
     const HEARTBEAT_MS = 25 * 1000;
@@ -397,7 +522,14 @@
       { id: "capybara", name: "Kapibara", body: "#9c704c", belly: "#d9b996", ear: "round", tail: "none", bg: makeSceneSvg("%23dcedc8","%23b2ebf2","%2326a69a","%23ffe082","<circle cx='80' cy='162' r='16' fill='%23ffab91'/>") }
     ];
 
-    function renderFullBodyPetSVG(sp, mood, idx) {
+    function getPetStage(growth) {
+      const g = Number(growth || 0);
+      if (g < 35) return { key: "baby", label: "Yavru", cls: "stage-baby" };
+      if (g < 80) return { key: "young", label: "Genç", cls: "stage-young" };
+      return { key: "elder", label: "Yaşlı", cls: "stage-elder" };
+    }
+
+    function renderFullBodyPetSVG(sp, mood, idx, stageKey = "young") {
       const gId = `pb_${idx}_${sp.id}`;
       const limbColor = sp.darkLimbs ? "#262626" : sp.body;
       const earColor = sp.darkLimbs ? "#262626" : sp.body;
@@ -430,6 +562,7 @@
                 <circle cx="46" cy="30" r="6" fill="${sp.belly}" opacity="0.75"/><circle cx="94" cy="30" r="6" fill="${sp.belly}" opacity="0.75"/>`;
       }
 
+      const eyeR = stageKey === "baby" ? 6.0 : 4.8;
       let eyes = "", brows = "", mouth = "", blush = "";
       if (mood === "sleep") {
         eyes = `<path d="M51 54 Q57 60 63 54" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/>
@@ -443,27 +576,40 @@
       } else if (mood === "angry") {
         brows = `<line x1="48" y1="44" x2="64" y2="50" stroke="#222" stroke-width="3" stroke-linecap="round"/>
                  <line x1="92" y1="44" x2="76" y2="50" stroke="#222" stroke-width="3" stroke-linecap="round"/>`;
-        eyes = `<circle cx="57" cy="54" r="4.6" fill="#1a1a1a"/><circle cx="83" cy="54" r="4.6" fill="#1a1a1a"/>
+        eyes = `<circle cx="57" cy="54" r="${eyeR}" fill="#1a1a1a"/><circle cx="83" cy="54" r="${eyeR}" fill="#1a1a1a"/>
                 <circle cx="58.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="84.5" cy="52.5" r="1.4" fill="#fff"/>`;
         mouth = `<path d="M61 71 Q70 64 79 71" stroke="#2a1f1b" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
       } else if (mood === "happy") {
-        eyes = `<circle cx="57" cy="53" r="5" fill="#1c1c1c"/><circle cx="83" cy="53" r="5" fill="#1c1c1c"/>
-                <circle cx="58.8" cy="51.2" r="1.9" fill="#fff"/><circle cx="84.8" cy="51.2" r="1.9" fill="#fff"/>`;
+        eyes = `<circle cx="57" cy="53" r="${eyeR}" fill="#1c1c1c"/><circle cx="83" cy="53" r="${eyeR}" fill="#1c1c1c"/>
+                <circle cx="58.8" cy="51.2" r="2.0" fill="#fff"/><circle cx="84.8" cy="51.2" r="2.0" fill="#fff"/>`;
         mouth = `<path d="M61 66 Q70 76 79 66" stroke="#2a1f1b" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-        blush = `<ellipse cx="47" cy="61" rx="6" ry="3.2" fill="#f08a8a" opacity="0.45"/><ellipse cx="93" cy="61" rx="6" ry="3.2" fill="#f08a8a" opacity="0.45"/>`;
+        blush = `<ellipse cx="47" cy="61" rx="${stageKey === "baby" ? 7.5 : 6}" ry="3.6" fill="#f08a8a" opacity="0.52"/><ellipse cx="93" cy="61" rx="${stageKey === "baby" ? 7.5 : 6}" ry="3.6" fill="#f08a8a" opacity="0.52"/>`;
       } else if (mood === "sad") {
         brows = `<line x1="48" y1="49" x2="62" y2="44" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>
                  <line x1="92" y1="49" x2="78" y2="44" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>`;
-        eyes = `<circle cx="57" cy="54" r="4.8" fill="#1c1c1c"/><circle cx="83" cy="54" r="4.8" fill="#1c1c1c"/>
+        eyes = `<circle cx="57" cy="54" r="${eyeR}" fill="#1c1c1c"/><circle cx="83" cy="54" r="${eyeR}" fill="#1c1c1c"/>
                 <circle cx="58.2" cy="52.8" r="1.4" fill="#fff"/><circle cx="84.2" cy="52.8" r="1.4" fill="#fff"/>`;
         mouth = `<path d="M62 72 Q70 65 78 72" stroke="#2a1f1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
       } else {
-        eyes = `<circle cx="57" cy="53" r="4.7" fill="#1c1c1c"/><circle cx="83" cy="53" r="4.7" fill="#1c1c1c"/>
-                <circle cx="58.5" cy="51.5" r="1.6" fill="#fff"/><circle cx="84.5" cy="51.5" r="1.6" fill="#fff"/>`;
+        eyes = `<circle cx="57" cy="53" r="${eyeR}" fill="#1c1c1c"/><circle cx="83" cy="53" r="${eyeR}" fill="#1c1c1c"/>
+                <circle cx="58.5" cy="51.5" r="1.7" fill="#fff"/><circle cx="84.5" cy="51.5" r="1.7" fill="#fff"/>`;
         mouth = `<line x1="64" y1="68" x2="76" y2="68" stroke="#2a1f1b" stroke-width="2.4" stroke-linecap="round"/>`;
       }
 
-      return `<svg class="pet-3d-svg" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+      const elderExtras = stageKey === "elder" ? `
+        <path d="M49 43 Q57 39 65 43" stroke="#e8e8e8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M75 43 Q83 39 91 43" stroke="#e8e8e8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M56 69 Q63 75 70 70 Q77 75 84 69" stroke="#ececec" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <circle cx="57" cy="53" r="8.5" fill="none" stroke="#8d6e63" stroke-width="1.8"/>
+        <circle cx="83" cy="53" r="8.5" fill="none" stroke="#8d6e63" stroke-width="1.8"/>
+        <line x1="65.5" y1="53" x2="74.5" y2="53" stroke="#8d6e63" stroke-width="1.8"/>
+      ` : "";
+
+      const babyExtras = stageKey === "baby" ? `
+        <circle cx="70" cy="30" r="4" fill="#ffd54f" opacity="0.9"/>
+      ` : "";
+
+      return `<svg class="pet-3d-svg stage-${stageKey}" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="${gId}" cx="36%" cy="28%" r="72%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
@@ -480,10 +626,10 @@
         <ellipse cx="92" cy="131" rx="13" ry="8" fill="${limbColor}" stroke="rgba(0,0,0,0.14)"/>
         <ellipse cx="52" cy="108" rx="8" ry="13" fill="${limbColor}" transform="rotate(-12 52 108)" stroke="rgba(0,0,0,0.1)"/>
         <ellipse cx="88" cy="108" rx="8" ry="13" fill="${limbColor}" transform="rotate(12 88 108)" stroke="rgba(0,0,0,0.1)"/>
-        <circle cx="70" cy="56" r="30" fill="url(#${gId})" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+        <circle cx="70" cy="56" r="${stageKey === "baby" ? 32 : 30}" fill="url(#${gId})" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
         <ellipse cx="70" cy="64" rx="14" ry="10" fill="${sp.belly}" opacity="0.92"/>
         <ellipse cx="70" cy="60" rx="4.6" ry="3.2" fill="#2c201b"/>
-        ${blush}${brows}${eyes}${mouth}
+        ${blush}${brows}${eyes}${mouth}${elderExtras}${babyExtras}
       </svg>`;
     }
 
@@ -498,7 +644,7 @@
       { id: "a8", title: "Mektupçu", desc: "5 mektup", check: s => (s.stats?.letters || 0) >= 5 },
       { id: "a9", title: "Moda", desc: "2 aksesuar", check: s => (s.ownedAcc?.length || 0) >= 2 },
       { id: "a10", title: "Gezgin", desc: "3 yürüyüş", check: s => (s.stats?.walks || 0) >= 3 },
-      { id: "a11", title: "Paylaşımcı", desc: "Ödünç al", check: s => (s.stats?.loans || 0) >= 1 },
+      { id: "a11", title: "Paylaşımcı", desc: "Arkadaş sulama", check: s => (s.stats?.helpedFriends || 0) >= 1 },
       { id: "a12", title: "Buluşma", desc: "Birlikte oynat", check: s => (s.stats?.playDates || 0) >= 1 },
       { id: "a13", title: "Gece Kuşu", desc: "8s uyku", check: s => (s.stats?.sleeps || 0) >= 1 },
       { id: "a14", title: "Yükselen", desc: "500 XP", check: s => (s.xp || 0) >= 500 },
@@ -507,15 +653,15 @@
 
     const FLOWERS = [
       { id: "clover", name: "Yonca", icon: "🍀", costXp: 10, growMin: 1 },
-      { id: "daisy", name: "Papatya", icon: "🌼", costXp: 15, growMin: 2 },
-      { id: "blossom", name: "Kiraz Çiçeği", icon: "🌸", costXp: 20, growMin: 3 },
-      { id: "tulip", name: "Lale", icon: "🌷", costXp: 25, growMin: 4 },
-      { id: "hibiscus", name: "Hibiskus", icon: "🌺", costXp: 30, growMin: 5 },
-      { id: "rose", name: "Gül", icon: "🌹", costXp: 35, growMin: 6 },
-      { id: "sunflower", name: "Ayçiçeği", icon: "🌻", costXp: 40, growMin: 7 },
-      { id: "lotus", name: "Lotus", icon: "🪷", costXp: 45, growMin: 8 },
-      { id: "bouquet", name: "Kır Çiçeği", icon: "💐", costXp: 50, growMin: 9 },
-      { id: "cactus", name: "Çiçekli Kaktüs", icon: "🌵", costXp: 60, growMin: 10 }
+      { id: "daisy", name: "Papatya", icon: "🌼", costXp: 15, growMin: 5 },
+      { id: "blossom", name: "Kiraz Çiçeği", icon: "🌸", costXp: 20, growMin: 15 },
+      { id: "tulip", name: "Lale", icon: "🌷", costXp: 25, growMin: 30 },
+      { id: "hibiscus", name: "Hibiskus", icon: "🌺", costXp: 30, growMin: 45 },
+      { id: "rose", name: "Gül", icon: "🌹", costXp: 35, growMin: 60 },
+      { id: "sunflower", name: "Ayçiçeği", icon: "🌻", costXp: 40, growMin: 90 },
+      { id: "lotus", name: "Lotus", icon: "🪷", costXp: 45, growMin: 120 },
+      { id: "bouquet", name: "Kır Çiçeği", icon: "💐", costXp: 50, growMin: 150 },
+      { id: "cactus", name: "Çiçekli Kaktüs", icon: "🌵", costXp: 60, growMin: 180 }
     ];
 
     const GIFTS = [
@@ -555,10 +701,10 @@
         };
         if (type === "feed") { playBeep(320, 480, 0.1, "triangle", 0); playBeep(360, 560, 0.12, "triangle", 0.11); }
         else if (type === "stroke") { playBeep(520, 680, 0.16, "sine", 0); playBeep(680, 820, 0.2, "sine", 0.1); }
-        else if (type === "bath") { playBeep(580, 920, 0.14, "sine", 0); playBeep(720, 1080, 0.16, "sine", 0.12); playBeep(640, 980, 0.18, "sine", 0.24); }
+        else if (type === "bath" || type === "water") { playBeep(580, 920, 0.14, "sine", 0); playBeep(720, 1080, 0.16, "sine", 0.12); }
         else if (type === "toilet") { playBeep(240, 105, 0.28, "sawtooth", 0, 0.09); playBeep(190, 90, 0.22, "triangle", 0.18, 0.08); }
         else if (type === "sleep") { playBeep(440, 330, 0.35, "sine", 0, 0.08); playBeep(330, 260, 0.45, "sine", 0.28, 0.07); }
-        else if (type === "walk") { playBeep(420, 460, 0.08, "triangle", 0); playBeep(480, 540, 0.08, "triangle", 0.12); playBeep(540, 620, 0.1, "triangle", 0.24); }
+        else if (type === "walk") { playBeep(420, 460, 0.08, "triangle", 0); playBeep(480, 540, 0.08, "triangle", 0.12); }
         else if (type === "hit") { playBeep(180, 65, 0.16, "square", 0, 0.12); }
         else if (type === "stone") { playBeep(260, 90, 0.35, "sawtooth", 0, 0.14); playBeep(110, 45, 0.45, "square", 0.35, 0.16); }
         else if (type === "rename") { playBeep(600, 760, 0.12, "sine", 0); }
@@ -571,13 +717,21 @@
     const makePairId = (u1, u2) => [norm(u1), norm(u2)].sort().join("_");
     const clamp = (n, min = 0, max = 100) => Math.max(min, Math.min(max, n));
     const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const formatDuration = (ms) => {
+      if (ms <= 0) return "Hazır!";
+      const totalSec = Math.ceil(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h} sa ${m} dk`;
+      if (m > 0) return `${m} dk ${s} sn`;
+      return `${s} sn`;
+    };
     const isSafeHttpUrl = (raw) => {
       try {
         const u = new URL(String(raw || "").trim());
         return u.protocol === "https:" || u.protocol === "http:";
-      } catch {
-        return false;
-      }
+      } catch { return false; }
     };
 
     async function sha256(text) {
@@ -585,10 +739,64 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
+    const openSupport = () => $("supportModal").classList.remove("hidden");
+    $("authSupportBtn").onclick = openSupport;
+    $("drawerSupportBtn").onclick = openSupport;
+    $("closeSupportBtn").onclick = () => $("supportModal").classList.add("hidden");
+    $("copySupportBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText("sadeceoyun010101@gmail.com"); alert("E-posta kopyalandı: sadeceoyun010101@gmail.com"); }
+      catch { alert("sadeceoyun010101@gmail.com"); }
+    };
+
+    $("copyPairCodeBtn").onclick = async () => {
+      if (!currentUser?.pairId) return;
+      try { await navigator.clipboard.writeText(currentUser.pairId); alert("Yuva kodun kopyalandı!"); }
+      catch { alert("Yuva kodun: " + currentUser.pairId); }
+    };
+
+    // Ödüllü Reklam Kancası (AdSense H5 Games Ads / AdMob SDK bağlanabilir)
+    window.ORTAK_YUVAM_ADS = {
+      publisherId: ADSENSE_PUBLISHER_ID,
+      clientId: ADSENSE_CLIENT_ID,
+      requestRewardedAd: null
+    };
+
+    let adRunning = false;
+    function showRewardedAdModal(onReward) {
+      if (adRunning) return;
+      if (typeof window.ORTAK_YUVAM_ADS.requestRewardedAd === "function") {
+        adRunning = true;
+        window.ORTAK_YUVAM_ADS.requestRewardedAd(async (granted) => {
+          adRunning = false;
+          if (granted) await onReward();
+        });
+        return;
+      }
+      adRunning = true;
+      let sec = 5;
+      $("adCountdown").textContent = String(sec);
+      $("adModal").classList.remove("hidden");
+      const iv = setInterval(async () => {
+        sec -= 1;
+        $("adCountdown").textContent = String(Math.max(0, sec));
+        if (sec <= 0) {
+          clearInterval(iv);
+          $("adModal").classList.add("hidden");
+          adRunning = false;
+          await onReward();
+        }
+      }, 1000);
+    }
+
     $("tabLogin").onclick = () => { $("tabLogin").classList.add("active"); $("tabRegister").classList.remove("active"); $("loginForm").classList.remove("hidden"); $("registerForm").classList.add("hidden"); };
     $("tabRegister").onclick = () => { $("tabRegister").classList.add("active"); $("tabLogin").classList.remove("active"); $("registerForm").classList.remove("hidden"); $("loginForm").classList.add("hidden"); };
 
-    $("openDrawerBtn").onclick = () => { $("drawerBackdrop").classList.remove("hidden"); $("menuDrawer").classList.remove("hidden"); renderDrawerAch(); };
+    $("openDrawerBtn").onclick = () => {
+      $("myPairCodeText").textContent = currentUser?.pairId || "-";
+      $("drawerBackdrop").classList.remove("hidden");
+      $("menuDrawer").classList.remove("hidden");
+      renderDrawerAch();
+    };
     $("closeDrawerBtn").onclick = $("drawerBackdrop").onclick = () => { $("drawerBackdrop").classList.add("hidden"); $("menuDrawer").classList.add("hidden"); };
     document.querySelectorAll(".dtab").forEach(btn => {
       btn.onclick = () => {
@@ -603,6 +811,7 @@
     const makeEmptySlot = () => null;
     const makePet = (name, speciesId = "squirrel") => ({
       hatched: true, speciesId, name, hunger: 85, happiness: 85, cleanliness: 90, energy: 95,
+      growth: 0,
       lastFedAt: Date.now(), walkUntil: null, toiletUntil: null, sleepUntil: null, acc: null, hitCount: 0, leavingWild: false
     });
 
@@ -616,7 +825,7 @@
     let roomState = {
       xp: 120, ownedAcc: [], friends: [], garden: [],
       profile: { name: "", bio: "" },
-      stats: { feeds: 0, baths: 0, plays: 0, planted: 0, harvested: 0, gifts: 0, letters: 0, walks: 0, sleeps: 0, interactions: 0 },
+      stats: { feeds: 0, baths: 0, plays: 0, planted: 0, harvested: 0, gifts: 0, letters: 0, walks: 0, sleeps: 0, helpedFriends: 0, interactions: 0 },
       activeUser: null, activeAt: 0, lastActionAt: 0,
       migrations: { [SLOT2_MIGRATION_FLAG]: true },
       pets: [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()]
@@ -635,6 +844,9 @@
       }
       if (!pets[0]) {
         pets[0] = makePet("Dost 1", "squirrel");
+        changed = true;
+      } else if (typeof pets[0].growth !== "number") {
+        pets[0] = { ...pets[0], growth: 0 };
         changed = true;
       }
       next.pets = [pets[0], pets[1] || null, pets[2] || null];
@@ -765,12 +977,23 @@
       }).join("");
     }
 
+    function renderFriendsList() {
+      const list = roomState.friends || [];
+      $("friendsBox").innerHTML = list.length ? list.map(code => `
+        <div class="item" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span><strong>Yuva:</strong> <code>${escapeHtml(code)}</code></span>
+          <button class="btn btn-sm btn-primary" type="button" onclick="window.visitFriend('${escapeHtml(code)}')">Ziyaret Et &amp; Sulama Yap</button>
+        </div>
+      `).join("") : `<div class="item">Henüz arkadaş eklenmedi. Sol menüden yuva kodunu paylaşıp arkadaş ekleyebilirsin.</div>`;
+    }
+
     function renderAll() {
       const lv = levelFromXp(roomState.xp);
       const pLv = levelFromXp(partnerRoom?.xp ?? 0);
       $("xpBadge").textContent = `${roomState.xp || 0} XP`;
       $("myLevelBadge").textContent = `Seviye ${lv}`;
       $("partnerLevelBadge").textContent = `Partner Sv.${pLv}`;
+      $("myPairCodeText").textContent = currentUser?.pairId || "-";
       $("partnerInfoDrawer").innerHTML = `<strong>Partner Yuvası:</strong> Seviye ${pLv} (${Number(partnerRoom?.xp ?? 0)} XP)`;
 
       const now = Date.now();
@@ -796,6 +1019,7 @@
         }
         const p = pets[idx] || makePet(`Dost ${idx + 1}`, idx === 1 ? "cat" : "fox");
         const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
+        const stage = getPetStage(p.growth || 0);
         const acc = ACCS.find(a => a.id === p.acc);
         const walking = Boolean(p.walkUntil && p.walkUntil > now);
         const toileting = Boolean(p.toiletUntil && p.toiletUntil > now);
@@ -816,14 +1040,14 @@
           : fx === "stroke" ? "anim-stroke"
           : "anim-breathe";
 
-        let statusText = "Yuvada";
-        if (walking) statusText = `Yürüyüşte (${Math.ceil((p.walkUntil - now) / 60000)} dk)`;
+        let statusText = `${stage.label} (${Number(p.growth || 0)} BP)`;
+        if (walking) statusText = `Yürüyüşte (${formatDuration(p.walkUntil - now)})`;
         else if (toileting) statusText = "Tuvalette";
-        else if (sleeping) statusText = `Uyuyor (${Math.ceil((p.sleepUntil - now) / 3600000)} sa)`;
+        else if (sleeping) statusText = `Uyuyor (${formatDuration(p.sleepUntil - now)})`;
 
         return `
           <div class="slot-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
               <strong>Slot ${idx + 1}: ${escapeHtml(p.name)}</strong>
               <span class="pill">${statusText}</span>
             </div>
@@ -832,11 +1056,11 @@
               <button class="btn btn-sm btn-outline" type="button" onclick="window.renamePet(${idx})">İsmi Kaydet</button>
             </div>
             <div class="stage-wrap ${sleeping ? "lights-off" : ""}" style="background-image:${sp.bg};">
-              ${walking ? `<div class="empty-stage-note">Yürüyüşte • Etkileşim kapalı</div>` : `
+              ${walking ? `<div class="empty-stage-note">Yürüyüşte • Kalan: ${formatDuration(p.walkUntil - now)}</div>` : `
                 <div class="pet-3d-body ${anim}" onclick="window.petAct(${idx},'stroke')" title="Sevmek için dokun">
                   ${fx === "stroke" ? `<div class="pet-heart-pop">❤️</div>` : ""}
                   ${acc ? `<span class="acc-layer ${acc.cls}">${acc.icon}</span>` : ""}
-                  ${renderFullBodyPetSVG(sp, mood, idx)}
+                  ${renderFullBodyPetSVG(sp, mood, idx, stage.key)}
                 </div>
                 ${toileting ? `<div class="poop-scene" title="Tuvaletini yapıyor">💩</div>` : ""}
               `}
@@ -854,6 +1078,8 @@
               <button class="btn btn-sm btn-toilet" onclick="window.petAct(${idx},'toilet')">Tuvalet</button>
               <button class="btn btn-sm btn-sleep" onclick="window.petAct(${idx},'sleep')">Uyut (8s)</button>
               <button class="btn btn-sm btn-outline" onclick="window.petAct(${idx},'walk')">1s Yürüyüş</button>
+              ${walking ? `<button class="btn btn-sm btn-ad" onclick="window.speedUpPet(${idx},'walk')">📺 Reklam (-%50)</button>` : ""}
+              ${sleeping ? `<button class="btn btn-sm btn-ad" onclick="window.speedUpPet(${idx},'sleep')">📺 Reklam (-%50)</button>` : ""}
               <button class="btn btn-sm btn-danger" onclick="window.petAct(${idx},'hit')">Vur (${p.hitCount || 0}/10)</button>
             </div>
           </div>
@@ -862,9 +1088,22 @@
 
       $("gardenGrid").innerHTML = (roomState.garden || []).length ? (roomState.garden || []).map((pl, idx) => {
         const fl = FLOWERS.find(f => f.id === pl.flowerId) || FLOWERS[0];
-        const dur = (pl.growMin || 1) * 60000;
-        const ready = now - pl.plantedAt >= dur;
-        return `<div class="tile"><div style="font-size:28px;">${fl.icon}</div><strong>${escapeHtml(fl.name)}</strong><div>${ready ? "Hazır!" : Math.ceil((dur - (now - pl.plantedAt)) / 1000) + " sn"}</div><button class="btn btn-sm ${ready ? "btn-primary" : "btn-outline"}" style="margin-top:4px;" onclick="window.harvest(${idx})">${ready ? "Hasat" : "Bekle"}</button></div>`;
+        const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
+        const remMs = Math.max(0, durMs - (now - pl.plantedAt));
+        const ready = remMs <= 0;
+        const canWater = !ready && (!pl.wateredAt || (now - pl.wateredAt) > 60000);
+        return `<div class="tile">
+          <div style="font-size:28px;">${fl.icon}</div>
+          <strong>${escapeHtml(fl.name)}</strong>
+          <div>${ready ? "Hazır!" : formatDuration(remMs)}</div>
+          <div style="display:flex; gap:4px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+            ${ready
+              ? `<button class="btn btn-sm btn-primary" onclick="window.harvest(${idx})">Hasat</button>`
+              : `<button class="btn btn-sm btn-bath" ${canWater ? "" : "disabled"} onclick="window.waterPlant(${idx})">💧 Sula (-%10)</button>
+                 <button class="btn btn-sm btn-ad" onclick="window.speedUpPlant(${idx})">📺 -%50</button>`
+            }
+          </div>
+        </div>`;
       }).join("") : `<div class="item">Henüz çiçek ekilmedi.</div>`;
 
       $("giftShopGrid").innerHTML = GIFTS.map(g => `<div class="tile"><div style="font-size:26px;">${g.icon}</div><strong>${escapeHtml(g.name)}</strong><div>${g.xp} XP</div><button class="btn btn-sm btn-accent" style="margin-top:4px;" onclick="window.sendGift('${g.id}')">Gönder</button></div>`).join("");
@@ -872,6 +1111,7 @@
         const owned = (roomState.ownedAcc || []).includes(a.id);
         return `<div class="tile"><div style="font-size:26px;">${a.icon}</div><strong>${escapeHtml(a.name)}</strong><div>${owned ? "Alındı" : a.cost + " XP"}</div>${!owned ? `<button class="btn btn-sm btn-primary" style="margin-top:4px;" onclick="window.buyAcc('${a.id}',${a.cost})">Al</button>` : ""}</div>`;
       }).join("");
+      renderFriendsList();
     }
 
     function canInteract(idx) {
@@ -901,7 +1141,12 @@
       if (act === "walk" && !canCurrentUserWriteRoom()) return;
       const pets = [...roomState.pets];
       const p = { ...(pets[idx] || makePet(`Dost ${idx + 1}`)) };
+      const prevStage = getPetStage(p.growth || 0).label;
       const stats = { ...roomState.stats, interactions: (roomState.stats?.interactions || 0) + 1 };
+
+      if (act !== "hit") {
+        p.growth = Number(p.growth || 0) + (act === "sleep" ? 4 : act === "walk" ? 5 : 2);
+      }
 
       if (act === "walk") {
         playTone("walk");
@@ -957,7 +1202,138 @@
         }
       }
       pets[idx] = p;
+      const newStage = getPetStage(p.growth || 0).label;
       await saveRoom({ pets, stats, xp: (roomState.xp || 0) + 4 });
+      if (newStage !== prevStage) {
+        alert(`🎉 ${p.name} büyüdü! Yeni aşama: ${newStage}`);
+      }
+    };
+
+    window.speedUpPet = (idx, mode) => {
+      if (!canCurrentUserWriteRoom()) return;
+      showRewardedAdModal(async () => {
+        const pets = [...roomState.pets];
+        const p = { ...pets[idx] };
+        const now = Date.now();
+        if (mode === "walk" && p.walkUntil && p.walkUntil > now) {
+          p.walkUntil = now + Math.floor((p.walkUntil - now) * 0.5);
+        } else if (mode === "sleep" && p.sleepUntil && p.sleepUntil > now) {
+          p.sleepUntil = now + Math.floor((p.sleepUntil - now) * 0.5);
+        }
+        pets[idx] = p;
+        await saveRoom({ pets });
+      });
+    };
+
+    $("flowerSelect").innerHTML = FLOWERS.map(f => {
+      const lbl = f.growMin >= 60 ? `${(f.growMin / 60).toFixed(f.growMin % 60 ? 1 : 0)} sa` : `${f.growMin} dk`;
+      return `<option value="${f.id}">${f.icon} ${f.name} (${f.costXp} XP • ${lbl})</option>`;
+    }).join("");
+
+    $("plantBtn").onclick = async () => {
+      if (!canCurrentUserWriteRoom()) return;
+      const fl = FLOWERS.find(f => f.id === $("flowerSelect").value) || FLOWERS[0];
+      if ((roomState.xp || 0) < fl.costXp) return alert("Yeterli XP yok.");
+      const durMs = fl.growMin * 60000;
+      await saveRoom({
+        garden: [...(roomState.garden || []), { flowerId: fl.id, growMin: fl.growMin, durationMs: durMs, plantedAt: Date.now(), wateredAt: 0 }],
+        xp: (roomState.xp || 0) - fl.costXp,
+        stats: { ...roomState.stats, planted: (roomState.stats?.planted || 0) + 1 }
+      });
+    };
+
+    window.waterPlant = async (idx) => {
+      if (!canCurrentUserWriteRoom()) return;
+      const garden = [...(roomState.garden || [])];
+      const pl = garden[idx];
+      if (!pl) return;
+      const now = Date.now();
+      const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
+      const remMs = durMs - (now - pl.plantedAt);
+      if (remMs <= 0) return;
+      const reducedMs = Math.max(0, Math.floor(remMs * 0.9));
+      garden[idx] = { ...pl, durationMs: (now - pl.plantedAt) + reducedMs, wateredAt: now };
+      playTone("water");
+      await saveRoom({ garden });
+    };
+
+    window.speedUpPlant = (idx) => {
+      if (!canCurrentUserWriteRoom()) return;
+      showRewardedAdModal(async () => {
+        const garden = [...(roomState.garden || [])];
+        const pl = garden[idx];
+        if (!pl) return;
+        const now = Date.now();
+        const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
+        const remMs = Math.max(0, durMs - (now - pl.plantedAt));
+        garden[idx] = { ...pl, durationMs: (now - pl.plantedAt) + Math.floor(remMs * 0.5) };
+        await saveRoom({ garden });
+      });
+    };
+
+    window.harvest = async (idx) => {
+      if (!canCurrentUserWriteRoom()) return;
+      const pl = (roomState.garden || [])[idx];
+      const durMs = pl ? (pl.durationMs || (pl.growMin || 1) * 60000) : 0;
+      if (!pl || Date.now() - pl.plantedAt < durMs) return alert("Henüz olgunlaşmadı.");
+      await saveRoom({
+        garden: (roomState.garden || []).filter((_, i) => i !== idx),
+        xp: (roomState.xp || 0) + 20,
+        stats: { ...roomState.stats, harvested: (roomState.stats?.harvested || 0) + 1 }
+      });
+    };
+
+    $("closeVisitBtn").onclick = () => { $("visitModal").classList.add("hidden"); };
+
+    window.visitFriend = async (code) => {
+      const snap = await getDoc(doc(db, "couple_rooms", code));
+      if (!snap.exists()) return alert("Bu yuva kodu bulunamadı.");
+      const fData = snap.data();
+      const now = Date.now();
+      $("visitTitle").textContent = `🏡 Yuva: ${code}`;
+      $("visitInfo").textContent = `Seviye ${levelFromXp(fData.xp)} • ${Number(fData.xp || 0)} XP`;
+      const fPets = (fData.pets || []).filter(Boolean);
+      $("visitPets").innerHTML = fPets.length ? fPets.map(p => {
+        const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
+        const st = getPetStage(p.growth || 0);
+        return `<div class="tile" style="min-width:120px;"><strong>${escapeHtml(p.name)}</strong><div>${escapeHtml(sp.name)} • ${st.label}</div></div>`;
+      }).join("") : `<div class="item">Bu yuvada henüz hayvan yok.</div>`;
+
+      const fGarden = fData.garden || [];
+      $("visitGarden").innerHTML = fGarden.length ? fGarden.map((pl, idx) => {
+        const fl = FLOWERS.find(f => f.id === pl.flowerId) || FLOWERS[0];
+        const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
+        const remMs = Math.max(0, durMs - (now - pl.plantedAt));
+        const ready = remMs <= 0;
+        return `<div class="tile">
+          <div style="font-size:26px;">${fl.icon}</div>
+          <strong>${escapeHtml(fl.name)}</strong>
+          <div>${ready ? "Hazır!" : formatDuration(remMs)}</div>
+          ${!ready ? `<button class="btn btn-sm btn-bath" style="margin-top:4px;" onclick="window.helpFriendWater('${escapeHtml(code)}',${idx})">💧 Sulayıp Yardım Et</button>` : ""}
+        </div>`;
+      }).join("") : `<div class="item">Arkadaşının bahçesi şu an boş.</div>`;
+
+      $("visitModal").classList.remove("hidden");
+    };
+
+    window.helpFriendWater = async (code, idx) => {
+      if (!canCurrentUserWriteRoom()) return;
+      const ref = doc(db, "couple_rooms", code);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return;
+      const fData = snap.data();
+      const garden = [...(fData.garden || [])];
+      const pl = garden[idx];
+      if (!pl) return;
+      const now = Date.now();
+      const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
+      const remMs = Math.max(0, durMs - (now - pl.plantedAt));
+      garden[idx] = { ...pl, durationMs: (now - pl.plantedAt) + Math.floor(remMs * 0.9), wateredAt: now };
+      await setDoc(ref, { garden }, { merge: true });
+      await saveRoom({ xp: (roomState.xp || 0) + 8, stats: { ...roomState.stats, helpedFriends: (roomState.stats?.helpedFriends || 0) + 1 } });
+      playTone("water");
+      alert("Arkadaşının bitkisini suladın! Süre %10 kısaldı ve +8 XP kazandın.");
+      window.visitFriend(code);
     };
 
     $("resetWildBtn").onclick = async () => {
@@ -982,19 +1358,6 @@
       await saveRoom({ profile: { name: $("profName").value.trim().slice(0, 40), bio: $("profBio").value.trim().slice(0, 140) } });
       alert("Profil kaydedildi.");
     };
-    $("flowerSelect").innerHTML = FLOWERS.map(f => `<option value="${f.id}">${f.icon} ${f.name} (${f.costXp} XP • ${f.growMin} dk)</option>`).join("");
-    $("plantBtn").onclick = async () => {
-      if (!canCurrentUserWriteRoom()) return;
-      const fl = FLOWERS.find(f => f.id === $("flowerSelect").value) || FLOWERS[0];
-      if ((roomState.xp || 0) < fl.costXp) return alert("Yeterli XP yok.");
-      await saveRoom({ garden: [...(roomState.garden || []), { flowerId: fl.id, growMin: fl.growMin, plantedAt: Date.now() }], xp: (roomState.xp || 0) - fl.costXp, stats: { ...roomState.stats, planted: (roomState.stats?.planted || 0) + 1 } });
-    };
-    window.harvest = async (idx) => {
-      if (!canCurrentUserWriteRoom()) return;
-      const pl = (roomState.garden || [])[idx];
-      if (!pl || Date.now() - pl.plantedAt < (pl.growMin || 1) * 60000) return alert("Henüz olgunlaşmadı.");
-      await saveRoom({ garden: (roomState.garden || []).filter((_, i) => i !== idx), xp: (roomState.xp || 0) + 20, stats: { ...roomState.stats, harvested: (roomState.stats?.harvested || 0) + 1 } });
-    };
     window.buyAcc = async (id, cost) => {
       if (!canCurrentUserWriteRoom()) return;
       if ((roomState.xp || 0) < cost) return alert("Yeterli XP yok.");
@@ -1015,7 +1378,7 @@
       const nextFriends = Array.from(new Set([...(roomState.friends || []), code]));
       await saveRoom({ friends: nextFriends });
       $("friendCodeInput").value = "";
-      $("friendsBox").innerHTML = nextFriends.map(c => `<div class="item">${escapeHtml(c)}</div>`).join("");
+      renderFriendsList();
     };
 
     function showAppUI() {
@@ -1024,7 +1387,9 @@
       $("authView").classList.add("hidden");
       $("appView").classList.remove("hidden");
       $("displayUser").textContent = currentUser.displayName || currentUser.username;
+      $("myPairCodeText").textContent = currentUser.pairId || "-";
       renderAll();
+      initAdSenseSlots();
     }
 
     function showLockUI(data) {
@@ -1078,7 +1443,6 @@
         roomState = { ...roomState, ...latest };
         $("profName").value = roomState.profile?.name || "";
         $("profBio").value = roomState.profile?.bio || "";
-        $("friendsBox").innerHTML = (roomState.friends || []).map(c => `<div class="item">${escapeHtml(c)}</div>`).join("");
 
         const lockedByOther = latest.activeUser && latest.activeUser !== currentUser.username && isHolderActive(latest);
         if (lockedByOther) {
