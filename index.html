@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v4.5</title>
+  <title>Sevgilinle Ortak Yuvan v4.7</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2080038541295973" crossorigin="anonymous"></script>
 
   <style>
@@ -143,6 +143,19 @@
     }
     .lights-off::after { content: ""; position: absolute; inset: 0; background: rgba(10, 18, 34, 0.72); z-index: 3; pointer-events: none; }
 
+    /* Sahne Dekoru Yuvaları (Arka plan) */
+    .deco-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .deco-prop {
+      position: absolute; font-size: 28px;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,0.28));
+      background: rgba(255,253,249,0.55); border-radius: 10px; padding: 2px 5px;
+    }
+    .deco-slot-0 { left: 10px; top: 14px; }
+    .deco-slot-1 { right: 12px; top: 14px; }
+    .deco-slot-2 { left: 12px; bottom: 18px; }
+    .deco-slot-3 { right: 14px; bottom: 52px; }
+    .deco-slot-4 { left: 50%; top: 12px; transform: translateX(-50%); }
+
     .pet-3d-body {
       position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center;
       cursor: pointer; transition: transform 0.35s ease, opacity 0.35s ease;
@@ -198,6 +211,10 @@
     .acc-scarf { font-size: 26px; top: 68px; left: 50%; transform: translateX(-50%); }
     .acc-flower { font-size: 22px; top: 10px; left: 26px; }
 
+    .acc-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .acc-chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .acc-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .empty-stage-note {
       background: rgba(255,253,249,0.92); color: var(--text); padding: 8px 14px; border-radius: 999px;
       font-size: 12px; font-weight: 700; margin-bottom: 72px; z-index: 5;
@@ -215,6 +232,7 @@
     .shop-grid, .garden-grid, .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
     .tile { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; }
     .tile.unlocked { border-color: var(--primary); background: #f3f9f5; }
+    .diff-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-bottom: 4px; background: var(--surface); color: var(--text); }
     .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 240px; overflow-y: auto; }
     .item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; }
   </style>
@@ -286,7 +304,7 @@
     </div>
     <div class="drawer-tabs">
       <button class="dtab active" data-dtab="profile" type="button">Profil</button>
-      <button class="dtab" data-dtab="ach" type="button">Başarımlar</button>
+      <button class="dtab" data-dtab="ach" type="button">Başarımlar (25)</button>
       <button class="dtab" data-dtab="settings" type="button">Ayarlar</button>
     </div>
 
@@ -328,10 +346,10 @@
     </div>
   </aside>
 
-  <!-- Tek Kişi Kilit (60 sn hareketsizlikte otomatik düşer) -->
+  <!-- Tek Kişi Kilit -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v4.5 • Güvenlik &amp; 60sn Kilit</span>
+      <span class="version-pill">v4.7 • Güvenlik &amp; 60sn Kilit</span>
       <h2 style="margin-bottom:8px;">Partneriniz şu an yuvayla ilgileniyor :)</h2>
       <p id="lockTimerText" style="font-size:13px; color:var(--muted); margin-bottom:14px;">Partner 60 saniye eylem yapmazsa kilit otomatik kalkar.</p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
@@ -345,9 +363,9 @@
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v4.5 • Kalıcı</span>
+        <span class="version-pill">Sürüm v4.7 • Kalıcı</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p style="font-size:13px; color:var(--muted);">Kalıcı oturum, hayvan ve bitki büyüme sistemi, sulama, arkadaş yuvası ziyareti ve ödüllü reklam hızlandırma.</p>
+        <p style="font-size:13px; color:var(--muted);">Kalıcı oturum, 16 eşit oranlı dost, aksesuar tak/çıkar, 25 başarım ve yüksek fiyatlı sahne dekoru.</p>
         <div class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">Giriş Yap</button>
           <button id="tabRegister" class="tab-btn" type="button">Kayıt Ol</button>
@@ -370,13 +388,14 @@
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v4.5 Güncelleme Notları</span>
+        <span class="version-pill">v4.7 Güncelleme Notları</span>
         <h3>Bu Sürümde Neler Değişti?</h3>
         <ul>
-          <li>Test oturumu kaldırıldı; girişler kalıcı olarak korunur.</li>
-          <li>Reklam altyapısı başlıkta kalır; arayüzde yayıncı kimliği gösterilmez.</li>
-          <li>Dost adı düzenlerken klavyenin kapanması ve kaydın düşmesi giderildi.</li>
-          <li>Ödüllü reklam süresi 15 saniye olarak güncellendi.</li>
+          <li>Aksesuar tak/çıkar/değiştir butonları slot kartlarına geri eklendi.</li>
+          <li>Uyku süresi bitince karakter otomatik olarak gözlerini açar.</li>
+          <li>16 tür eşit oranlı; sıfırlayınca aynı hayvan tekrar gelmez.</li>
+          <li>Başarımlar 25 adede ve zorluk seviyelerine çıkarıldı.</li>
+          <li>5 yüksek fiyatlı sahne dekoru arka plandaki boş yuvalara yerleşir.</li>
         </ul>
       </div>
     </div>
@@ -389,7 +408,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="openDrawerBtn" class="btn btn-outline" type="button" aria-label="Menü">☰</button>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill">v4.5</span>
+          <span class="pill">v4.7</span>
           <span id="myLevelBadge" class="pill">Seviye 1</span>
           <span id="partnerLevelBadge" class="pill">Partner Sv.-</span>
           <span id="xpBadge" class="pill">0 XP</span>
@@ -419,6 +438,11 @@
       <section class="grid-2">
         <div class="card"><h2>Partnere Hediye Gönder</h2><div id="giftShopGrid" class="shop-grid"></div></div>
         <div class="card"><h2>Aksesuar Mağazası</h2><div id="accShopGrid" class="shop-grid"></div></div>
+      </section>
+
+      <section class="card">
+        <h2>Sahne Dekoru Mağazası (Yüksek Fiyatlı • Sahnede Arka Plana Yerleşir)</h2>
+        <div id="decorShopGrid" class="shop-grid"></div>
       </section>
 
       <section class="card">
@@ -463,6 +487,7 @@
     const SLOT3_UNLOCK_LEVEL = 30;
     const SLOT2_MIGRATION_FLAG = "v4_2_slot2_cleared";
     const SESSION_KEY = "ortakyuvam_user_v45";
+    const LAST_SPECIES_KEY = "ortakyuvam_last_species_v47";
 
     function makeSceneSvg(sky1, sky2, ground, accent, motif) {
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 220'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='${sky1}'/><stop offset='100%25' stop-color='${sky2}'/></linearGradient></defs><rect width='500' height='220' fill='url(%23g)'/><path d='M0 155 Q125 125 250 155 T500 148 L500 220 L0 220 Z' fill='${ground}'/>${motif}<circle cx='430' cy='46' r='22' fill='${accent}' opacity='0.85'/></svg>`;
@@ -487,6 +512,15 @@
       { id: "otter", name: "Su Samuru", body: "#8c6548", belly: "#e6cbb0", ear: "round", tail: "slim", bg: makeSceneSvg("%2380deea","%23e0f7fa","%2300838f","%23ffe082","<path d='M0 150 Q125 138 250 150 T500 150 L500 220 L0 220 Z' fill='%23006064' opacity='0.4'/>") },
       { id: "capybara", name: "Kapibara", body: "#9c704c", belly: "#d9b996", ear: "round", tail: "none", bg: makeSceneSvg("%23dcedc8","%23b2ebf2","%2326a69a","%23ffe082","<circle cx='80' cy='162' r='16' fill='%23ffab91'/>") }
     ];
+
+    function pickRandomSpecies(excludeIds = []) {
+      const excluded = new Set(excludeIds.filter(Boolean));
+      const candidates = PET_POOL.filter(p => !excluded.has(p.id));
+      const pool = candidates.length ? candidates : PET_POOL;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      try { localStorage.setItem(LAST_SPECIES_KEY, chosen.id); } catch (_) {}
+      return chosen.id;
+    }
 
     function getPetStage(growth) {
       const g = Number(growth || 0);
@@ -600,21 +634,31 @@
     }
 
     const ACHIEVEMENTS = [
-      { id: "a1", title: "İlk Adım", desc: "Yuvaya gir", check: s => true },
-      { id: "a2", title: "Mama Ustası", desc: "5 besleme", check: s => (s.stats?.feeds || 0) >= 5 },
-      { id: "a3", title: "Temiz Pati", desc: "3 banyo", check: s => (s.stats?.baths || 0) >= 3 },
-      { id: "a4", title: "Oyun Arkadaşı", desc: "5 oyun", check: s => (s.stats?.plays || 0) >= 5 },
-      { id: "a5", title: "Bahçıvan", desc: "5 çiçek ek", check: s => (s.stats?.planted || 0) >= 5 },
-      { id: "a6", title: "Hasat", desc: "3 hasat", check: s => (s.stats?.harvested || 0) >= 3 },
-      { id: "a7", title: "Cömert", desc: "3 hediye", check: s => (s.stats?.gifts || 0) >= 3 },
-      { id: "a8", title: "Mektupçu", desc: "5 mektup", check: s => (s.stats?.letters || 0) >= 5 },
-      { id: "a9", title: "Moda", desc: "2 aksesuar", check: s => (s.ownedAcc?.length || 0) >= 2 },
-      { id: "a10", title: "Gezgin", desc: "3 yürüyüş", check: s => (s.stats?.walks || 0) >= 3 },
-      { id: "a11", title: "Paylaşımcı", desc: "Arkadaş sulama", check: s => (s.stats?.helpedFriends || 0) >= 1 },
-      { id: "a12", title: "Buluşma", desc: "Birlikte oynat", check: s => (s.stats?.playDates || 0) >= 1 },
-      { id: "a13", title: "Gece Kuşu", desc: "8s uyku", check: s => (s.stats?.sleeps || 0) >= 1 },
-      { id: "a14", title: "Yükselen", desc: "500 XP", check: s => (s.xp || 0) >= 500 },
-      { id: "a15", title: "Efsane (ÇOK ZOR)", desc: "500 etkileşim", check: s => (s.stats?.interactions || 0) >= 500 }
+      { id: "a1", tier: "Kolay", title: "İlk Adım", desc: "Yuvaya gir", check: s => true },
+      { id: "a2", tier: "Kolay", title: "Mama Ustası", desc: "5 besleme", check: s => (s.stats?.feeds || 0) >= 5 },
+      { id: "a3", tier: "Kolay", title: "Temiz Pati", desc: "3 banyo", check: s => (s.stats?.baths || 0) >= 3 },
+      { id: "a4", tier: "Kolay", title: "Oyun Arkadaşı", desc: "5 oyun", check: s => (s.stats?.plays || 0) >= 5 },
+      { id: "a5", tier: "Kolay", title: "Bahçıvan", desc: "5 çiçek ek", check: s => (s.stats?.planted || 0) >= 5 },
+      { id: "a6", tier: "Kolay", title: "Hasat", desc: "3 hasat", check: s => (s.stats?.harvested || 0) >= 3 },
+      { id: "a7", tier: "Orta", title: "Cömert", desc: "3 hediye", check: s => (s.stats?.gifts || 0) >= 3 },
+      { id: "a8", tier: "Orta", title: "Mektupçu", desc: "5 mektup", check: s => (s.stats?.letters || 0) >= 5 },
+      { id: "a9", tier: "Orta", title: "Moda", desc: "2 aksesuar", check: s => (s.ownedAcc?.length || 0) >= 2 },
+      { id: "a10", tier: "Orta", title: "Gezgin", desc: "3 yürüyüş", check: s => (s.stats?.walks || 0) >= 3 },
+      { id: "a11", tier: "Orta", title: "Paylaşımcı", desc: "Arkadaş sulama", check: s => (s.stats?.helpedFriends || 0) >= 1 },
+      { id: "a12", tier: "Orta", title: "Buluşma", desc: "Birlikte oynat", check: s => (s.stats?.playDates || 0) >= 1 },
+      { id: "a13", tier: "Orta", title: "Gece Kuşu", desc: "8s uyku", check: s => (s.stats?.sleeps || 0) >= 1 },
+      { id: "a14", tier: "Zor", title: "Yükselen", desc: "500 XP", check: s => (s.xp || 0) >= 500 },
+      { id: "a15", tier: "Zor", title: "Gardırop Kralı", desc: "Tüm aksesuarlar", check: s => (s.ownedAcc?.length || 0) >= 6 },
+      { id: "a16", tier: "Zor", title: "Usta Bahçıvan", desc: "15 hasat", check: s => (s.stats?.harvested || 0) >= 15 },
+      { id: "a17", tier: "Zor", title: "Gönül Dostu", desc: "15 hediye", check: s => (s.stats?.gifts || 0) >= 15 },
+      { id: "a18", tier: "Zor", title: "Yazar", desc: "20 mektup", check: s => (s.stats?.letters || 0) >= 20 },
+      { id: "a19", tier: "Zor", title: "Komşu Desteği", desc: "10 arkadaş sulama", check: s => (s.stats?.helpedFriends || 0) >= 10 },
+      { id: "a20", tier: "Zor", title: "Dekoratör", desc: "2 sahne dekoru", check: s => (s.ownedDecor?.length || 0) >= 2 },
+      { id: "a21", tier: "Efsane", title: "İç Mimar", desc: "5 sahne dekoru", check: s => (s.ownedDecor?.length || 0) >= 5 },
+      { id: "a22", tier: "Efsane", title: "Yüzlük Kulüp", desc: "100 besleme", check: s => (s.stats?.feeds || 0) >= 100 },
+      { id: "a23", tier: "Efsane", title: "25. Seviye", desc: "2500 XP", check: s => (s.xp || 0) >= 2500 },
+      { id: "a24", tier: "Efsane", title: "Maratoncu", desc: "50 yürüyüş", check: s => (s.stats?.walks || 0) >= 50 },
+      { id: "a25", tier: "Efsane", title: "Efsane", desc: "500 etkileşim", check: s => (s.stats?.interactions || 0) >= 500 }
     ];
 
     const FLOWERS = [
@@ -645,6 +689,14 @@
       { id: "bow", name: "Kurdele", icon: "🎀", cost: 30, cls: "acc-bow" },
       { id: "scarf", name: "Atkı", icon: "🧣", cost: 45, cls: "acc-scarf" },
       { id: "flower", name: "Çiçek", icon: "🌸", cost: 20, cls: "acc-flower" }
+    ];
+
+    const DECOR_ITEMS = [
+      { id: "fireplace", name: "Şömine", icon: "🔥", cost: 250 },
+      { id: "lamp", name: "Lambader", icon: "🪔", cost: 320 },
+      { id: "bookshelf", name: "Kitaplık", icon: "📚", cost: 400 },
+      { id: "rug", name: "El Dokuma Halı", icon: "🧶", cost: 480 },
+      { id: "window_plant", name: "Pencere Bitkisi", icon: "🪴", cost: 600 }
     ];
 
     let volumeLevel = 0.7;
@@ -785,17 +837,17 @@
     let isLockedView = false;
 
     let roomState = {
-      xp: 120, ownedAcc: [], friends: [], garden: [],
+      xp: 120, ownedAcc: [], ownedDecor: [], friends: [], garden: [],
       profile: { name: "", bio: "" },
       stats: { feeds: 0, baths: 0, plays: 0, planted: 0, harvested: 0, gifts: 0, letters: 0, walks: 0, sleeps: 0, helpedFriends: 0, interactions: 0 },
       activeUser: null, activeAt: 0, lastActionAt: 0,
       migrations: { [SLOT2_MIGRATION_FLAG]: true },
-      pets: [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()]
+      pets: [makePet("Dost 1", pickRandomSpecies()), makeEmptySlot(), makeEmptySlot()]
     };
 
     function applySlot2Migration(data) {
       const next = { ...data };
-      const pets = Array.isArray(next.pets) ? [...next.pets] : [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()];
+      const pets = Array.isArray(next.pets) ? [...next.pets] : [makePet("Dost 1", pickRandomSpecies()), makeEmptySlot(), makeEmptySlot()];
       const migrations = { ...(next.migrations || {}) };
       let changed = false;
 
@@ -805,13 +857,14 @@
         changed = true;
       }
       if (!pets[0]) {
-        pets[0] = makePet("Dost 1", "squirrel");
+        pets[0] = makePet("Dost 1", pickRandomSpecies());
         changed = true;
       } else {
         if (pets[0].hatched === false) { pets[0] = { ...pets[0], hatched: true }; changed = true; }
         if (typeof pets[0].growth !== "number") { pets[0] = { ...pets[0], growth: 0 }; changed = true; }
       }
       next.pets = [pets[0], pets[1] || null, pets[2] || null];
+      next.ownedDecor = Array.isArray(next.ownedDecor) ? next.ownedDecor : [];
       next.migrations = migrations;
       return { next, changed };
     }
@@ -939,7 +992,11 @@
     function renderDrawerAch() {
       $("drawerAchGrid").innerHTML = ACHIEVEMENTS.map(a => {
         const done = a.check(roomState);
-        return `<div class="tile ${done ? "unlocked" : ""}"><strong>${done ? "✅" : "🔒"} ${escapeHtml(a.title)}</strong><div>${escapeHtml(a.desc)}</div></div>`;
+        return `<div class="tile ${done ? "unlocked" : ""}">
+          <span class="diff-badge">${escapeHtml(a.tier)}</span>
+          <div><strong>${done ? "✅" : "🔒"} ${escapeHtml(a.title)}</strong></div>
+          <div>${escapeHtml(a.desc)}</div>
+        </div>`;
       }).join("");
     }
 
@@ -967,6 +1024,17 @@
       });
     }
 
+    function renderDecorLayer() {
+      const owned = roomState.ownedDecor || [];
+      if (!owned.length) return "";
+      const props = owned.slice(0, 5).map((id, i) => {
+        const item = DECOR_ITEMS.find(d => d.id === id);
+        if (!item) return "";
+        return `<span class="deco-prop deco-slot-${i}" title="${escapeHtml(item.name)}">${item.icon}</span>`;
+      }).join("");
+      return `<div class="deco-layer">${props}</div>`;
+    }
+
     function renderAll() {
       captureRenameInputs();
       const activeId = document.activeElement?.id || null;
@@ -985,7 +1053,9 @@
       const idleRem = Math.max(0, Math.ceil((IDLE_LIMIT_MS - (now - lastLocalActionAt)) / 1000));
       $("idleBadge").textContent = `Oto-Çıkış: ${idleRem}sn`;
 
-      const pets = roomState.pets || [makePet("Dost 1", "squirrel"), makeEmptySlot(), makeEmptySlot()];
+      const pets = roomState.pets || [makePet("Dost 1", pickRandomSpecies()), makeEmptySlot(), makeEmptySlot()];
+      const ownedAcc = roomState.ownedAcc || [];
+      const decorHtml = renderDecorLayer();
 
       $("slotsGrid").innerHTML = [0, 1, 2].map(idx => {
         if (idx === 1 && lv < SLOT2_UNLOCK_LEVEL) {
@@ -1002,14 +1072,14 @@
             <p style="font-size:12px; color:var(--muted);">${SLOT3_UNLOCK_LEVEL}. Seviyede açılır (Şu an Sv.${lv}).</p>
           </div>`;
         }
-        const p = pets[idx] || makePet(`Dost ${idx + 1}`, idx === 1 ? "cat" : "fox");
+        const p = pets[idx] || makePet(`Dost ${idx + 1}`, pickRandomSpecies(pets.filter(Boolean).map(x => x.speciesId)));
         const inputVal = draftPetNames[idx] !== null ? draftPetNames[idx] : p.name;
         const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
         const stage = getPetStage(p.growth || 0);
         const acc = ACCS.find(a => a.id === p.acc);
-        const walking = Boolean(p.walkUntil && p.walkUntil > now);
-        const toileting = Boolean(p.toiletUntil && p.toiletUntil > now);
-        const sleeping = Boolean(p.sleepUntil && p.sleepUntil > now);
+        const walking = Boolean(p.walkUntil && Number(p.walkUntil) > now);
+        const toileting = Boolean(p.toiletUntil && Number(p.toiletUntil) > now);
+        const sleeping = Boolean(p.sleepUntil && Number(p.sleepUntil) > now);
         const fx = slotFx[idx];
         const happiness = p.happiness ?? 85;
 
@@ -1031,10 +1101,22 @@
         else if (toileting) statusText = "Tuvalette";
         else if (sleeping) statusText = `Uyuyor (${formatDuration(p.sleepUntil - now)})`;
 
+        const accControls = ownedAcc.length ? `
+          <div class="acc-bar">
+            <span style="font-size:11px; color:var(--muted); font-weight:700;">Aksesuar:</span>
+            ${ownedAcc.map(accId => {
+              const item = ACCS.find(x => x.id === accId);
+              if (!item) return "";
+              const active = p.acc === accId;
+              return `<button class="acc-chip ${active ? "active" : ""}" type="button" onclick="window.togglePetAcc(${idx},'${accId}')">${item.icon} ${active ? "Çıkar" : "Tak"}</button>`;
+            }).join("")}
+          </div>
+        ` : `<div style="font-size:11px; color:var(--muted);">Mağazadan aksesuar alınca buradan takıp çıkarabilirsin.</div>`;
+
         return `
           <div class="slot-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-              <strong>Slot ${idx + 1}: ${escapeHtml(p.name)}</strong>
+              <strong>Slot ${idx + 1}: ${escapeHtml(p.name)} (${escapeHtml(sp.name)})</strong>
               <span class="pill">${statusText}</span>
             </div>
             <div class="rename-row">
@@ -1051,6 +1133,7 @@
               <button class="btn btn-sm btn-outline" type="button" onmousedown="event.preventDefault()" onclick="window.renamePet(${idx})">İsmi Kaydet</button>
             </div>
             <div class="stage-wrap ${sleeping ? "lights-off" : ""}" style="background-image:${sp.bg};">
+              ${decorHtml}
               ${walking ? `<div class="empty-stage-note">Yürüyüşte • Kalan: ${formatDuration(p.walkUntil - now)}</div>` : `
                 <div class="pet-3d-body ${anim}" onclick="window.petAct(${idx},'stroke')" title="Sevmek için dokun">
                   ${fx === "stroke" ? `<div class="pet-heart-pop">❤️</div>` : ""}
@@ -1060,6 +1143,7 @@
                 ${toileting ? `<div class="poop-scene" title="Tuvaletini yapıyor">💩</div>` : ""}
               `}
             </div>
+            ${accControls}
             <div class="bars">
               <div class="bar-box">Tokluk ${p.hunger ?? 85}%<div class="track"><div class="fill" style="width:${p.hunger ?? 85}%"></div></div></div>
               <div class="bar-box">Mutlu ${happiness}%<div class="track"><div class="fill" style="width:${happiness}%"></div></div></div>
@@ -1113,11 +1197,45 @@
 
       $("giftShopGrid").innerHTML = GIFTS.map(g => `<div class="tile"><div style="font-size:26px;">${g.icon}</div><strong>${escapeHtml(g.name)}</strong><div>${g.xp} XP</div><button class="btn btn-sm btn-accent" style="margin-top:4px;" onclick="window.sendGift('${g.id}')">Gönder</button></div>`).join("");
       $("accShopGrid").innerHTML = ACCS.map(a => {
-        const owned = (roomState.ownedAcc || []).includes(a.id);
-        return `<div class="tile"><div style="font-size:26px;">${a.icon}</div><strong>${escapeHtml(a.name)}</strong><div>${owned ? "Alındı" : a.cost + " XP"}</div>${!owned ? `<button class="btn btn-sm btn-primary" style="margin-top:4px;" onclick="window.buyAcc('${a.id}',${a.cost})">Al</button>` : ""}</div>`;
+        const owned = ownedAcc.includes(a.id);
+        return `<div class="tile"><div style="font-size:26px;">${a.icon}</div><strong>${escapeHtml(a.name)}</strong><div>${owned ? "Alındı" : a.cost + " XP"}</div>${!owned ? `<button class="btn btn-sm btn-primary" style="margin-top:4px;" onclick="window.buyAcc('${a.id}',${a.cost})">Al</button>` : `<button class="btn btn-sm btn-outline" style="margin-top:4px;" onclick="window.togglePetAcc(0,'${a.id}')">Slot 1'e Tak</button>`}</div>`;
       }).join("");
+
+      const ownedDecor = roomState.ownedDecor || [];
+      $("decorShopGrid").innerHTML = DECOR_ITEMS.map(d => {
+        const owned = ownedDecor.includes(d.id);
+        return `<div class="tile ${owned ? "unlocked" : ""}">
+          <div style="font-size:26px;">${d.icon}</div>
+          <strong>${escapeHtml(d.name)}</strong>
+          <div>${owned ? "Sahnede Aktif" : d.cost + " XP"}</div>
+          ${!owned ? `<button class="btn btn-sm btn-accent" style="margin-top:4px;" onclick="window.buyDecor('${d.id}',${d.cost})">Satın Al</button>` : ""}
+        </div>`;
+      }).join("");
+
       renderFriendsList();
     }
+
+    window.togglePetAcc = async (idx, accId) => {
+      if (!canCurrentUserWriteRoom()) return;
+      const pets = [...(roomState.pets || [makePet("Dost 1", pickRandomSpecies()), null, null])];
+      const base = pets[idx] || makePet(`Dost ${idx + 1}`, pickRandomSpecies());
+      const nextAcc = base.acc === accId ? null : accId;
+      pets[idx] = { ...base, acc: nextAcc };
+      playTone("rename");
+      await saveRoom({ pets });
+    };
+
+    window.buyDecor = async (id, cost) => {
+      if (!canCurrentUserWriteRoom()) return;
+      const ownedDecor = roomState.ownedDecor || [];
+      if (ownedDecor.includes(id)) return;
+      if ((roomState.xp || 0) < cost) return alert(`Yeterli XP yok (${cost} XP gerekli).`);
+      playTone("letter");
+      await saveRoom({
+        ownedDecor: [...ownedDecor, id],
+        xp: (roomState.xp || 0) - cost
+      });
+    };
 
     window.onRenameInput = (idx, val) => {
       draftPetNames[idx] = val;
@@ -1147,8 +1265,8 @@
       const newName = rawVal.trim().slice(0, 24);
       if (!newName) return alert("İsim boş olamaz.");
       playTone("rename");
-      const pets = [...(roomState.pets || [makePet("Dost 1", "squirrel"), null, null])];
-      const base = pets[idx] || makePet(`Dost ${idx + 1}`, idx === 1 ? "cat" : "fox");
+      const pets = [...(roomState.pets || [makePet("Dost 1", pickRandomSpecies()), null, null])];
+      const base = pets[idx] || makePet(`Dost ${idx + 1}`, pickRandomSpecies());
       pets[idx] = { ...base, hatched: true, name: newName };
       draftPetNames[idx] = null;
       await saveRoom({ pets });
@@ -1160,7 +1278,7 @@
       if (act !== "walk" && !canInteract(idx)) return;
       if (act === "walk" && !canCurrentUserWriteRoom()) return;
       const pets = [...roomState.pets];
-      const p = { ...(pets[idx] || makePet(`Dost ${idx + 1}`)) };
+      const p = { ...(pets[idx] || makePet(`Dost ${idx + 1}`, pickRandomSpecies())) };
       const prevStage = getPetStage(p.growth || 0).label;
       const stats = { ...roomState.stats, interactions: (roomState.stats?.interactions || 0) + 1 };
 
@@ -1236,9 +1354,11 @@
         const p = { ...pets[idx] };
         const now = Date.now();
         if (mode === "walk" && p.walkUntil && p.walkUntil > now) {
-          p.walkUntil = now + Math.floor((p.walkUntil - now) * 0.5);
+          const rem = Math.floor((p.walkUntil - now) * 0.5);
+          p.walkUntil = rem > 1000 ? now + rem : null;
         } else if (mode === "sleep" && p.sleepUntil && p.sleepUntil > now) {
-          p.sleepUntil = now + Math.floor((p.sleepUntil - now) * 0.5);
+          const rem = Math.floor((p.sleepUntil - now) * 0.5);
+          p.sleepUntil = rem > 1000 ? now + rem : null;
         }
         pets[idx] = p;
         await saveRoom({ pets });
@@ -1360,14 +1480,22 @@
       if (!canCurrentUserWriteRoom()) return;
       if (!confirm("Hayvanını doğaya bırakmak istediğine emin misin?")) return;
       if (!confirm("Son onay: Bu işlem hayvanı senden ayıracak. Onaylıyor musun?")) return;
-      const pets = [...roomState.pets];
-      pets[0] = { ...(pets[0] || makePet("Dost 1")), leavingWild: true };
+      const currentPets = roomState.pets || [];
+      const excludeIds = [
+        ...currentPets.filter(Boolean).map(x => x.speciesId),
+        localStorage.getItem(LAST_SPECIES_KEY)
+      ];
+      const nextSpecies = pickRandomSpecies(excludeIds);
+      const nextSpObj = PET_POOL.find(x => x.id === nextSpecies) || PET_POOL[0];
+
+      const pets = [...currentPets];
+      pets[0] = { ...(pets[0] || makePet("Dost 1", "squirrel")), leavingWild: true };
       await saveRoom({ pets });
       renderAll();
       setTimeout(async () => {
-        const fresh = [makePet("Yeni Dost", "squirrel"), makeEmptySlot(), makeEmptySlot()];
+        const fresh = [makePet(`Yeni ${nextSpObj.name}`, nextSpecies), makeEmptySlot(), makeEmptySlot()];
         await saveRoom({ pets: fresh, garden: [], xp: 50 });
-        alert("Hayvan doğaya bırakıldı. Yeni dostunla yeniden başladın!");
+        alert(`Hayvan doğaya bırakıldı. Yeni dostun: ${nextSpObj.name}!`);
       }, 1350);
     };
 
@@ -1380,7 +1508,7 @@
     window.buyAcc = async (id, cost) => {
       if (!canCurrentUserWriteRoom()) return;
       if ((roomState.xp || 0) < cost) return alert("Yeterli XP yok.");
-      const pets = [...roomState.pets]; pets[0] = { ...(pets[0] || makePet("Dost 1")), acc: id };
+      const pets = [...roomState.pets]; pets[0] = { ...(pets[0] || makePet("Dost 1", pickRandomSpecies())), acc: id };
       await saveRoom({ ownedAcc: Array.from(new Set([...(roomState.ownedAcc || []), id])), pets, xp: (roomState.xp || 0) - cost });
     };
     window.sendGift = async (giftId) => {
