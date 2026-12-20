@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v4.3</title>
+  <title>Sevgilinle Ortak Yuvan v4.4</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2080038541295973" crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -252,7 +253,7 @@
         Reklam tamamlandığında aktif etkileşim/bitki süresinin yarısı anında düşülecektir.
       </p>
       <div id="adCountdown" style="font-size:34px; font-weight:800; color:var(--primary); margin:8px 0;">5</div>
-      <p style="font-size:11px; color:var(--muted);">Ödüllü reklam SDK'sı bağlandığında otomatik devralınır.</p>
+      <p style="font-size:11px; color:var(--muted);">Ödüllü reklam hazır olduğunda otomatik devralınır.</p>
     </div>
   </div>
 
@@ -330,7 +331,7 @@
   <!-- Tek Kişi Kilit (60 sn hareketsizlikte otomatik düşer) -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v4.3 • Güvenlik &amp; 60sn Kilit</span>
+      <span class="version-pill">v4.4 • Güvenlik &amp; 60sn Kilit</span>
       <h2 style="margin-bottom:8px;">Partneriniz şu an yuvayla ilgileniyor :)</h2>
       <p id="lockTimerText" style="font-size:13px; color:var(--muted); margin-bottom:14px;">Partner 60 saniye eylem yapmazsa kilit otomatik kalkar.</p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
@@ -344,7 +345,7 @@
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v4.3</span>
+        <span class="version-pill">Sürüm v4.4</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
         <p style="font-size:13px; color:var(--muted);">Hayvan ve bitki büyüme sistemi, sulama, arkadaş yuvası ziyareti ve ödüllü reklam hızlandırma.</p>
         <div class="tabs">
@@ -369,13 +370,13 @@
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v4.3 Güncelleme Notları</span>
+        <span class="version-pill">v4.4 Güncelleme Notları</span>
         <h3>Bu Sürümde Neler Değişti?</h3>
         <ul>
-          <li>Sizleri düşünüyoruz ve oyun detaylanıyor. Detaylandıkça da keyifli oluyor.</li>
-          <li>Oynanabilir bir oyun olmaya adım adım.</li>
-          <li>Bu sürümde bitkiler ve hayvanlar için büyüme seçenekleri ekledik.</li>
-          <li>Çiftlerin vazgeçilmezi olmak için çabalıyoruz.</li>
+          <li>Reklam altyapısı sayfanın başlık bölümüne taşındı; arayüzde yayıncı bilgisi gösterilmez.</li>
+          <li>İlk dost doğrudan sahnede hazır gelir; büyüme (BP) ve aşama takibi daha akıcı çalışır.</li>
+          <li>Bitki ve hayvan büyüme, sulama (%10) ve ödüllü hızlandırma (%50) akışları korundu.</li>
+          <li>Çiftlerin vazgeçilmezi olmak için detaylandırmaya devam ediyoruz.</li>
         </ul>
       </div>
     </div>
@@ -388,7 +389,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="openDrawerBtn" class="btn btn-outline" type="button" aria-label="Menü">☰</button>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill">v4.3</span>
+          <span class="pill">v4.4</span>
           <span id="myLevelBadge" class="pill">Seviye 1</span>
           <span id="partnerLevelBadge" class="pill">Partner Sv.-</span>
           <span id="xpBadge" class="pill">0 XP</span>
@@ -804,9 +805,9 @@
       if (!pets[0]) {
         pets[0] = makePet("Dost 1", "squirrel");
         changed = true;
-      } else if (typeof pets[0].growth !== "number") {
-        pets[0] = { ...pets[0], growth: 0 };
-        changed = true;
+      } else {
+        if (pets[0].hatched === false) { pets[0] = { ...pets[0], hatched: true }; changed = true; }
+        if (typeof pets[0].growth !== "number") { pets[0] = { ...pets[0], growth: 0 }; changed = true; }
       }
       next.pets = [pets[0], pets[1] || null, pets[2] || null];
       next.migrations = migrations;
@@ -1304,10 +1305,9 @@
       await saveRoom({ pets });
       renderAll();
       setTimeout(async () => {
-        const fresh = [makePet("Yeni Yumurta", "squirrel"), makeEmptySlot(), makeEmptySlot()];
-        fresh[0].hatched = false;
+        const fresh = [makePet("Yeni Dost", "squirrel"), makeEmptySlot(), makeEmptySlot()];
         await saveRoom({ pets: fresh, garden: [], xp: 50 });
-        alert("Hayvan doğaya bırakıldı. Yeni yumurtayla yeniden başladın!");
+        alert("Hayvan doğaya bırakıldı. Yeni dostunla yeniden başladın!");
       }, 1350);
     };
 
