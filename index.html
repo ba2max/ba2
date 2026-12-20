@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v4.8</title>
+  <title>Sevgilinle Ortak Yuvan v5.0</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2080038541295973" crossorigin="anonymous"></script>
 
   <style>
@@ -72,6 +72,14 @@
       background: #fffdf9; border: 2px solid var(--border); border-radius: 22px;
       padding: 24px; width: min(440px, 100%); box-shadow: 0 25px 60px rgba(0,0,0,0.28); text-align: center;
     }
+
+    .visit-stage {
+      width: 168px; height: 126px; border-radius: 14px; position: relative; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.14); background-size: cover; background-position: center;
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+    }
+    .visit-stage .pet-3d-svg { width: 92px; height: 98px; }
+    .visit-stage .acc-layer { transform: scale(0.68); transform-origin: top center; }
 
     .gift-flash {
       position: fixed; inset: 0; z-index: 350; display: flex; align-items: center; justify-content: center;
@@ -143,7 +151,6 @@
     }
     .lights-off::after { content: ""; position: absolute; inset: 0; background: rgba(10, 18, 34, 0.72); z-index: 3; pointer-events: none; }
 
-    /* Sahne Dekoru Yuvaları (Arka plan) */
     .deco-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
     .deco-prop {
       position: absolute; font-size: 26px;
@@ -186,7 +193,6 @@
     .anim-leave-wild { animation: leaveWild 1.3s ease-in forwards; }
     @keyframes leaveWild { 0% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(220px) translateY(-20px) scale(0.6); } }
 
-    /* Mama uzatan el ve dökülen kırıntılar */
     .feed-hand {
       position: absolute; right: 16px; top: 54px; z-index: 8; pointer-events: none;
       font-size: 30px; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.28));
@@ -229,7 +235,6 @@
       100% { opacity: 0; transform: translateY(-28px) scale(1.2); }
     }
 
-    /* Aksesuar konumlandırma (SVG 140x150 -> stage içinde 138x148) */
     .acc-layer { position: absolute; pointer-events: none; z-index: 6; line-height: 1; }
     .acc-cap { font-size: 30px; top: -12px; left: 50%; transform: translateX(-50%); }
     .acc-crown { font-size: 28px; top: -14px; left: 50%; transform: translateX(-50%); }
@@ -295,7 +300,7 @@
       <span class="version-pill">Ödüllü Reklam</span>
       <h3 style="margin:6px 0;">Süre %50 Kısaltılıyor...</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-        Reklam tamamlandığında aktif etkileşim/bitki süresinin yarısı anında düşülecektir.
+        Reklam tamamlandığında aktif etkileşim süresinin yarısı anında düşülecektir.
       </p>
       <div id="adCountdown" style="font-size:34px; font-weight:800; color:var(--primary); margin:8px 0;">15</div>
       <p style="font-size:11px; color:var(--muted);">Ödüllü reklam hazır olduğunda otomatik devralınır.</p>
@@ -304,13 +309,13 @@
 
   <!-- Arkadaş Yuvası Ziyaret Modalı -->
   <div id="visitModal" class="modal-backdrop hidden">
-    <div class="modal-card" style="width:min(560px, 100%); text-align:left;">
+    <div class="modal-card" style="width:min(620px, 100%); text-align:left;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 id="visitTitle">Arkadaş Yuvası</h3>
         <button id="closeVisitBtn" class="btn btn-outline btn-sm" type="button">Kapat</button>
       </div>
       <div id="visitInfo" style="font-size:12.5px; color:var(--muted); margin-bottom:10px;"></div>
-      <div id="visitPets" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"></div>
+      <div id="visitPets" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;"></div>
       <h4 style="font-size:13.5px; margin-bottom:6px;">Arkadaşın Bahçesi (Sulayarak %10 Kısalt + 8 XP Kazan)</h4>
       <div id="visitGarden" class="garden-grid"></div>
     </div>
@@ -376,7 +381,7 @@
   <!-- Tek Kişi Kilit -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v4.8 • Güvenlik &amp; 60sn Kilit</span>
+      <span class="version-pill">v5.0 • Güvenlik &amp; 60sn Kilit</span>
       <h2 style="margin-bottom:8px;">Partneriniz şu an yuvayla ilgileniyor :)</h2>
       <p id="lockTimerText" style="font-size:13px; color:var(--muted); margin-bottom:14px;">Partner 60 saniye eylem yapmazsa kilit otomatik kalkar.</p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
@@ -390,9 +395,9 @@
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v4.8 • Kalıcı</span>
+        <span class="version-pill">Sürüm v5.0 • Kalıcı</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p style="font-size:13px; color:var(--muted);">Doğa manzaralı arayüz, her türe özel sahne çizimleri, hizalı aksesuarlar ve mama animasyonu.</p>
+        <p style="font-size:13px; color:var(--muted);">Doğa sahneleri, zorlaştırılmış yaşlanma, uyku kilidi, %80 bar sınırı ve arkadaş yuvasında küçük sahne görünümü.</p>
         <div class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">Giriş Yap</button>
           <button id="tabRegister" class="tab-btn" type="button">Kayıt Ol</button>
@@ -415,13 +420,15 @@
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v4.8 Güncelleme Notları</span>
+        <span class="version-pill">v5.0 Güncelleme Notları</span>
         <h3>Bu Sürümde Neler Değişti?</h3>
         <ul>
-          <li>Her 16 hayvana özel farklı doğa çizimli sahne arka planı eklendi.</li>
-          <li>Aksesuarlar kafa, göz ve kurdele (hafif sol üst) konumlarına hizalandı.</li>
-          <li>Uygulama arka planına güneş, bulut, çimen ve ağaçlı doğa çizimi eklendi.</li>
-          <li>Mama tuşunda uzanan el, çiğneme ve dökülen kırıntı animasyonu eklendi.</li>
+          <li>Sahne arka planları uygulama ile uyumlu doğa manzaralarına dönüştürüldü.</li>
+          <li>Yaşlanma çok daha zorlaştırıldı (Yavru/Genç/Yaşlı eşikleri yükseltildi).</li>
+          <li>Uyuyan hayvanla etkileşim yürüyüşteki gibi engellendi.</li>
+          <li>Bahçedeki ikinci reklam tuşu kaldırıldı; üstteki korundu.</li>
+          <li>%80 ve üzeri barlarda o barı yükselten etkileşim engellendi.</li>
+          <li>Arkadaş ziyaretinde dostu küçük sahnede (etkileşimsiz) görünür.</li>
         </ul>
       </div>
     </div>
@@ -434,7 +441,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="openDrawerBtn" class="btn btn-outline" type="button" aria-label="Menü">☰</button>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill">v4.8</span>
+          <span class="pill">v5.0</span>
           <span id="myLevelBadge" class="pill">Seviye 1</span>
           <span id="partnerLevelBadge" class="pill">Partner Sv.-</span>
           <span id="xpBadge" class="pill">0 XP</span>
@@ -515,28 +522,28 @@
     const SESSION_KEY = "ortakyuvam_user_v45";
     const LAST_SPECIES_KEY = "ortakyuvam_last_species_v47";
 
-    function makeSceneSvg(sky1, sky2, ground, accent, motif) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 220'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='${sky1}'/><stop offset='100%25' stop-color='${sky2}'/></linearGradient></defs><rect width='500' height='220' fill='url(%23g)'/><circle cx='425' cy='46' r='22' fill='${accent}' opacity='0.9'/>${motif}<path d='M0 154 Q125 128 250 154 T500 146 L500 220 L0 220 Z' fill='${ground}'/></svg>`;
+    function makeLandscapeScene(skyTop, skyBot, hillBack, hillFront, sunColor, extraMotif) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 220'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='${skyTop}'/><stop offset='65%25' stop-color='${skyBot}'/><stop offset='100%25' stop-color='%23f1f8e9'/></linearGradient></defs><rect width='500' height='220' fill='url(%23s)'/><circle cx='425' cy='44' r='22' fill='${sunColor}' opacity='0.95'/><ellipse cx='120' cy='46' rx='42' ry='12' fill='%23ffffff' opacity='0.82'/><ellipse cx='265' cy='34' rx='48' ry='13' fill='%23ffffff' opacity='0.72'/>${extraMotif}<path d='M0 148 Q125 114 250 144 T500 132 L500 220 L0 220 Z' fill='${hillBack}'/><path d='M0 170 Q150 142 300 168 T500 158 L500 220 L0 220 Z' fill='${hillFront}'/><g fill='${hillFront}' opacity='0.95'><polygon points='38,170 62,118 86,170'/><polygon points='72,174 98,112 124,174'/><polygon points='395,168 422,114 449,168'/><polygon points='435,172 464,122 493,172'/></g><g stroke='%231b5e20' stroke-width='2.5' stroke-linecap='round' fill='none' opacity='0.75'><path d='M45 206 Q42 192 36 184'/><path d='M165 210 Q168 195 174 186'/><path d='M345 208 Q342 193 336 185'/><path d='M462 206 Q465 192 471 184'/></g></svg>`;
       return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
     }
 
     const PET_POOL = [
-      { id: "squirrel", name: "Sincap", body: "#c4743d", belly: "#f2d6b6", ear: "round", tail: "bushy", bg: makeSceneSvg("%2381d4fa","%23e8f5e9","%2343a047","%23fff59d","<polygon points='60,158 100,72 140,158' fill='%232e7d32'/><rect x='95' y='138' width='10' height='22' fill='%235d4037'/><circle cx='210' cy='52' r='16' fill='%23fff' opacity='0.7'/>") },
-      { id: "cat", name: "Kedi", body: "#e2b27c", belly: "#fff2df", ear: "pointy", tail: "slim", bg: makeSceneSvg("%23f8bbd0","%23fff3e0","%237cb342","%23ffe082","<path d='M40 158 L110 92 L180 158 Z' fill='%23a5d6a7'/><circle cx='330' cy='135' r='16' fill='%23f48fb1' opacity='0.65'/>") },
-      { id: "dog", name: "Köpek", body: "#b58558", belly: "#f0d7b8", ear: "floppy", tail: "wag", bg: makeSceneSvg("%2364b5f6","%23e3f2fd","%23689f38","%23fff176","<path d='M0 132 Q150 96 300 135 L300 165 L0 165 Z' fill='%234fc3f7' opacity='0.55'/><circle cx='85' cy='140' r='22' fill='%23388e3c'/>") },
-      { id: "fox", name: "Tilki", body: "#d96a2b", belly: "#fff0df", ear: "pointy", tail: "bushy", bg: makeSceneSvg("%23ffab91","%23ffe0b2","%235d4037","%23ffcc80","<polygon points='55,158 125,68 195,158' fill='%238d6e63'/><polygon points='280,158 355,82 430,158' fill='%236d4c41'/>") },
-      { id: "owl", name: "Baykuş", body: "#6b5a52", belly: "#e0d0c2", ear: "tuft", tail: "short", bg: makeSceneSvg("%231a237e","%233949ab","%23263238","%23fff9c4","<circle cx='90' cy='48' r='2.5' fill='%23fff'/><circle cx='160' cy='76' r='2' fill='%23fff'/><circle cx='280' cy='42' r='3' fill='%23fff'/><path d='M35 162 L75 74 L115 162 Z' fill='%231b5e20'/>") },
-      { id: "panda", name: "Panda", body: "#f5f5f5", belly: "#e2e2e2", ear: "round", tail: "short", darkLimbs: true, bg: makeSceneSvg("%23c5e1a5","%23f1f8e9","%2333691e","%23fff59d","<rect x='55' y='45' width='12' height='120' rx='5' fill='%23558b2f'/><rect x='82' y='60' width='12' height='105' rx='5' fill='%23689f38'/><rect x='405' y='50' width='12' height='115' rx='5' fill='%23558b2f'/>") },
-      { id: "hedgehog", name: "Kirpi", body: "#7a5c46", belly: "#e8d2bc", ear: "round", tail: "short", bg: makeSceneSvg("%23ce93d8","%23f3e5f5","%23558b2f","%23ffe082","<circle cx='85' cy='154' r='12' fill='%23e53935' opacity='0.75'/><circle cx='395' cy='156' r='14' fill='%238e24aa' opacity='0.65'/>") },
-      { id: "bunny", name: "Tavşan", body: "#ece7e1", belly: "#ffffff", ear: "long", tail: "puff", bg: makeSceneSvg("%23b3e5fc","%23fce4ec","%2381c784","%23fff59d","<circle cx='78' cy='150' r='12' fill='%23f48fb1'/><circle cx='106' cy='154' r='10' fill='%23fff176'/><circle cx='410' cy='150' r='12' fill='%23ce93d8'/>") },
-      { id: "hamster", name: "Hamster", body: "#d99d55", belly: "#fff3e0", ear: "round", tail: "short", bg: makeSceneSvg("%23ffe082","%23fff8e1","%238d6e63","%23ff8a65","<rect x='30' y='138' width='110' height='22' rx='8' fill='%23a1887f'/><circle cx='380' cy='135' r='26' fill='%2366bb6a'/>") },
-      { id: "koala", name: "Koala", body: "#8c969b", belly: "#e4e7e9", ear: "koala", tail: "short", bg: makeSceneSvg("%2380cbc4","%23e0f2f1","%232e7d32","%23fff59d","<rect x='355' y='30' width='26' height='140' rx='10' fill='%236d4c41'/><circle cx='368' cy='66' r='44' fill='%2343a047'/>") },
-      { id: "frog", name: "Kurbağa", body: "#5ca65c", belly: "#d7f0cc", ear: "round", tail: "none", bg: makeSceneSvg("%234fc3f7","%23e0f7fa","%2300897b","%23fff176","<ellipse cx='110' cy='168' rx='75' ry='18' fill='%230288d1' opacity='0.65'/><circle cx='90' cy='162' r='14' fill='%23f48fb1' opacity='0.8'/>") },
-      { id: "penguin", name: "Penguen", body: "#2f3b4a", belly: "#f5f8fc", ear: "none", tail: "short", bg: makeSceneSvg("%2381d4fa","%23e1f5fe","%23cfd8dc","%23fff9c4","<polygon points='0,175 110,95 220,175' fill='%23eceff1'/><polygon points='285,175 405,85 500,175' fill='%23ffffff'/>") },
-      { id: "dragon", name: "Ejderha", body: "#5d4396", belly: "#d7c9f2", ear: "pointy", tail: "slim", bg: makeSceneSvg("%23311b92","%237b1fa2","%231b5e20","%23ff7043","<polygon points='45,165 130,68 215,165' fill='%234a148c'/><circle cx='360' cy='64' r='14' fill='%23ffab91' opacity='0.6'/>") },
-      { id: "unicorn", name: "Tek Boynuz", body: "#f4dbe8", belly: "#ffffff", ear: "pointy", tail: "bushy", bg: makeSceneSvg("%23f48fb1","%23e1bee7","%2366bb6a","%23fff59d","<path d='M0 110 Q160 55 320 115' stroke='%23ffe082' stroke-width='6' fill='none' opacity='0.75'/><circle cx='85' cy='65' r='12' fill='%23fff'/>") },
-      { id: "otter", name: "Su Samuru", body: "#8c6548", belly: "#e6cbb0", ear: "round", tail: "slim", bg: makeSceneSvg("%234dd0e1","%23e0f7fa","%2300695c","%23ffe082","<path d='M0 158 Q125 144 250 158 T500 158 L500 220 L0 220 Z' fill='%2300838f' opacity='0.55'/>") },
-      { id: "capybara", name: "Kapibara", body: "#9c704c", belly: "#d9b996", ear: "round", tail: "none", bg: makeSceneSvg("%23aed581","%23e0f2f1","%232e7d32","%23ffe082","<circle cx='78' cy='158' r='18' fill='%23ff8a65' opacity='0.75'/><rect x='370' y='118' width='22' height='46' rx='6' fill='%235d4037'/>") }
+      { id: "squirrel", name: "Sincap", body: "#c4743d", belly: "#f2d6b6", ear: "round", tail: "bushy", bg: makeLandscapeScene("%235bb5f5","%23d9f2ff","%2366bb6a","%232e7d32","%23ffe082","<rect x='190' y='110' width='8' height='45' fill='%235d4037'/>") },
+      { id: "cat", name: "Kedi", body: "#e2b27c", belly: "#fff2df", ear: "pointy", tail: "slim", bg: makeLandscapeScene("%23f48fb1","%23ffe8d6","%2381c784","%23388e3c","%23ffd54f","<circle cx='330' cy='125' r='14' fill='%23f48fb1' opacity='0.45'/>") },
+      { id: "dog", name: "Köpek", body: "#b58558", belly: "#f0d7b8", ear: "floppy", tail: "wag", bg: makeLandscapeScene("%234fc3f7","%23e1f5fe","%2366bb6a","%232e7d32","%23fff176","<ellipse cx='250' cy='158' rx='95' ry='14' fill='%2329b6f6' opacity='0.45'/>") },
+      { id: "fox", name: "Tilki", body: "#d96a2b", belly: "#fff0df", ear: "pointy", tail: "bushy", bg: makeLandscapeScene("%23ff8a65","%23ffe0b2","%238d6e63","%234e342e","%23ffcc80","<polygon points='160,152 205,96 250,152' fill='%23a1887f' opacity='0.7'/>") },
+      { id: "owl", name: "Baykuş", body: "#6b5a52", belly: "#e0d0c2", ear: "tuft", tail: "short", bg: makeLandscapeScene("%231a237e","%233949ab","%23263238","%231b5e20","%23fff9c4","<circle cx='170' cy='54' r='2.5' fill='%23fff'/><circle cx='290' cy='72' r='2' fill='%23fff'/>") },
+      { id: "panda", name: "Panda", body: "#f5f5f5", belly: "#e2e2e2", ear: "round", tail: "short", darkLimbs: true, bg: makeLandscapeScene("%2380cbc4","%23e8f5e9","%23558b2f","%232e7d32","%23fff59d","<rect x='145' y='62' width='10' height='95' rx='4' fill='%2333691e' opacity='0.65'/>") },
+      { id: "hedgehog", name: "Kirpi", body: "#7a5c46", belly: "#e8d2bc", ear: "round", tail: "short", bg: makeLandscapeScene("%23ba68c8","%23f3e5f5","%23689f38","%2333691e","%23ffe082","<circle cx='195' cy='154' r='10' fill='%23e53935' opacity='0.55'/>") },
+      { id: "bunny", name: "Tavşan", body: "#ece7e1", belly: "#ffffff", ear: "long", tail: "puff", bg: makeLandscapeScene("%2381d4fa","%23fce4ec","%2381c784","%2343a047","%23fff59d","<circle cx='160' cy='156' r='9' fill='%23f48fb1' opacity='0.7'/>") },
+      { id: "hamster", name: "Hamster", body: "#d99d55", belly: "#fff3e0", ear: "round", tail: "short", bg: makeLandscapeScene("%23ffd54f","%23fff8e1","%237cb342","%2333691e","%23ff8a65","<rect x='140' y='138' width='65' height='14' rx='6' fill='%23a1887f' opacity='0.55'/>") },
+      { id: "koala", name: "Koala", body: "#8c969b", belly: "#e4e7e9", ear: "koala", tail: "short", bg: makeLandscapeScene("%234db6ac","%23e0f2f1","%2343a047","%231b5e20","%23fff59d","<circle cx='335' cy='112' r='26' fill='%232e7d32' opacity='0.5'/>") },
+      { id: "frog", name: "Kurbağa", body: "#5ca65c", belly: "#d7f0cc", ear: "round", tail: "none", bg: makeLandscapeScene("%2329b6f6","%23e0f7fa","%2326a69a","%2300695c","%23fff176","<ellipse cx='165' cy='162' rx='60' ry='14' fill='%230288d1' opacity='0.5'/>") },
+      { id: "penguin", name: "Penguen", body: "#2f3b4a", belly: "#f5f8fc", ear: "none", tail: "short", bg: makeLandscapeScene("%234fc3f7","%23e1f5fe","%2390a4ae","%23546e7a","%23fff9c4","<polygon points='135,165 190,108 245,165' fill='%23ffffff' opacity='0.7'/>") },
+      { id: "dragon", name: "Ejderha", body: "#5d4396", belly: "#d7c9f2", ear: "pointy", tail: "slim", bg: makeLandscapeScene("%23311b92","%237b1fa2","%23388e3c","%231b5e20","%23ff7043","<polygon points='140,158 195,90 250,158' fill='%234a148c' opacity='0.6'/>") },
+      { id: "unicorn", name: "Tek Boynuz", body: "#f4dbe8", belly: "#ffffff", ear: "pointy", tail: "bushy", bg: makeLandscapeScene("%23ec407a","%23f3e5f5","%2381c784","%2343a047","%23fff59d","<path d='M110 112 Q210 68 310 112' stroke='%23ffe082' stroke-width='4' fill='none' opacity='0.75'/>") },
+      { id: "otter", name: "Su Samuru", body: "#8c6548", belly: "#e6cbb0", ear: "round", tail: "slim", bg: makeLandscapeScene("%2326c6da","%23e0f7fa","%2326a69a","%2300695c","%23ffe082","<path d='M0 162 Q125 148 250 162 T500 162 L500 220 L0 220 Z' fill='%2300838f' opacity='0.45'/>") },
+      { id: "capybara", name: "Kapibara", body: "#9c704c", belly: "#d9b996", ear: "round", tail: "none", bg: makeLandscapeScene("%238bc34a","%23e0f2f1","%23558b2f","%232e7d32","%23ffe082","<circle cx='155' cy='156' r='13' fill='%23ff8a65' opacity='0.55'/>") }
     ];
 
     function pickRandomSpecies(excludeIds = []) {
@@ -550,8 +557,8 @@
 
     function getPetStage(growth) {
       const g = Number(growth || 0);
-      if (g < 35) return { key: "baby", label: "Yavru", cls: "stage-baby" };
-      if (g < 80) return { key: "young", label: "Genç", cls: "stage-young" };
+      if (g < 180) return { key: "baby", label: "Yavru", cls: "stage-baby" };
+      if (g < 500) return { key: "young", label: "Genç", cls: "stage-young" };
       return { key: "elder", label: "Yaşlı", cls: "stage-elder" };
     }
 
@@ -1186,12 +1193,12 @@
                 ${fx === "eat" ? `
                   <div class="feed-hand">✋🍪</div>
                   <div class="crumb-layer">
-                    <span class="crumb c1"> crumbs</span>
+                    <span class="crumb c1">🤎</span>
                     <span class="crumb c2">•</span>
-                    <span class="crumb c3"> crumbs</span>
+                    <span class="crumb c3">🤎</span>
                     <span class="crumb c4">•</span>
                   </div>
-                `.replace(/ crumbs/g, "🤎") : ""}
+                ` : ""}
                 <div class="pet-3d-body ${anim}" onclick="window.petAct(${idx},'stroke')" title="Sevmek için dokun">
                   ${fx === "stroke" ? `<div class="pet-heart-pop">❤️</div>` : ""}
                   ${acc ? `<span class="acc-layer ${acc.cls}">${acc.icon}</span>` : ""}
@@ -1245,8 +1252,7 @@
           <div style="display:flex; gap:4px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
             ${ready
               ? `<button class="btn btn-sm btn-primary" onclick="window.harvest(${idx})">Hasat</button>`
-              : `<button class="btn btn-sm btn-bath" ${canWater ? "" : "disabled"} onclick="window.waterPlant(${idx})">💧 Sula (-%10)</button>
-                 <button class="btn btn-sm btn-ad" onclick="window.speedUpPlant(${idx})">📺 -%50</button>`
+              : `<button class="btn btn-sm btn-bath" ${canWater ? "" : "disabled"} onclick="window.waterPlant(${idx})">💧 Sula (-%10)</button>`
             }
           </div>
         </div>`;
@@ -1312,6 +1318,7 @@
       const p = roomState.pets?.[idx];
       if (!p || p.leavingWild) { alert("Hata: Hayvan sahnede yok!"); return false; }
       if (p.walkUntil && p.walkUntil > Date.now()) { alert("Hata: Yürüyüşe gönderilen hayvanla etkileşime geçilemez!"); return false; }
+      if (p.sleepUntil && p.sleepUntil > Date.now()) { alert("Hata: Uyuyan hayvanla etkileşime geçilemez!"); return false; }
       return true;
     }
 
@@ -1336,11 +1343,32 @@
       if (act === "walk" && !canCurrentUserWriteRoom()) return;
       const pets = [...roomState.pets];
       const p = { ...(pets[idx] || makePet(`Dost ${idx + 1}`, pickRandomSpecies())) };
+
+      if (act === "walk" && p.walkUntil && p.walkUntil > Date.now()) {
+        return alert("Hayvan zaten yürüyüşte.");
+      }
+      if (act === "walk" && p.sleepUntil && p.sleepUntil > Date.now()) {
+        return alert("Hata: Uyuyan hayvan yürüyüşe gönderilemez!");
+      }
+      if (act === "feed" && (p.hunger ?? 85) >= 80) {
+        return alert("Tokluk %80 ve üzerinde olduğu için şu an mama verilemez.");
+      }
+      if (act === "stroke" && (p.happiness ?? 85) >= 80) {
+        return alert("Mutluluk %80 ve üzerinde olduğu için şu an sevme etkileşimi yapılamaz.");
+      }
+      if (act === "bath" && (p.cleanliness ?? 90) >= 80) {
+        return alert("Temizlik %80 ve üzerinde olduğu için şu an banyo yaptırılamaz.");
+      }
+      if (act === "sleep" && (p.energy ?? 95) >= 80) {
+        return alert("Enerji %80 ve üzerinde olduğu için şu an uyutulamaz.");
+      }
+
       const prevStage = getPetStage(p.growth || 0).label;
       const stats = { ...roomState.stats, interactions: (roomState.stats?.interactions || 0) + 1 };
 
       if (act !== "hit") {
-        p.growth = Number(p.growth || 0) + (act === "sleep" ? 4 : act === "walk" ? 5 : 2);
+        const deltaGrowth = act === "walk" ? 1.5 : act === "sleep" ? 1 : 0.5;
+        p.growth = Number((Number(p.growth || 0) + deltaGrowth).toFixed(1));
       }
 
       if (act === "walk") {
@@ -1450,20 +1478,6 @@
       await saveRoom({ garden });
     };
 
-    window.speedUpPlant = (idx) => {
-      if (!canCurrentUserWriteRoom()) return;
-      showRewardedAdModal(async () => {
-        const garden = [...(roomState.garden || [])];
-        const pl = garden[idx];
-        if (!pl) return;
-        const now = Date.now();
-        const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
-        const remMs = Math.max(0, durMs - (now - pl.plantedAt));
-        garden[idx] = { ...pl, durationMs: (now - pl.plantedAt) + Math.floor(remMs * 0.5) };
-        await saveRoom({ garden });
-      });
-    };
-
     window.harvest = async (idx) => {
       if (!canCurrentUserWriteRoom()) return;
       const pl = (roomState.garden || [])[idx];
@@ -1484,12 +1498,22 @@
       const fData = snap.data();
       const now = Date.now();
       $("visitTitle").textContent = `🏡 Yuva: ${code}`;
-      $("visitInfo").textContent = `Seviye ${levelFromXp(fData.xp)} • ${Number(fData.xp || 0)} XP`;
+      $("visitInfo").textContent = `Seviye ${levelFromXp(fData.xp)} • ${Number(fData.xp || 0)} XP (İzleme modu)`;
       const fPets = (fData.pets || []).filter(Boolean);
-      $("visitPets").innerHTML = fPets.length ? fPets.map(p => {
+      $("visitPets").innerHTML = fPets.length ? fPets.map((p, i) => {
         const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
         const st = getPetStage(p.growth || 0);
-        return `<div class="tile" style="min-width:120px;"><strong>${escapeHtml(p.name)}</strong><div>${escapeHtml(sp.name)} • ${st.label}</div></div>`;
+        const acc = ACCS.find(a => a.id === p.acc);
+        const sleeping = Boolean(p.sleepUntil && Number(p.sleepUntil) > now);
+        const mood = sleeping ? "sleep" : ((p.happiness ?? 85) >= 70 ? "happy" : "neutral");
+        return `<div class="tile" style="min-width:184px;">
+          <div class="visit-stage ${sleeping ? "lights-off" : ""}" style="background-image:${sp.bg};">
+            ${acc ? `<span class="acc-layer ${acc.cls}">${acc.icon}</span>` : ""}
+            ${renderFullBodyPetSVG(sp, mood, `v_${i}`, st.key)}
+          </div>
+          <strong style="display:block; margin-top:6px;">${escapeHtml(p.name)}</strong>
+          <div>${escapeHtml(sp.name)} • ${st.label}</div>
+        </div>`;
       }).join("") : `<div class="item">Bu yuvada henüz hayvan yok.</div>`;
 
       const fGarden = fData.garden || [];
