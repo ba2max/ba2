@@ -244,7 +244,7 @@
     </div>
   </div>
 
-  <!-- Ödüllü Reklam Modalı (%50 Süre Kısaltma) -->
+  <!-- Ödüllü Reklam Modalı (%50 Süre Kısaltma - 15 sn) -->
   <div id="adModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <span class="version-pill">Ödüllü Reklam</span>
@@ -252,7 +252,7 @@
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
         Reklam tamamlandığında aktif etkileşim/bitki süresinin yarısı anında düşülecektir.
       </p>
-      <div id="adCountdown" style="font-size:34px; font-weight:800; color:var(--primary); margin:8px 0;">5</div>
+      <div id="adCountdown" style="font-size:34px; font-weight:800; color:var(--primary); margin:8px 0;">15</div>
       <p style="font-size:11px; color:var(--muted);">Ödüllü reklam hazır olduğunda otomatik devralınır.</p>
     </div>
   </div>
@@ -375,8 +375,8 @@
         <ul>
           <li>Test oturumu kaldırıldı; girişler kalıcı olarak korunur.</li>
           <li>Reklam altyapısı başlıkta kalır; arayüzde yayıncı kimliği gösterilmez.</li>
-          <li>İlk dost doğrudan sahnede hazır gelir; büyüme (BP) ve aşama takibi sürer.</li>
-          <li>Bitki sulama (%10) ve ödüllü hızlandırma (%50) akışları korundu.</li>
+          <li>Dost adı düzenlerken klavyenin kapanması ve kaydın düşmesi giderildi.</li>
+          <li>Ödüllü reklam süresi 15 saniye olarak güncellendi.</li>
         </ul>
       </div>
     </div>
@@ -734,7 +734,7 @@
         return;
       }
       adRunning = true;
-      let sec = 5;
+      let sec = 15;
       $("adCountdown").textContent = String(sec);
       $("adModal").classList.remove("hidden");
       const iv = setInterval(async () => {
@@ -778,6 +778,7 @@
 
     let currentUser = null, unsubs = [], seenGiftIds = new Set(), partnerRoom = null;
     let slotFx = { 0: null, 1: null, 2: null };
+    let draftPetNames = { 0: null, 1: null, 2: null };
     let lastLocalActionAt = Date.now();
     let lastHeartbeatSentAt = 0;
     let watchTimer = null;
@@ -868,7 +869,8 @@
     }
 
     ["pointerdown", "keydown", "scroll", "touchstart"].forEach(ev => {
-      window.addEventListener(ev, () => {
+      window.addEventListener(ev, (e) => {
+        if (e.target && e.target.id && e.target.id.startsWith("renameInput-")) return;
         if (canCurrentUserWriteRoom()) touchActivity(false);
       }, { passive: true });
     });
@@ -924,7 +926,7 @@
     }
 
     async function saveRoom(next) {
-      if (!canCurrentUserWriteRoom()) return;
+      if (!currentUser || isLockedView) return;
       const now = Date.now();
       lastLocalActionAt = now;
       lastHeartbeatSentAt = now;
@@ -951,7 +953,26 @@
       `).join("") : `<div class="item">Henüz arkadaş eklenmedi. Sol menüden yuva kodunu paylaşıp arkadaş ekleyebilirsin.</div>`;
     }
 
+    function isAnyRenameInputFocused() {
+      const el = document.activeElement;
+      return Boolean(el && el.id && el.id.startsWith("renameInput-"));
+    }
+
+    function captureRenameInputs() {
+      [0, 1, 2].forEach(idx => {
+        const el = $(`renameInput-${idx}`);
+        if (el && document.activeElement === el) {
+          draftPetNames[idx] = el.value;
+        }
+      });
+    }
+
     function renderAll() {
+      captureRenameInputs();
+      const activeId = document.activeElement?.id || null;
+      const selStart = activeId?.startsWith("renameInput-") ? document.activeElement.selectionStart : null;
+      const selEnd = activeId?.startsWith("renameInput-") ? document.activeElement.selectionEnd : null;
+
       const lv = levelFromXp(roomState.xp);
       const pLv = levelFromXp(partnerRoom?.xp ?? 0);
       $("xpBadge").textContent = `${roomState.xp || 0} XP`;
@@ -982,6 +1003,7 @@
           </div>`;
         }
         const p = pets[idx] || makePet(`Dost ${idx + 1}`, idx === 1 ? "cat" : "fox");
+        const inputVal = draftPetNames[idx] !== null ? draftPetNames[idx] : p.name;
         const sp = PET_POOL.find(x => x.id === p.speciesId) || PET_POOL[0];
         const stage = getPetStage(p.growth || 0);
         const acc = ACCS.find(a => a.id === p.acc);
@@ -1016,8 +1038,17 @@
               <span class="pill">${statusText}</span>
             </div>
             <div class="rename-row">
-              <input id="renameInput-${idx}" type="text" value="${escapeHtml(p.name)}" placeholder="Dostuna isim ver..." maxlength="24" />
-              <button class="btn btn-sm btn-outline" type="button" onclick="window.renamePet(${idx})">İsmi Kaydet</button>
+              <input
+                id="renameInput-${idx}"
+                type="text"
+                value="${escapeHtml(inputVal)}"
+                placeholder="Dostuna isim ver..."
+                maxlength="24"
+                oninput="window.onRenameInput(${idx}, this.value)"
+                onblur="window.onRenameBlur(${idx})"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();window.renamePet(${idx});}"
+              />
+              <button class="btn btn-sm btn-outline" type="button" onmousedown="event.preventDefault()" onclick="window.renamePet(${idx})">İsmi Kaydet</button>
             </div>
             <div class="stage-wrap ${sleeping ? "lights-off" : ""}" style="background-image:${sp.bg};">
               ${walking ? `<div class="empty-stage-note">Yürüyüşte • Kalan: ${formatDuration(p.walkUntil - now)}</div>` : `
@@ -1050,6 +1081,16 @@
         `;
       }).join("");
 
+      if (activeId && activeId.startsWith("renameInput-")) {
+        const el = $(activeId);
+        if (el) {
+          el.focus({ preventScroll: true });
+          if (typeof selStart === "number" && typeof selEnd === "number") {
+            try { el.setSelectionRange(selStart, selEnd); } catch (_) {}
+          }
+        }
+      }
+
       $("gardenGrid").innerHTML = (roomState.garden || []).length ? (roomState.garden || []).map((pl, idx) => {
         const fl = FLOWERS.find(f => f.id === pl.flowerId) || FLOWERS[0];
         const durMs = pl.durationMs || ((pl.growMin || 1) * 60000);
@@ -1078,6 +1119,16 @@
       renderFriendsList();
     }
 
+    window.onRenameInput = (idx, val) => {
+      draftPetNames[idx] = val;
+      lastLocalActionAt = Date.now();
+    };
+    window.onRenameBlur = (idx) => {
+      setTimeout(() => {
+        if (!isAnyRenameInputFocused()) draftPetNames[idx] = null;
+      }, 150);
+    };
+
     function canInteract(idx) {
       if (!canCurrentUserWriteRoom()) return false;
       const lv = levelFromXp(roomState.xp);
@@ -1090,14 +1141,19 @@
     }
 
     window.renamePet = async (idx) => {
-      if (!canCurrentUserWriteRoom()) return;
+      if (!currentUser || isLockedView) return;
       const input = $(`renameInput-${idx}`);
-      const newName = (input?.value || "").trim().slice(0, 24);
+      const rawVal = draftPetNames[idx] !== null ? draftPetNames[idx] : (input?.value || "");
+      const newName = rawVal.trim().slice(0, 24);
       if (!newName) return alert("İsim boş olamaz.");
       playTone("rename");
-      const pets = [...roomState.pets];
-      pets[idx] = { ...(pets[idx] || makePet(`Dost ${idx + 1}`)), name: newName };
+      const pets = [...(roomState.pets || [makePet("Dost 1", "squirrel"), null, null])];
+      const base = pets[idx] || makePet(`Dost ${idx + 1}`, idx === 1 ? "cat" : "fox");
+      pets[idx] = { ...base, hatched: true, name: newName };
+      draftPetNames[idx] = null;
       await saveRoom({ pets });
+      if (input) input.blur();
+      renderAll();
     };
 
     window.petAct = async (idx, act) => {
@@ -1403,8 +1459,8 @@
         if (!s.exists() || !currentUser) return;
         const { next: latest, changed } = applySlot2Migration(s.data());
         roomState = { ...roomState, ...latest };
-        $("profName").value = roomState.profile?.name || "";
-        $("profBio").value = roomState.profile?.bio || "";
+        if (document.activeElement !== $("profName")) $("profName").value = roomState.profile?.name || "";
+        if (document.activeElement !== $("profBio")) $("profBio").value = roomState.profile?.bio || "";
 
         const lockedByOther = latest.activeUser && latest.activeUser !== currentUser.username && isHolderActive(latest);
         if (lockedByOther) {
@@ -1421,7 +1477,9 @@
           if (changed && latest.activeUser === currentUser.username) {
             await setDoc(roomRef, { pets: latest.pets, migrations: latest.migrations }, { merge: true });
           }
-          renderAll();
+          if (!isAnyRenameInputFocused()) {
+            renderAll();
+          }
         }
       }));
 
@@ -1439,13 +1497,18 @@
             await setDoc(roomRef, { activeUser: null, activeAt: 0, lastActionAt: 0 }, { merge: true });
             await logoutUser();
             alert("60 saniye boyunca eylem yapmadığın için yuvadan otomatik çıkış yapıldı.");
-          } else {
+          } else if (!isAnyRenameInputFocused()) {
             renderAll();
           }
         }
       }, 1000);
 
-      unsubs.push(onSnapshot(doc(db, "couple_rooms", makePairId(user.partner, user.username)), (s) => { if (s.exists()) { partnerRoom = s.data(); renderAll(); } }));
+      unsubs.push(onSnapshot(doc(db, "couple_rooms", makePairId(user.partner, user.username)), (s) => {
+        if (s.exists()) {
+          partnerRoom = s.data();
+          if (!isAnyRenameInputFocused()) renderAll();
+        }
+      }));
       unsubs.push(onSnapshot(query(collection(db, "couple_gifts"), where("toUser", "==", user.username)), (s) => {
         s.forEach(d => {
           const gData = d.data();
