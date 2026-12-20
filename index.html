@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilinle Ortak Yuvan v4.4</title>
+  <title>Sevgilinle Ortak Yuvan v4.5</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2080038541295973" crossorigin="anonymous"></script>
 
   <style>
@@ -331,7 +331,7 @@
   <!-- Tek Kişi Kilit (60 sn hareketsizlikte otomatik düşer) -->
   <div id="lockView" class="lock-wrap hidden">
     <div class="card" style="max-width:440px; text-align:center;">
-      <span class="version-pill">v4.4 • Güvenlik &amp; 60sn Kilit</span>
+      <span class="version-pill">v4.5 • Güvenlik &amp; 60sn Kilit</span>
       <h2 style="margin-bottom:8px;">Partneriniz şu an yuvayla ilgileniyor :)</h2>
       <p id="lockTimerText" style="font-size:13px; color:var(--muted); margin-bottom:14px;">Partner 60 saniye eylem yapmazsa kilit otomatik kalkar.</p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
@@ -345,9 +345,9 @@
   <div id="authView" class="auth-wrap">
     <div class="auth-grid">
       <div class="card">
-        <span class="version-pill">Sürüm v4.4</span>
+        <span class="version-pill">Sürüm v4.5 • Kalıcı</span>
         <h1>Sevgilinle Ortak Yuvan</h1>
-        <p style="font-size:13px; color:var(--muted);">Hayvan ve bitki büyüme sistemi, sulama, arkadaş yuvası ziyareti ve ödüllü reklam hızlandırma.</p>
+        <p style="font-size:13px; color:var(--muted);">Kalıcı oturum, hayvan ve bitki büyüme sistemi, sulama, arkadaş yuvası ziyareti ve ödüllü reklam hızlandırma.</p>
         <div class="tabs">
           <button id="tabLogin" class="tab-btn active" type="button">Giriş Yap</button>
           <button id="tabRegister" class="tab-btn" type="button">Kayıt Ol</button>
@@ -370,13 +370,13 @@
       </div>
 
       <div class="card notes-box">
-        <span class="version-pill">v4.4 Güncelleme Notları</span>
+        <span class="version-pill">v4.5 Güncelleme Notları</span>
         <h3>Bu Sürümde Neler Değişti?</h3>
         <ul>
-          <li>Reklam altyapısı sayfanın başlık bölümüne taşındı; arayüzde yayıncı bilgisi gösterilmez.</li>
-          <li>İlk dost doğrudan sahnede hazır gelir; büyüme (BP) ve aşama takibi daha akıcı çalışır.</li>
-          <li>Bitki ve hayvan büyüme, sulama (%10) ve ödüllü hızlandırma (%50) akışları korundu.</li>
-          <li>Çiftlerin vazgeçilmezi olmak için detaylandırmaya devam ediyoruz.</li>
+          <li>Test oturumu kaldırıldı; girişler kalıcı olarak korunur.</li>
+          <li>Reklam altyapısı başlıkta kalır; arayüzde yayıncı kimliği gösterilmez.</li>
+          <li>İlk dost doğrudan sahnede hazır gelir; büyüme (BP) ve aşama takibi sürer.</li>
+          <li>Bitki sulama (%10) ve ödüllü hızlandırma (%50) akışları korundu.</li>
         </ul>
       </div>
     </div>
@@ -389,7 +389,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button id="openDrawerBtn" class="btn btn-outline" type="button" aria-label="Menü">☰</button>
           <strong id="displayUser">Kullanıcı</strong>
-          <span class="pill">v4.4</span>
+          <span class="pill">v4.5</span>
           <span id="myLevelBadge" class="pill">Seviye 1</span>
           <span id="partnerLevelBadge" class="pill">Partner Sv.-</span>
           <span id="xpBadge" class="pill">0 XP</span>
@@ -462,6 +462,7 @@
     const SLOT2_UNLOCK_LEVEL = 15;
     const SLOT3_UNLOCK_LEVEL = 30;
     const SLOT2_MIGRATION_FLAG = "v4_2_slot2_cleared";
+    const SESSION_KEY = "ortakyuvam_user_v45";
 
     function makeSceneSvg(sky1, sky2, ground, accent, motif) {
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 220'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='${sky1}'/><stop offset='100%25' stop-color='${sky2}'/></linearGradient></defs><rect width='500' height='220' fill='url(%23g)'/><path d='M0 155 Q125 125 250 155 T500 148 L500 220 L0 220 Z' fill='${ground}'/>${motif}<circle cx='430' cy='46' r='22' fill='${accent}' opacity='0.85'/></svg>`;
@@ -822,11 +823,13 @@
 
     function saveSession(u) {
       localStorage.removeItem("ortakyuvam_user");
-      sessionStorage.setItem("ortakyuvam_user", JSON.stringify({ username: u.username, displayName: u.displayName, partner: u.partner, pairId: u.pairId }));
+      sessionStorage.removeItem("ortakyuvam_user");
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ username: u.username, displayName: u.displayName, partner: u.partner, pairId: u.pairId }));
     }
     function loadSession() {
       localStorage.removeItem("ortakyuvam_user");
-      try { return JSON.parse(sessionStorage.getItem("ortakyuvam_user") || "null"); } catch { return null; }
+      sessionStorage.removeItem("ortakyuvam_user");
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
     }
 
     function isHolderActive(data) {
@@ -895,7 +898,8 @@
       if (currentUser && roomState.activeUser === currentUser.username) {
         await setDoc(doc(db, "couple_rooms", currentUser.pairId), { activeUser: null, activeAt: 0, lastActionAt: 0 }, { merge: true });
       }
-      clearSubs(); currentUser = null; isLockedView = false; sessionStorage.removeItem("ortakyuvam_user");
+      clearSubs(); currentUser = null; isLockedView = false;
+      localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem("ortakyuvam_user");
       $("lockView").classList.add("hidden"); $("appView").classList.add("hidden"); $("authView").classList.remove("hidden");
     }
 
