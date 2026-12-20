@@ -3,12 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2080038541295973" />
   <title>Sevgilinle Ortak Yuvan v4.3</title>
-
-  <!-- Google AdSense (ca-pub-2080038541295973) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2080038541295973"
-     crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -138,12 +133,6 @@
     .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--primary); }
     .container { max-width: 1260px; margin: 16px auto; padding: 0 14px 48px; display: flex; flex-direction: column; gap: 16px; }
 
-    .ad-slot-card {
-      background: rgba(255, 253, 249, 0.92); border: 1px solid var(--border);
-      border-radius: 16px; padding: 10px 14px; text-align: center;
-    }
-    .ad-slot-label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 6px; }
-
     .slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
     .slot-card { background: #fffdf9; border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
     .stage-wrap {
@@ -257,13 +246,13 @@
   <!-- Ödüllü Reklam Modalı (%50 Süre Kısaltma) -->
   <div id="adModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <span class="version-pill">Ödüllü Reklam • ca-pub-2080038541295973</span>
+      <span class="version-pill">Ödüllü Reklam</span>
       <h3 style="margin:6px 0;">Süre %50 Kısaltılıyor...</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
         Reklam tamamlandığında aktif etkileşim/bitki süresinin yarısı anında düşülecektir.
       </p>
       <div id="adCountdown" style="font-size:34px; font-weight:800; color:var(--primary); margin:8px 0;">5</div>
-      <p style="font-size:11px; color:var(--muted);">AdSense H5 Games Ads / AdMob SDK bağlandığında otomatik devralınır.</p>
+      <p style="font-size:11px; color:var(--muted);">Ödüllü reklam SDK'sı bağlandığında otomatik devralınır.</p>
     </div>
   </div>
 
@@ -410,17 +399,6 @@
     </header>
 
     <main class="container">
-      <!-- AdSense Banner Alanı (ca-pub-2080038541295973) -->
-      <section class="ad-slot-card">
-        <div class="ad-slot-label">REKLAM • pub-2080038541295973</div>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-2080038541295973"
-             data-ad-slot="auto"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-      </section>
-
       <section class="card">
         <h2 style="margin-bottom:10px;">Evcil Hayvan Slotları (2. Slot: Seviye 15 • 3. Slot: Seviye 30)</h2>
         <div id="slotsGrid" class="slots-grid"></div>
@@ -475,22 +453,8 @@
       measurementId: "G-684DGQ04Q9"
     };
 
-    const ADSENSE_PUBLISHER_ID = "pub-2080038541295973";
-    const ADSENSE_CLIENT_ID = `ca-${ADSENSE_PUBLISHER_ID}`;
-
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-
-    // AdSense banner başlatma (onaylı domainlerde reklam doldurur)
-    function initAdSenseSlots() {
-      try {
-        document.querySelectorAll("ins.adsbygoogle").forEach((ins) => {
-          if (!ins.getAttribute("data-ad-status")) {
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-          }
-        });
-      } catch (_) {}
-    }
 
     const IDLE_LIMIT_MS = 60 * 1000;
     const HEARTBEAT_MS = 25 * 1000;
@@ -754,12 +718,7 @@
       catch { alert("Yuva kodun: " + currentUser.pairId); }
     };
 
-    // Ödüllü Reklam Kancası (AdSense H5 Games Ads / AdMob SDK bağlanabilir)
-    window.ORTAK_YUVAM_ADS = {
-      publisherId: ADSENSE_PUBLISHER_ID,
-      clientId: ADSENSE_CLIENT_ID,
-      requestRewardedAd: null
-    };
+    window.ORTAK_YUVAM_ADS = { requestRewardedAd: null };
 
     let adRunning = false;
     function showRewardedAdModal(onReward) {
@@ -1389,7 +1348,6 @@
       $("displayUser").textContent = currentUser.displayName || currentUser.username;
       $("myPairCodeText").textContent = currentUser.pairId || "-";
       renderAll();
-      initAdSenseSlots();
     }
 
     function showLockUI(data) {
